@@ -1,0 +1,2032 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f9f9fc">
+<title>复习书桌 · 信息检索与数据挖掘</title>
+<meta name="description" content="信息检索与数据挖掘期末复习：两年题库、56个学习单元、原题答案与自测。">
+<style>
+:root{--bg:#faf9fd;--paper:#fff;--side:#fefeff;--ink:#22213e;--muted:#77748b;--faint:#aaa7bb;--line:#e8e5f0;--purple:#6e44d7;--purple-deep:#5931c2;--violet-bg:#f1ecfd;--indigo:#5049c7;--green:#258769;--green-bg:#e8f6f0;--amber:#a66b21;--amber-bg:#fff4e0;--sidebar:268px;--radius:14px;--shadow:0 4px 20px rgba(49,36,88,.05);font-family:"Inter","Noto Sans SC","PingFang SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,sans-serif;font-size:16px;line-height:1.6;color:var(--ink);background:var(--bg);font-synthesis:none}
+*{box-sizing:border-box}body{margin:0}button,input,select,textarea{font:inherit;color:inherit}button,a,input,select,textarea{outline-offset:3px}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--purple)}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}a{color:var(--purple-deep);text-decoration:none}button{border:0;background:none}button:active:not(:disabled){transform:translateY(1px)}small{font-size:13px}strong,b{font-weight:650}p{margin:0 0 12px}hr{border:0;border-top:1px solid var(--line)}.shell{min-height:100vh;display:grid;grid-template-columns:var(--sidebar) minmax(0,1fr)}
+.sidebar{position:sticky;top:0;height:100vh;overflow:auto;overscroll-behavior:contain;background:var(--side);border-right:1px solid var(--line);padding:25px 18px 24px;scrollbar-width:thin;scrollbar-color:#d8d1ed transparent}
+.brand{display:flex;align-items:center;gap:12px;font-size:23px;font-weight:750;letter-spacing:-.8px;color:var(--ink);padding:0 10px 23px}.brand-icon{display:grid;place-items:center;width:34px;height:34px;border:1.5px solid #8055e5;border-radius:11px;background:linear-gradient(145deg,#f8f4ff,#ece4ff);font-size:24px;line-height:1;color:#6e44d7}
+.course{padding:14px 15px 15px;background:#f4f1fc;border:1px solid #eeebf8;border-radius:12px}.course span,.sidebar-footer span{display:block;color:#7d7697;font-size:12px;letter-spacing:.04em}.course strong{display:block;line-height:1.45;font-size:16px;margin-top:2px}
+.progress-panel{padding:24px 5px 20px}.side-heading,.nav-heading{font-size:14px;color:#45415f;font-weight:650}.progress-wrap{display:flex;align-items:center;gap:13px;margin-top:13px}.ring{--angle:0deg;background:conic-gradient(var(--purple) 0deg var(--angle),#eeebf5 var(--angle) 360deg);border-radius:50%;width:66px;height:66px;min-width:66px;display:grid;place-items:center;position:relative}.ring:after{content:"";position:absolute;inset:7px;background:#fff;border-radius:50%}.ring b{position:relative;z-index:1;font-size:14px;color:#453f64;font-variant-numeric:tabular-nums}.progress-text{flex:1;min-width:0}.progress-text strong{font-size:13px}.progress-track{height:7px;background:#eeebf5;border-radius:50px;overflow:hidden;margin:6px 0 2px}.progress-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#a184ed,var(--purple));border-radius:50px;transition:width .25s}.progress-text small{font-size:12px;color:var(--muted)}
+.nav-heading{display:flex;align-items:center;justify-content:space-between;margin:6px 5px 11px}.icon-button{width:32px;height:32px;border:1px solid var(--line);color:#6a6388;border-radius:9px;display:grid;place-items:center;background:#fff;font-size:17px;transition:background .18s,border .18s}.icon-button:hover,.icon-button.active{background:var(--violet-bg);color:var(--purple);border-color:#dbd0fa}
+.chapter{border-bottom:1px solid var(--line);padding:7px 0 8px}.chapter:last-child{border-bottom:0}.chapter-btn{width:100%;display:flex;gap:10px;text-align:left;align-items:center;border-radius:9px;padding:9px 8px;font-weight:600;font-size:14px;color:#38334f;line-height:1.4}.chapter-btn:hover{background:#f7f5fc}.chapter-btn.open{background:#f4f0fc;color:#5d35c7}.chapter-index{font-size:12px;font-weight:650;white-space:nowrap;color:#837a9e}.chapter-btn.open .chapter-index{color:var(--purple)}.chapter-title{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chapter-count{font-size:11px;color:#9b91b4;white-space:nowrap}.chev{font-size:14px;color:#8b82a6;transition:transform .2s}.chapter-btn.open .chev{transform:rotate(90deg);color:#633ad5}
+.lesson-items{padding:5px 0 1px 4px}.lesson-nav{display:flex;align-items:center;gap:9px;padding:7px 7px 7px 8px;width:100%;border-radius:8px;text-align:left;font-size:13px;line-height:1.4;margin:2px 0;color:#615a76;min-height:34px}.lesson-nav:hover{background:#f7f4fc}.lesson-nav.selected{background:#ede7fa;color:#6036c6;font-weight:650}.lesson-nav .status{width:11px;height:11px;border-radius:50%;border:1.6px solid #c4bdd5;flex-shrink:0}.lesson-nav.selected .status{background:#7446dc;border:0;box-shadow:0 0 0 3px #e3d7ff}.lesson-nav.completed .status{background:var(--green);border:0;position:relative}.lesson-nav.completed .status:after{content:"✓";font-size:9px;color:#fff;display:block;line-height:11px;text-align:center}.lesson-no{font-size:12px;color:#8882a1;min-width:23px;font-variant-numeric:tabular-nums}.lesson-nav.selected .lesson-no{color:#6b42c9}.lesson-nav .lesson-name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bookmark-tiny{font-size:12px;color:#9b78e0}.sidebar-footer{margin:24px 5px 0;padding-top:14px;border-top:1px solid var(--line);color:#928ba6;font-size:13px;display:flex;flex-direction:column;gap:3px}.sidebar-footer strong{color:#4c4666}.quiet-button{text-align:left;color:#928ba6;font-size:12px;padding:7px 0;text-decoration:underline;text-underline-offset:3px}
+.workspace{min-width:0;position:relative}.toolbar{position:sticky;top:0;z-index:20;min-height:62px;padding:10px 25px 10px 30px;display:flex;align-items:center;gap:15px;justify-content:space-between;border-bottom:1px solid var(--line);background:rgba(250,249,253,.94);backdrop-filter:blur(14px)}.mobile-toggle{display:none}.crumbs{display:flex;align-items:center;gap:10px;color:#7c758f;font-size:13px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.crumbs span:last-child{color:#453e64;font-weight:600;overflow:hidden;text-overflow:ellipsis}.crumb-sep{color:#c6bddc}.toolbar-actions{display:flex;align-items:center;gap:11px;flex-shrink:0}.searchbox{position:relative;display:flex;align-items:center;gap:10px;border:1px solid #e0dced;border-radius:10px;background:#fff;padding:0 10px;min-width:260px;width:clamp(260px,28vw,390px);height:38px}.search-glass{font-size:23px;line-height:1;color:#8b81a7}.searchbox input{border:0;background:none;outline:0;min-width:0;flex:1;font-size:13px;height:100%}.searchbox input::placeholder{color:#948ba6}.searchbox kbd{font-family:inherit;font-size:11px;border:1px solid #e2dcef;border-radius:5px;color:#a297b6;white-space:nowrap;padding:1px 5px}.soft-button{display:flex;align-items:center;gap:7px;border:1px solid #ddd3f5;border-radius:10px;background:#f3eefc;color:#6039b7;font-size:13px;line-height:1;padding:11px 12px;font-weight:650;white-space:nowrap}.soft-button:hover{background:#eae1fb}.soft-button span{font-size:16px}.search-results{position:absolute;top:calc(100% + 9px);left:0;right:0;min-width:280px;background:#fff;box-shadow:0 8px 35px rgba(47,31,83,.13);border:1px solid var(--line);border-radius:12px;z-index:30;max-height:380px;overflow:auto;padding:6px}.search-result{display:block;width:100%;text-align:left;padding:11px 10px;border-radius:8px;color:var(--ink);border-bottom:1px solid #f0edf5}.search-result:hover{background:var(--violet-bg)}.search-result:last-child{border-bottom:none}.search-result b{display:block;font-size:14px;line-height:1.5}.search-result small{color:var(--muted);display:block;font-size:12px}
+.page-grid{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:32px;padding:33px 30px 50px;max-width:1500px;margin:0 auto;align-items:start}.reading{min-width:0;max-width:920px;margin:0 auto;width:100%;outline:none}.reading-head{padding:0 0 10px}.reading-head h1{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;font-size:38px;font-weight:800;letter-spacing:-1.4px;color:#22213f;line-height:1.22;margin:0 0 4px;overflow-wrap:anywhere}.reading-head .en-title{font-size:20px;line-height:1.4;color:#6d6685;font-family:Georgia,"Times New Roman",serif;margin:0 0 13px}.meta-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:15px}.tag{font-size:12px;line-height:1.4;color:#66577f;background:#f1eef8;border:1px solid #ebe6f3;border-radius:7px;padding:4px 8px;font-weight:550;white-space:nowrap}.tag.accent{color:#6033ca;background:#eee7fc;border-color:#e6dafb}.tag.warn{color:#906019;background:#fff4df;border-color:#f8e6c4}.tag.neutral{background:#f5f4f7;color:#716d85}.tag.good{background:#e7f5ee;border-color:#d4ece2;color:#25755b}.reading-tabs{display:flex;gap:2px;margin:0 0 19px;border-bottom:1px solid #e4def0;overflow:auto;scrollbar-width:none}.reading-tabs button{position:relative;flex-shrink:0;padding:13px 18px 12px;font-weight:550;color:#736b87;font-size:15px;border-bottom:2px solid transparent;margin-bottom:-1px}.reading-tabs button:hover{color:#6037c1;background:#f6f2fd}.reading-tabs button.active{color:var(--purple-deep);border-bottom-color:var(--purple);font-weight:700}.reading-tabs .count{padding-left:7px;color:#9b91b7;font-size:12px;font-weight:500}
+.section{padding:0 0 21px;scroll-margin-top:88px}.section h2{font-family:"Noto Serif SC","Source Han Serif SC","Songti SC","SimSun",serif;letter-spacing:-.35px;line-height:1.4;font-size:22px;font-weight:750;color:#2b2449;margin:0 0 12px}.section p,.prose{color:#3d3853;line-height:1.9;letter-spacing:.018em;font-size:16px;overflow-wrap:anywhere}.section .section-sub{color:#80768e;font-size:13px;margin-top:-6px}.focus-callout{padding:16px 19px;background:linear-gradient(120deg,#f6f2ff,#f1ebfc);border:1px solid #e2d8f6;border-radius:12px;margin:16px 0 0;display:grid;grid-template-columns:23px 1fr;gap:12px}.focus-callout .focus-icon{display:grid;place-items:center;width:20px;height:20px;border:1.5px solid #7951d9;border-radius:50%;color:#7852d9;font-size:13px;font-weight:700}.focus-callout strong{color:#6037c1;display:block;margin-bottom:4px;font-size:15px}.focus-callout p{font-size:15px;margin:0;line-height:1.8;color:#51446e}
+.example-box{padding:16px 19px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);margin:12px 0 0;white-space:pre-line;color:#42395e;line-height:1.85;font-size:15px}.example-box .label{color:#755f9c;font-size:12px;display:block;font-weight:700;margin:0 0 5px;letter-spacing:.04em}.point-list{list-style:none;padding:0;margin:3px 0 0;display:grid;gap:8px}.point-list li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:10px;align-items:start;font-size:16px;line-height:1.75;color:#44405b}.point-num{display:grid;place-items:center;background:#eee8fb;color:#6a3fc1;border-radius:7px;width:22px;height:22px;font-weight:650;font-size:12px;line-height:1;margin-top:2px}
+.figure{padding:15px 16px;background:#fff;border:1px solid #e6e0f1;border-radius:13px;margin:14px 0 16px;box-shadow:0 3px 13px rgba(46,29,91,.035)}.figure-head{display:flex;align-items:center;justify-content:space-between;gap:9px;margin:0 0 11px;color:#332a51;font-weight:650;font-size:14px}.fig-ref{font-size:12px;font-weight:500;color:#8466c9;text-decoration:underline;text-underline-offset:3px}.figure-note{font-size:12px;color:#81758f;line-height:1.6;margin:10px 0 0}.viz-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid #e4dced;border-radius:9px;font-size:14px;line-height:1.5}.viz-table th{background:#efe9fa;color:#5f418f;font-size:13px;font-weight:650;text-align:left;padding:9px 10px}.viz-table td{padding:9px 10px;border-top:1px solid #eeeaf4;color:#514662;vertical-align:top}.viz-table tr:nth-child(even) td{background:#fcfbfe}.two-tables{display:grid;grid-template-columns:1fr 33px 1.08fr;gap:7px;align-items:center}.diagram-arrow{color:#8153e1;text-align:center;font-size:23px}.mini-head{color:#5e448c;font-size:13px;font-weight:650;margin-bottom:6px}.metric-grid{display:grid;grid-template-columns:.9fr 1.1fr 1.1fr;gap:7px;align-items:stretch;font-size:13px}.matrix-axis{font-weight:650;color:#77658e;text-align:center;display:grid;place-items:center;padding:8px}.matrix-cell{padding:15px 8px;text-align:center;border-radius:9px;border:1px solid var(--line);background:#f7f5fb}.matrix-cell strong{display:block;font-size:24px;font-weight:750}.matrix-cell.good{background:#eaf7f1;border-color:#cfeadd;color:#237d65}.matrix-cell.error{background:#fff4e7;border-color:#f4dfbe;color:#ac702b}.matrix-cell span{font-size:12px;opacity:.9}
+.model-flow{display:grid;gap:10px}.model-row{display:grid;grid-template-columns:1fr 24px 1.3fr 24px 1.1fr;gap:6px;align-items:center}.flow-node{background:#f5f1fc;border:1px solid #e7dff5;border-radius:9px;padding:12px 9px;text-align:center;color:#514077;font-weight:600;font-size:13px;line-height:1.5}.flow-node.output{background:#eff7f5;border-color:#d4e9e3;color:#347661}.flow-node.white{background:#faf9fc;color:#615776}.split-diagram{display:grid;grid-template-columns:1fr 1fr;gap:17px}.flow-col{display:grid;gap:8px;align-items:center}.flow-title{font-size:15px;font-weight:700;text-align:center;color:#514077;margin-bottom:3px}.parallel{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.parallel .flow-node{font-size:12px;padding:10px 5px}.flow-down{text-align:center;line-height:1;font-size:19px;color:#9778d2}.rec-funnel{display:grid;gap:8px;justify-items:center}.rec-step{width:var(--w);background:linear-gradient(110deg,#f4effe,#ede7f9);border:1px solid #ddd1f3;border-radius:10px;text-align:center;padding:11px 8px;color:#584183;min-width:130px}.rec-step b{display:block;font-size:14px}.rec-step small{color:#8069a3;font-size:12px}.rec-step:last-child{background:#ebf6ee;border-color:#d4e9df;color:#397b60}.rec-step:last-child small{color:#397b60}.formula{font-family:"Cascadia Mono","Consolas",monospace;background:#f4f1fb;border:1px solid #e9e1f6;border-radius:9px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#5a3f91;line-height:1.65;font-size:14px}
+.chart-wrap{width:100%;height:220px;position:relative}.chart-wrap canvas{width:100%;height:100%;display:block}.chart-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:#665b7a;margin:4px 0 12px}.chart-legend span:before{content:"";display:inline-block;width:11px;height:4px;border-radius:5px;background:var(--c);margin:0 6px 3px 0}
+.source-notice{border:1px solid #f1e3c6;background:#fff9ed;color:#795622;border-radius:10px;padding:12px 14px;font-size:13px;line-height:1.65;margin:10px 0}
+.q-list{display:grid;gap:10px}.q-item{background:#fff;border:1px solid #e5deef;border-radius:11px;overflow:hidden;box-shadow:0 1px 3px rgba(37,23,66,.03)}.q-item[open]{border-color:#d8c9f0}.q-item summary{padding:13px 15px;cursor:pointer;display:flex;gap:10px;align-items:start;list-style:none;position:relative;color:#3b315a}.q-item summary::-webkit-details-marker{display:none}.q-item summary:after{content:"⌄";flex-shrink:0;color:#8a71b8;font-size:17px;margin-left:auto;line-height:1.4;transition:transform .18s}.q-item[open] summary{background:#f7f3fe}.q-item[open] summary:after{transform:rotate(180deg)}.q-meta{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:6px}.q-tag{display:inline-block;font-size:11px;line-height:1.4;background:#eee8fa;color:#7254a5;padding:3px 7px;border-radius:5px;white-space:nowrap}.q-tag.year{background:#f2f0f5;color:#746d85}.q-tag.supp{background:#fff0d8;color:#916221}.q-tag.img{background:#eaf3fb;color:#416e9d}.q-head{flex:1;min-width:0}.q-head b{font-size:15px;line-height:1.6;font-weight:650;display:block;overflow-wrap:anywhere}.q-body{padding:16px 17px;border-top:1px solid #eee7f5;font-size:15px;line-height:1.85;color:#463d5c;overflow-wrap:anywhere}.q-body h3{font-size:15px;color:#6745aa;margin:0 0 8px;font-weight:750}.q-body p{margin:5px 0 11px;white-space:pre-wrap}.q-body .raw-text{white-space:pre-wrap;line-height:1.75;color:#463d5c;font-size:14px;font-family:inherit;margin:5px 0 12px}.q-body .answer-label{color:#6747a8;font-weight:700;font-size:13px;padding:5px 0}.q-body .source-line{margin-top:12px;padding-top:8px;border-top:1px solid #f0ecf5;font-size:11px;color:#998eac}.q-body .answer-box{white-space:pre-line;background:#f5f1fd;border:1px solid #e8dff6;border-radius:9px;padding:12px 14px;color:#504164}.section-link{margin-top:10px;padding:9px 0;color:var(--purple-deep);font-size:14px;text-align:left;font-weight:650}
+.inspector{position:sticky;top:94px;display:grid;gap:14px}.rail-card{border:1px solid #e7e1f0;background:#fff;border-radius:13px;padding:16px 16px 15px;box-shadow:var(--shadow)}.rail-card h2{font-family:"Noto Serif SC","Songti SC","SimSun",serif;font-weight:750;font-size:18px;line-height:1.5;color:#332a50;margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid #eee9f4}.state-row{display:flex;align-items:center;gap:9px;color:#756a8a;font-size:14px;margin:5px 0 13px}.status-dot{width:16px;height:16px;border:1.8px solid #c1b4d8;border-radius:50%;display:block}.status-dot.done{background:var(--green);border:0;display:grid;place-items:center;color:white;font-size:11px}.primary{display:flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(110deg,#8654ed,#6b39d4);color:#fff;border-radius:10px;padding:11px 13px;line-height:1.4;font-size:14px;font-weight:650;min-height:42px;box-shadow:0 3px 10px rgba(111,61,217,.19);border:1px solid #6f38d9;transition:filter .18s}.primary:hover{filter:saturate(1.2) brightness(1.04)}.primary.done{background:#e9f6ee;box-shadow:none;border-color:#d0e8d7;color:#2e7959}.full{width:100%}.bookmark-row{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:13px;color:#5d5472;font-size:14px;padding:3px 0;text-align:left}.toggle{width:36px;height:21px;background:#ddd6ea;border-radius:100px;display:block;position:relative}.toggle:before{content:"";position:absolute;left:3px;top:3px;width:15px;height:15px;background:#fff;border-radius:50%;box-shadow:0 1px 4px rgba(0,0,0,.08);transition:transform .2s}.toggle.on{background:#8660d7}.toggle.on:before{transform:translateX(15px)}.related-button{width:100%;text-align:left;padding:0;font-size:14px;line-height:1.55}.related-button:hover{color:#6b3ad2}.related-button strong{display:block;margin:3px 0 4px;font-size:15px}.related-button small{color:#8e829f;font-size:12px}.outline-list{display:grid;gap:3px}.outline-list button{padding:7px 0 7px 11px;border-left:2px solid #eee8f4;color:#766a8d;text-align:left;font-size:13px;line-height:1.4}.outline-list button:hover,.outline-list button:first-child{color:var(--purple);border-left-color:#8651e7}.rail-note{font-size:12px;color:#9286a7;line-height:1.7;display:block;text-align:center}
+.lesson-footer{display:flex;justify-content:space-between;gap:9px;padding:18px 0 0;border-top:1px solid var(--line);margin-top:15px}.secondary{padding:10px 13px;min-height:40px;border:1px solid #e2d8f4;border-radius:9px;background:#fff;color:#624399;font-size:14px;line-height:1.4;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600}.secondary:hover{background:#f3eefb}.mobile-actions{display:none}
+.self-card{padding:20px;background:#fff;border:1px solid #e5deef;border-radius:13px;box-shadow:var(--shadow);margin:0 0 14px}.self-card h2{font-size:20px;margin:0 0 12px}.self-q{font-size:17px;line-height:1.75;color:#3b315b;font-weight:600;margin:12px 0}.self-card label{font-size:13px;display:block;color:#86769f;margin:14px 0 7px}.self-card textarea{resize:vertical;width:100%;min-height:150px;background:#fbfafd;border:1px solid #e1daed;border-radius:10px;font-size:15px;padding:12px;line-height:1.7}.self-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.revealed-answer{border:1px solid #dfe8d8;border-radius:11px;background:#f4faf4;padding:15px 17px;margin:15px 0;color:#395b46;line-height:1.8;font-size:15px}.revealed-answer strong{display:block;margin-bottom:5px;color:#317255}.muted-text{color:#8b819c;font-size:13px}
+.bank-page .reading-head h1{font-size:33px}.bank-header{margin-top:10px}.bank-filter{padding:15px;background:#fff;border:1px solid #e6dfef;border-radius:12px;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:11px;margin:12px 0 17px}.bank-filter label{font-size:12px;display:block;color:#897aa1;font-weight:600;margin-bottom:5px}.bank-filter input,.bank-filter select{width:100%;padding:9px 10px;font-size:14px;background:#fbfafd;border:1px solid #e5ddef;border-radius:8px;outline-offset:2px}.bank-count{color:#80738f;font-size:13px;margin-bottom:11px}.bank-results{display:grid;gap:10px}.bank-item{border:1px solid #e7dff0;background:#fff;border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px}.bank-item .bank-main{flex:1;min-width:0}.bank-item strong{font-size:15px;line-height:1.7;display:block;color:#3c315b}.bank-unit{font-size:12px;color:#8d80a0;margin-top:6px}.bank-item .open-bank{border:1px solid #e4d8f6;border-radius:8px;padding:8px 11px;color:#7550c2;white-space:nowrap;font-size:13px;font-weight:650}.bank-item:hover{border-color:#d2c3f0}.bank-empty{text-align:center;color:#8c809e;padding:36px 10px}.bank-pages{display:flex;justify-content:center;align-items:center;gap:9px;color:#72618c;margin-top:15px;font-size:13px}
+#toast{position:fixed;bottom:24px;right:24px;padding:12px 17px;background:#362465;color:#fff;border-radius:11px;box-shadow:0 6px 24px rgba(42,24,81,.22);font-size:14px;z-index:100}.overlay{position:fixed;inset:0;background:rgba(31,22,53,.35);z-index:35}
+@media (min-width:1550px){:root{--sidebar:285px}.page-grid{gap:44px;padding:40px 40px 65px;grid-template-columns:minmax(0,1fr) 270px}.reading-head h1{font-size:42px}}
+@media(max-width:1200px){:root{--sidebar:235px}.sidebar{padding-inline:14px}.page-grid{gap:20px;padding:28px 22px 45px;grid-template-columns:minmax(0,1fr) 210px}.rail-card{padding:13px}.crumbs{gap:6px;font-size:12px}.toolbar{padding-inline:20px}.searchbox{min-width:230px;width:28vw}.reading-head h1{font-size:34px}.two-tables{grid-template-columns:1fr;gap:6px}.two-tables .diagram-arrow{transform:rotate(90deg)}.bank-filter{grid-template-columns:1fr 1fr}.bank-filter>div:first-child{grid-column:1/-1}}
+@media(max-width:1000px){.page-grid{grid-template-columns:minmax(0,1fr);padding:25px 25px 45px}.inspector{position:static;display:grid;grid-template-columns:1fr 1fr}.rail-card.outline-card{display:none}.rail-note{grid-column:1/-1}.mobile-actions{display:flex;gap:8px;margin-bottom:15px}.mobile-actions button{flex:1}.crumbs span:first-child,.crumbs .crumb-sep:first-of-type{display:none}.toolbar .searchbox{min-width:200px}.reading{max-width:740px}.reading-head h1{font-size:35px}}
+@media(max-width:700px){:root{--sidebar:260px}.shell{display:block}.sidebar{position:fixed;top:0;left:0;bottom:0;height:auto;z-index:40;transform:translateX(-100%);transition:transform .23s;max-width:88vw;width:260px;box-shadow:0 0 36px rgba(41,28,68,.14)}.sidebar.open{transform:translateX(0)}.mobile-toggle{display:grid;flex-shrink:0}.toolbar{padding:9px 11px;gap:9px;min-height:58px;flex-wrap:wrap;justify-content:flex-start}.crumbs{display:none}.toolbar-actions{flex:1;min-width:0;gap:7px}.searchbox{width:auto!important;min-width:0!important;flex:1;padding-inline:8px;height:37px}.searchbox kbd{display:none}.searchbox input{font-size:12px}.soft-button{padding:10px 8px;font-size:12px}.soft-button span{display:none}.page-grid{padding:21px 16px 45px;gap:21px}.reading-head h1{font-size:31px;letter-spacing:-.7px}.reading-head .en-title{font-size:17px}.section h2{font-size:21px}.section p,.prose{font-size:16px;line-height:1.8}.reading-tabs{margin-bottom:18px;gap:0}.reading-tabs button{font-size:14px;padding:11px 12px;flex-grow:1}.reading-tabs .count{display:none}.point-list li{font-size:15px}.figure{padding:13px 11px}.split-diagram{gap:8px}.flow-node{padding:9px 6px;font-size:12px}.model-row{grid-template-columns:1fr 15px 1.05fr 15px 1fr;gap:4px}.matrix-cell strong{font-size:22px}.matrix-cell span{font-size:11px}.inspector{grid-template-columns:1fr}.search-results{min-width:0;right:0;left:-25px}.bank-filter{grid-template-columns:1fr 1fr}.bank-item{align-items:start;padding:11px;gap:8px}.bank-item .open-bank{padding:6px 7px;font-size:12px}.self-card{padding:15px}.q-item summary{padding:12px}.q-body{padding:14px}.lesson-footer .secondary{flex:1;padding:9px;font-size:13px}.rec-step{min-width:120px}.course strong{font-size:16px}#toast{bottom:12px;right:12px;left:12px;text-align:center}}
+.lesson-items{max-height:286px;overflow-y:auto;overscroll-behavior:contain;position:relative;scrollbar-width:thin;scrollbar-color:#ddd4ee transparent;padding-right:3px;scrollbar-gutter:stable}.lesson-nav{font-size:14px}.chapter-btn .chapter-count{font-size:12px}.focus-callout p{margin:0}.chapter-btn .chapter-title{letter-spacing:-.2px}.sidebar-footer{margin-top:18px}
+@media(max-width:700px){.lesson-items{max-height:280px}.lesson-nav{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar" aria-label="章节导航">
+    <a class="brand" href="#lesson-1"><span class="brand-icon" aria-hidden="true">▤</span><span>复习书桌</span></a>
+    <div class="course"><span>当前课程</span><strong>信息检索与数据挖掘</strong></div>
+    <section class="progress-panel" aria-label="整体复习进度">
+      <div class="side-heading">学习进度</div>
+      <div class="progress-wrap"><div id="ring" class="ring"><b id="ring-number">0/56</b></div><div class="progress-text"><strong id="progress-count">0 / 56 单元</strong><div class="progress-track"><span id="progress-bar"></span></div><small id="percentage">0% 已掌握</small></div></div>
+    </section>
+    <div class="nav-heading"><span>章节目录</span><button class="icon-button" id="bookmarks-nav" aria-label="仅显示已添加书签的单元" title="仅显示书签">☆</button></div>
+    <nav id="chapter-nav"></nav>
+    <footer class="sidebar-footer"><span>题库范围</span><strong>2025 · 2026</strong><small>仅名词解释与简答题</small><button id="reset-progress" class="quiet-button">重置学习记录</button></footer>
+  </aside>
+  <main class="workspace">
+    <header class="toolbar">
+      <button class="mobile-toggle icon-button" id="mobile-toggle" title="打开章节目录" aria-label="打开章节目录">☰</button>
+      <div class="crumbs" id="breadcrumbs"><span>信息检索与数据挖掘</span></div>
+      <div class="toolbar-actions">
+      <div class="searchbox"><span class="search-glass">⌕</span><input id="global-search" type="search" placeholder="搜索知识点、题目或关键词" autocomplete="off" aria-label="搜索本课程"><kbd>Ctrl K</kbd><div id="search-results" class="search-results" hidden></div></div>
+      <button id="bank-button" class="soft-button"><span aria-hidden="true">▤</span> 全部题库</button>
+      </div>
+    </header>
+    <div class="page-grid">
+      <article class="reading" id="reading" tabindex="-1"></article>
+      <aside class="inspector" id="inspector" aria-label="当前学习单元"></aside>
+    </div>
+    <div id="toast" role="status" hidden></div>
+  </main>
+</div>
+<div class="overlay" id="overlay" hidden></div>
+<script>
+window.QUESTION_BANK = [
+  {
+    "id": "2025-3513",
+    "year": 2025,
+    "line": 3513,
+    "originalNumber": "1",
+    "type": "名词解释",
+    "title": "自回归生成（Autoregressive Generation）",
+    "body": "- 答案：生成式 AI 的核心生成策略（1 分），指模型按照固定次序（如文本从左到右、图像按像素顺序），每次仅生成一个基本单位（Token、像素）（2 分），并基于已生成内容预测下一个单位，直至生成结束标志（1 分），是 LLM、图像生成等任务的核心运作方式（1 分）。\n\n    - 得分点：**定义 \\+ 生成逻辑 \\+ 生成单位 \\+ 应用场景**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 40,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3519",
+    "year": 2025,
+    "line": 3519,
+    "originalNumber": "2",
+    "type": "名词解释",
+    "title": "人类反馈强化学习（RLHF）",
+    "body": "- 答案：大型语言模型优化的关键技术（1 分），通过 “人类标注偏好数据→训练奖励模型→强化学习优化” 的闭环（2 分），使模型输出对齐人类价值观、偏好和安全规范（1 分），核心解决预训练模型 “输出不符合人类预期” 的问题（1 分）。\n\n    - 得分点：**技术定位 \\+ 核心流程 \\+ 目标 \\+ 解决问题**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 42,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3525",
+    "year": 2025,
+    "line": 3525,
+    "originalNumber": "3",
+    "type": "名词解释",
+    "title": "模型对齐（Alignment）",
+    "body": "- 答案：使生成式 AI 模型的输出与人类目标、价值观、安全规范保持一致的过程（2 分），核心包括能力对齐（模型能力满足人类需求）、价值对齐（输出符合伦理道德）、安全对齐（避免生成有害内容）（2 分），是模型从 “有能力” 到 “可用、安全” 的关键步骤（1 分）。\n\n    - 得分点：**定义 \\+ 核心维度 \\+ 技术意义**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 42,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3533",
+    "year": 2025,
+    "line": 3533,
+    "originalNumber": "1",
+    "type": "名词解释",
+    "title": "上下文学习（In-context Learning）",
+    "body": "- 答案：一种无需模型微调的强化方法（1 分），指在提示词中提供任务示例（如 “正面：今天天气真好；负面：今天运气真差”）（2 分），让模型通过示例自主学习任务规律，直接处理新的输入（1 分），核心优势是快速适配任务，无需修改模型参数（1 分）。\n\n- 得分点：**定义 \\+ 核心方式 \\+ 功能 \\+ 优势**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 45,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3539",
+    "year": 2025,
+    "line": 3539,
+    "originalNumber": "2",
+    "type": "名词解释",
+    "title": "检索增强生成（Retrieval Augmented Generation, RAG）",
+    "body": "- 答案：一种结合检索与生成的强化策略（1 分），核心流程包括 “检索外部权威数据→融合数据与用户查询→模型生成答案→验证答案一致性”（2 分），目的是补充模型知识缺口，降低幻觉概率，提升生成内容的准确性和时效性（2 分）。\n\n- 得分点：**定义 \\+ 核心流程 \\+ 目标**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 49,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3545",
+    "year": 2025,
+    "line": 3545,
+    "originalNumber": "3",
+    "type": "名词解释",
+    "title": "多智能体辩论（Multi-agent Debate）",
+    "body": "- 答案：一种多模型协作策略（1 分），让多个语言模型针对同一任务分别生成答案并相互辩论（如反驳、补充）（2 分），通过多视角碰撞修正单一模型的认知偏差，最终输出更精准、全面的结果（2 分）。\n\n- 得分点：**定义 \\+ 核心流程 \\+ 目标**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 50,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3553",
+    "year": 2025,
+    "line": 3553,
+    "originalNumber": "1",
+    "type": "名词解释",
+    "title": "自监督学习（Self-Supervised Learning）",
+    "body": "- 答案：一种无需人工标注数据的学习范式（1 分），通过数据本身的结构或特性构建监督信号（如掩码 token 预测、下一句预测）（2 分），让模型自主学习数据的内在规律（1 分），核心优势是降低标注成本，适配大规模数据训练（1 分）。\n\n- 得分点：**定义 \\+ 监督信号来源 \\+ 学习目标 \\+ 优势**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 39,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3559",
+    "year": 2025,
+    "line": 3559,
+    "originalNumber": "2",
+    "type": "名词解释",
+    "title": "Transformer的多头注意力（Multi-Head Attention）机制",
+    "body": "- 答案：Transformer 架构的核心组件（1 分），通过将输入向量映射到多个子空间，并行计算多个自注意力头（2 分），再将各头结果拼接融合（1 分），核心价值是捕捉输入中不同类型的关联关系，提升模型表达能力（1 分）。\n\n- 得分点：**定位 \\+ 核心流程 \\+ 价值**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 36,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3565",
+    "year": 2025,
+    "line": 3565,
+    "originalNumber": "3",
+    "type": "名词解释",
+    "title": "池化层（Pooling Layer）",
+    "body": "- 答案：CNN 的核心组件之一（1 分），通过对卷积层输出的特征图进行下采样（如最大值池化、平均值池化）（2 分），减少特征维度、保留关键信息、提升模型鲁棒性（1 分），同时降低过拟合风险和计算成本（1 分）。\n\n- 得分点：**定位 \\+ 核心操作 \\+ 功能 \\+ 价值**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 33,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3573",
+    "year": 2025,
+    "line": 3573,
+    "originalNumber": "1",
+    "type": "名词解释",
+    "title": "倒排索引（Inverted Index）",
+    "body": "- 答案：信息检索的核心数据结构（1 分），由词典和 postings 列表两部分组成（1 分），词典存储术语及文档频率等元数据，postings 列表存储包含该术语的文档 ID 及位置信息（2 分），核心优势是快速定位包含目标术语的文档，提升检索效率（1 分）。\n\n- 得分点：**定义 \\+ 组成 \\+ 结构 \\+ 优势**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 1,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3579",
+    "year": 2025,
+    "line": 3579,
+    "originalNumber": "2",
+    "type": "名词解释",
+    "title": "余弦相似度（Cosine Similarity）",
+    "body": "- 答案：向量空间模型中衡量文档与查询相似度的核心方法（1 分），通过计算文档向量与查询向量之间夹角的余弦值（2 分），取值范围为 \\[0,1\\]，值越接近 1 表示相似度越高（1 分），核心作用是归一化文档长度影响，公平比较不同长度文档（1 分）。\n\n- 得分点：**定位 \\+ 计算逻辑 \\+ 取值范围 \\+ 作用**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 9,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3585",
+    "year": 2025,
+    "line": 3585,
+    "originalNumber": "3",
+    "type": "名词解释",
+    "title": "信息检索评价指标中的平均精度（Average Precision, AP）",
+    "body": "- 答案：衡量检索结果排序质量的核心指标（1 分），计算每检索到一个相关文档时的精确率，并取这些精确率的平均值（2 分），能同时反映检索结果的相关性和排序合理性（1 分），是 Mean Average Precision（MAP）的基础（1 分）。\n\n- 得分点：**定义 \\+ 计算逻辑 \\+ 价值 \\+ 关联指标**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 18,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3593",
+    "year": 2025,
+    "line": 3593,
+    "originalNumber": "1",
+    "type": "名词解释",
+    "title": "推荐系统中的双塔模型（Two-Tower Model）",
+    "body": "- 答案：推荐系统中常用的召回 / 粗排模型（1 分），由用户塔和物品塔两个独立网络组成（1 分），分别将用户特征、物品特征映射为低维稠密向量（1 分），通过计算向量相似度（如余弦相似度）预估用户兴趣（1 分），核心优势是支持并行计算、推理速度快，适配海量物品库（1 分）。\n\n- 得分点：**定义 \\+ 结构 \\+ 核心逻辑 \\+ 优势**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 53,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3599",
+    "year": 2025,
+    "line": 3599,
+    "originalNumber": "2",
+    "type": "名词解释",
+    "title": "推荐系统中的冷启动（Cold Start）问题",
+    "body": "- 答案：推荐系统的核心挑战之一（1 分），指新用户、新物品或新平台缺乏足够交互数据（2 分），导致无法精准建模用户兴趣或物品特征的场景（1 分），解决方案包括内容特征利用、相似性推荐、流量调控等（1 分）。\n\n- 得分点：**定义 \\+ 场景 \\+ 核心问题 \\+ 解决方向**",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 56,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3611",
+    "year": 2025,
+    "line": 3611,
+    "originalNumber": "1",
+    "type": "简答题",
+    "title": "请简述倒排索引的构成及构建流程。",
+    "body": "答案：倒排索引是现代信息检索的核心数据结构，主要由两部分构成：一是字典，存储所有 distinct 术语（term），并关联术语的文档频率、指向 postings list 的指针；二是 postings list，存储包含该术语的文档 ID 列表（通常按文档 ID 排序），部分还会记录术语在文档中的位置信息。其构建流程如下：首先对文档集合进行文本预处理，包括分词（将文本切分为单词令牌）、归一化（统一大小写、处理缩写等）、词干提取和停用词过滤；然后生成（术语 \\- 文档 ID）键值对序列；接着按术语排序并合并同一术语的文档 ID，形成 postings list；最后构建字典，关联术语与对应的 postings list 及文档频率信息。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 1,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3617",
+    "year": 2025,
+    "line": 3617,
+    "originalNumber": "2",
+    "type": "简答题",
+    "title": "什么是 tf-idf 权重？请分别解释 tf 和 idf 的含义及计算逻辑。",
+    "body": "答案：tf\\-idf 权重是信息检索中常用的术语加权方案，用于衡量术语在文档中的重要性，核心是 “词频越高、文档频率越低，术语越重要”。tf（Term Frequency，词频）指术语 t 在文档 d 中出现的次数，计算逻辑为术语 t 在 d 中的出现次数，为避免相关性随词频线性增长，常采用对数形式（1\\+log \\(tf\\)，tf\\>0 时；否则为 0）。idf（Inverse Document Frequency，逆文档频率）反映术语的全局区分度，计算逻辑为 log \\(N/df\\)（N 为集合中文档总数，df 为包含术语 t 的文档数），目的是降低高频术语（如停用词）的权重，提升稀有术语的权重。最终 tf\\-idf 权重为 tf 值与 idf 值的乘积。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 7,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3623",
+    "year": 2025,
+    "line": 3623,
+    "originalNumber": "3",
+    "type": "简答题",
+    "title": "信息检索中常用的评估指标有哪些？请简述 Precision、Recall 和 F1-measure 的定义。",
+    "body": "答案：信息检索常用评估指标包括 Precision（精确率）、Recall（召回率）、F1\\-measure、MAP（平均平均精度）、NDCG（归一化折扣累积增益）等。Precision 指检索出的相关文档占所有检索文档的比例，公式为 P=TP/\\(TP\\+FP\\)，反映检索结果的 “纯净度”；Recall 指检索出的相关文档占集合中所有相关文档的比例，公式为 R=TP/\\(TP\\+FN\\)，反映检索结果的 “全面性”；F1\\-measure 是 Precision 和 Recall 的调和平均数，公式为 F1=2PR/\\(P\\+R\\)，用于综合平衡两者，当 Precision 和 Recall 同等重要时使用，其值越大说明检索效果越好。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 16,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3627",
+    "year": 2025,
+    "line": 3627,
+    "originalNumber": "4",
+    "type": "简答题",
+    "title": "请简述 CNN 的核心设计思想及两个关键机制（感受野和参数共享）的作用。",
+    "body": "答案：CNN 的核心设计思想是模拟人类视觉系统，通过捕捉图像中的局部特征并逐步组合为高阶特征，适配网格结构数据（如图像）的处理，避免全连接网络的参数冗余。感受野指神经元在输入图像上感知的局部区域，其作用是让神经元无需关注整个图像，仅聚焦局部关键模式（如边缘、纹理），降低计算复杂度；参数共享指同一卷积核在整个输入图像上重复使用相同参数，其作用是减少模型参数数量，提升训练效率，同时利用图像中相同模式在不同区域重复出现的特性，增强模型泛化能力。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 33,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3631",
+    "year": 2025,
+    "line": 3631,
+    "originalNumber": "5",
+    "type": "简答题",
+    "title": "RNN 与传统前馈神经网络的核心区别是什么？LSTM 如何解决 RNN 的梯度消失问题？",
+    "body": "答案：RNN 与传统前馈神经网络的核心区别在于 RNN 引入了 “记忆” 机制，通过隐藏层状态的循环传递，能够处理变长序列数据（如文本、语音），捕捉序列中的时序依赖关系，而前馈神经网络无法利用历史信息，仅能处理固定长度的输入。RNN 存在梯度消失问题（长期依赖信息传递时梯度趋近于 0），LSTM 通过设计门控机制解决该问题：遗忘门控制是否保留历史细胞状态信息，输入门决定新信息是否加入细胞状态，输出门控制细胞状态如何映射为隐藏层输出；细胞状态（cell state）采用线性更新方式，梯度传递时不易衰减，同时门控结构可动态调节信息的保留与遗忘，从而有效捕捉长期时序依赖。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 34,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3635",
+    "year": 2025,
+    "line": 3635,
+    "originalNumber": "6",
+    "type": "简答题",
+    "title": "自注意力机制的核心作用是什么？与 CNN、RNN 相比，它有哪些优势？",
+    "body": "答案：自注意力机制的核心作用是在序列数据中，通过计算每个位置与其他所有位置的注意力分数，自适应地捕捉位置间的依赖关系，无需依赖固定的局部窗口或时序顺序。与 CNN、RNN 相比，它的优势主要有三点：一是并行计算能力强，CNN 需按局部窗口滑动计算，RNN 需按时序顺序迭代，而自注意力可同时计算所有位置的依赖关系，训练效率更高；二是长距离依赖捕捉能力更强，CNN 的感受野需通过堆叠层扩大，RNN 易受梯度消失影响，自注意力可直接建模任意两个位置的关联；三是灵活性高，能够自适应分配注意力权重，更精准地聚焦关键信息。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 35,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3641",
+    "year": 2025,
+    "line": 3641,
+    "originalNumber": "9",
+    "type": "简答题",
+    "title": "推荐系统的召回环节有哪些常用方法？请举例说明至少三种。",
+    "body": "答案：推荐系统召回环节的核心是从海量物品中快速筛选出用户可能感兴趣的候选集，常用方法包括：一是协同过滤类方法，如 ItemCF（基于物品相似度，推荐与用户历史喜欢物品相似的物品）、UserCF（基于用户相似度，推荐相似用户喜欢的物品）；二是深度学习类方法，如双塔模型（将用户和物品分别通过神经网络映射为向量，计算余弦相似度进行召回）；三是基于内容或属性的方法，如类目 / 关键词召回（根据用户感兴趣的类目或关键词，匹配具有对应属性的物品）、地理位置召回（基于用户定位，推荐附近的优质内容）；此外还有聚类召回（将物品聚类，推荐用户感兴趣聚类中的物品）、Look\\-Alike 召回（基于种子用户扩散，找到相似用户喜欢的物品）等。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 52,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3645",
+    "year": 2025,
+    "line": 3645,
+    "originalNumber": "10",
+    "type": "简答题",
+    "title": "什么是物品冷启动问题？解决该问题的主要思路有哪些？",
+    "body": "答案：物品冷启动问题指新发布的物品因缺乏用户交互数据（如点击、点赞），无法通过传统依赖交互数据的方法（如 ItemCF、双塔模型 ID 嵌入）进行有效推荐的问题。解决该问题的主要思路的是利用物品自身属性和内容信息，而非用户交互数据：一是基于内容的召回，如类目 / 关键词召回（利用物品的类目、标签、关键词等属性匹配用户兴趣）；二是聚类召回（通过 CNN、BERT 等模型提取物品图文内容特征，聚类后推荐用户感兴趣聚类中的新物品）；三是 Look\\-Alike 召回（将与新物品有交互的用户作为种子用户，扩散到相似用户群体进行推荐）；四是改进双塔模型，如为新物品分配默认嵌入或利用相似高曝光物品的嵌入均值作为初始化。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 56,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3649",
+    "year": 2025,
+    "line": 3649,
+    "originalNumber": "11",
+    "type": "简答题",
+    "title": "向量空间模型中，为何使用余弦相似度而非欧氏距离进行文档与查询的匹配？",
+    "body": "答案：向量空间模型中，文档和查询均被表示为高维向量，核心需求是衡量两者的 “语义相似性” 而非 “空间距离”。欧氏距离的缺陷在于其受向量长度影响显著：同一文档若重复多次，向量长度会增大，欧氏距离会随之变化，但语义并未改变；而余弦相似度衡量的是两个向量的夹角余弦值，仅关注向量的方向（即术语的相对分布），不受向量长度的影响，更符合语义相似性的定义。例如，文档 d 和其复制版 d' 的欧氏距离较大，但余弦相似度为 1，准确反映了两者语义完全一致的特性，因此余弦相似度更适合文档与查询的匹配场景。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 9,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3653",
+    "year": 2025,
+    "line": 3653,
+    "originalNumber": "12",
+    "type": "简答题",
+    "title": "概率检索模型中，Jelinek-Mercer 平滑的核心思想是什么？它如何解决参数估计中的零概率问题？",
+    "body": "答案：Jelinek\\-Mercer 平滑的核心思想是通过混合文档自身的术语概率和集合层面的术语概率，对术语的条件概率进行估计，避免单一依赖文档数据导致的偏差。其具体公式为 P \\(t\\|d\\)=λP \\(t\\|M\\_d\\)\\+\\(1\\-λ\\) P \\(t\\|M\\_c\\)，其中 λ 为平滑参数，P \\(t\\|M\\_d\\) 是术语 t 在文档 d 中的最大似然估计概率，P \\(t\\|M\\_c\\) 是术语 t 在整个集合中的概率。在参数估计中，若术语 t 未在文档 d 中出现，P \\(t\\|M\\_d\\) 会为零，导致整个查询概率为零（一票否决问题）；而 Jelinek\\-Mercer 平滑通过引入集合概率 P \\(t\\|M\\_c\\)，让未在文档中出现的术语仍有非零概率，有效解决了零概率问题，同时 λ 的取值可平衡文档特异性和集合通用性。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 13,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3659",
+    "year": 2025,
+    "line": 3659,
+    "originalNumber": "1",
+    "type": "简答题",
+    "title": "Inverted Index（倒排索引）相比于线性扫描（Linear scan），为什么它是现代信息检索的核心数据结构？",
+    "body": "答案：Inverted Index 优于线性扫描的原因在于：\n\n- **效率**：线性扫描在文档集合很大（如 $N=100$万文档）时非常慢，因为需要遍历所有文档。倒排索引允许系统直接定位包含查询词的文档，避免处理不相关的文档。\n\n- **支持复杂查询**：倒排索引更容易支持邻近查询（Proximity queries）等操作，而线性扫描很难高效实现这一点。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 1,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3669",
+    "year": 2025,
+    "line": 3669,
+    "originalNumber": "2",
+    "type": "简答题",
+    "title": "在倒排索引构建中，Skip pointers（跳跃指针）的作用是什么？",
+    "body": "答案：Skip pointers 用于加速倒排记录表（Postings list）的合并（Merge）过程。如果在处理 AND 查询时，当前文档 ID 远小于另一个列表的当前 ID，可以通过 Skip pointers 跳过中间的文档，避免逐个比较，从而达到 $O(x+y)$ 以下的时间复杂度。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 4,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3675",
+    "year": 2025,
+    "line": 3675,
+    "originalNumber": "3",
+    "type": "简答题",
+    "title": "在处理布尔查询 `(A OR B) AND (C OR D)` 时，为了优化查询处理速度，应该采用什么策略？",
+    "body": "答案：应该按照 **Document Frequency**（文档频率）从小到大的顺序处理。 具体来说：\n\n- 先估算每个 OR 子句的大小（通常保守估计为词项文档频率之和）。\n\n- 按估算后的大小递增顺序处理这些组件。先处理结果集较小的部分可以尽早减少中间结果集的大小，从而减少后续合并操作的工作量。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 5,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3685",
+    "year": 2025,
+    "line": 3685,
+    "originalNumber": "4",
+    "type": "简答题",
+    "title": "在 Vector Space Model 中，计算 Query 和 Document 之间的相似度为什么使用 Cosine Similarity 而不是欧几里得距离（Euclidean distance）？",
+    "body": "答案：欧几里得距离对向量的长度非常敏感。如果一篇文档很长（包含很多词），其向量模长很大，即便它与查询在内容分布上非常相似，欧几里得距离也会很大（显示为不相似）。Cosine Similarity 通过长度归一化消除了文档长度的影响，只关注方向（即内容的分布）。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 9,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3691",
+    "year": 2025,
+    "line": 3691,
+    "originalNumber": "5",
+    "type": "简答题",
+    "title": "Okapi BM25 相比于传统的 BIM 模型做了哪些改进？公式中的参数 $k_1$ 和 $b$ 分别控制什么？",
+    "body": "答案：BM25 在 BIM 的基础上引入了 **Term Frequency \\(tf\\)**（非二值）和 **Document Length Normalization**。它更适合现代全文搜索。\n\n- $k_1$：控制词频（tf）的饱和度。当 $k_1=0$ 时退化为二值模型；$k_1$ 越大，词频的作用越明显（通常取 1\\.2 到 2\\.0）。\n\n- $b$：控制文档长度归一化的力度 \\($0 \\le b \\le 1$\\)。$b=1$ 表示完全归一化，$b=0$ 表示不进行长度归一化。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 11,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3701",
+    "year": 2025,
+    "line": 3701,
+    "originalNumber": "6",
+    "type": "简答题",
+    "title": "在信息检索的 Language Model (LM) 方法中，基本的思想是如何对文档进行排序的？",
+    "body": "答案： LM 方法将每个文档 $d$ 视为一个生成模型 $M_d$。对于给定的查询 $q$，我们计算该文档模型生成这个查询的概率 $P(q|M_d)$。文档按照这个生成概率的大小进行排序。即：我们寻找最可能“生成”出用户查询的那个文档模型。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 12,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3707",
+    "year": 2025,
+    "line": 3707,
+    "originalNumber": "7",
+    "type": "简答题",
+    "title": "定义 Precision（查准率）和 Recall（查全率），并解释它们之间的 Trade-off（权衡）。",
+    "body": "答案：\n\n- **Precision** = TP / \\(TP \\+ FP\\)：检索到的文档中，相关文档所占的比例（用户看到的有多少是没用的？）。\n\n- **Recall** = TP / \\(TP \\+ FN\\)：所有相关文档中，被系统检索到的比例（系统漏掉了多少好东西？）。\n\n- **Trade\\-off**：通常情况下，提高 Recall 会降低 Precision（例如返回所有文档，Recall 为 100%，但 Precision 极低）；提高 Precision 往往会降低 Recall（只返回最确定的那一个文档）。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 16,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3719",
+    "year": 2025,
+    "line": 3719,
+    "originalNumber": "1",
+    "type": "简答题",
+    "title": "简述推荐系统链路中 “召回 - 粗排 - 精排 - 重排” 各阶段的核心目标和特点。",
+    "body": "**答案**：\n\n- **召回**：核心目标是从海量物品库中快速筛选出用户可能感兴趣的数千个候选物品，特点是速度快、模型简单，需兼顾覆盖度和初步相关性，常见策略有双塔模型、ItemCF、类目召回等。\n\n- **粗排**：核心目标是对召回的数千个物品做初步排序，筛选出数百个优质物品送入精排，特点是模型复杂度适中、计算效率较高，在召回基础上提升排序精准度，常用三塔模型等轻量级模型。\n\n- **精排**：核心目标是对粗排输出的数百个物品做精准排序，特点是模型复杂度高、预测精准，会融合多维度特征和多目标预估（点击率、点赞率等），是决定推荐效果的核心环节。\n\n- **重排**：核心目标是提升推荐结果的多样性和用户体验，特点是在精排排序基础上，通过 MMR、DPP 等算法打散相似物品，同时满足业务规则（如控制广告频率）。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 51,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3733",
+    "year": 2025,
+    "line": 3733,
+    "originalNumber": "2",
+    "type": "简答题",
+    "title": "对比 BERT 和 GPT 的预训练方式、模型结构及核心能力差异。",
+    "body": "**答案**：\n\n- **预训练方式**：\n\n    - BERT 采用**双向 Masked Language Model（MLM）和下一句预测（NSP）**，MLM 随机掩码输入序列中的词项并预测，能捕捉双向上下文信息；\n\n    - GPT 采用**单向自回归语言建模**，通过前文预测下一个词项，仅能捕捉单向上下文信息。\n\n- **模型结构**：\n\n    - BERT 基于**Transformer 编码器**，编码器的自注意力为双向注意力；\n\n    - GPT 基于**Transformer 解码器**，解码器采用掩码自注意力，仅能关注前文。\n\n- **核心能力**：\n\n    - BERT 擅长**理解类任务**，如文本分类、命名实体识别、问答等；\n\n    - GPT 擅长**生成类任务**，如文本续写、对话生成、摘要生成等。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 40,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3757",
+    "year": 2025,
+    "line": 3757,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "在推荐系统中，ItemCF和UserCF的基本思想是什么？它们的主要区别在哪里？",
+    "body": "答案：\n\nItemCF（物品协同过滤）的基本思想是：如果用户喜欢物品A，且物品A与物品B相似，那么用户很可能喜欢物品B。UserCF（用户协同过滤）的基本思想是：如果用户A与用户B相似，且用户B喜欢某物品，那么用户A也很可能喜欢该物品。主要区别在于：ItemCF通过计算物品之间的相似度（基于喜欢两个物品的用户重叠度）来推荐，适合物品数量相对稳定的场景；UserCF通过计算用户之间的相似度（基于两个用户喜欢的物品重叠度）来推荐，适合用户兴趣变化较快的场景。ItemCF的召回流程是：用户→用户喜欢的物品→相似物品；UserCF的召回流程是：用户→相似用户→相似用户喜欢的物品。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 52,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3765",
+    "year": 2025,
+    "line": 3765,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "什么是双塔模型？它在召回阶段有什么优势？",
+    "body": "答案：\n\n双塔模型是一种用于推荐的神经网络架构，包含用户塔和物品塔两个独立的网络。用户塔输入用户特征（如用户ID、离散特征、统计特征等），输出用户向量；物品塔输入物品特征，输出物品向量。两个向量的余弦相似度作为用户对物品兴趣的预估值。在召回阶段的优势主要体现在：离线训练完成后，可以将所有物品向量预先存储到向量数据库中；线上召回时，只需计算一次用户向量，然后通过近似最近邻查找（如Faiss、Milvus）快速找到最相似的k个物品，计算量小、速度快。相比之下，精排模型需要对每个候选物品都做一次完整推理，计算量大。双塔模型通过分离用户和物品的特征处理，实现了高效的召回。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 53,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3773",
+    "year": 2025,
+    "line": 3773,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "什么是推荐系统中的重排？MMR算法如何提升推荐结果的多样性？",
+    "body": "答案：\n\n重排是在精排之后、最终展示之前的环节，主要目的是在保证推荐质量的同时提升多样性，避免推荐结果过于单一。MMR（Maximal Marginal Relevance）是一种常用的多样性算法。MMR在每一轮选择物品时，不仅考虑物品的精排分数（reward），还考虑它与已选中物品的相似度。MMR的分数公式为：MR\\_i = θ·reward\\_i \\- \\(1\\-θ\\)·max\\(sim\\(i,j\\)\\)，其中θ是平衡参数，sim\\(i,j\\)是物品i与已选中物品j的相似度。算法首先选择精排分数最高的物品，然后在剩余物品中选择MR分数最高的物品，重复k次。这样既保证了推荐质量（通过reward项），又保证了多样性（通过相似度惩罚项）。为了避免已选中物品过多导致多样性分数饱和，通常使用滑动窗口机制，只考虑最近选中的若干物品。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 55,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3781",
+    "year": 2025,
+    "line": 3781,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "什么是推荐系统中的物品冷启动问题？有哪些常见的解决方法？",
+    "body": "答案：\n\n物品冷启动是指新发布的物品缺少用户交互数据，导致推荐系统难以准确推荐的问题。常见解决方法包括：第一，改进双塔模型，新物品使用default embedding或利用相似高曝光物品的embedding向量；第二，类目和关键词召回，根据物品的类目、关键词等属性特征，从用户画像中找到感兴趣的类目/关键词，召回该类目/关键词下的最新笔记；第三，聚类召回，离线训练内容相似度模型，将物品映射到向量空间并聚类，线上根据用户历史行为找到感兴趣的cluster，召回该cluster下的新物品；第四，Look\\-Alike召回，将有交互的用户作为种子用户，通过用户相似度扩散到相似用户；第五，流量调控，通过提权（boost）和保量机制，确保新物品获得足够的曝光机会。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 56,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3789",
+    "year": 2025,
+    "line": 3789,
+    "originalNumber": "13",
+    "type": "简答题",
+    "title": "什么是过拟合？线性回归中如何缓解过拟合？",
+    "body": "答案：① 过拟合定义：模型在训练数据上表现极好（误差小），但在未见过的测试数据上表现差（误差大），本质是模型过度拟合训练数据中的噪声，而非学习到普遍规律；② 缓解方法：a\\. 正则化：在损失函数中加入L1（Lasso）或L2（Ridge）正则项，惩罚参数绝对值，使模型更平滑；b\\. 特征选择：剔除冗余、无关的特征，降低模型维度；c\\. 增加训练数据：用更多数据让模型学习普遍规律，减少噪声影响；d\\. 简化模型：选择低复杂度模型（如线性特征而非高次多项式特征）。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 21,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3795",
+    "year": 2025,
+    "line": 3795,
+    "originalNumber": "15",
+    "type": "简答题",
+    "title": "线性回归的“泛化能力”指什么？为什么测试集误差通常大于训练集误差？",
+    "body": "答案：① 泛化能力：模型对未参与训练的新数据（测试数据）的预测能力，是衡量模型实用性的核心指标；② 测试集误差大于训练集误差的原因：a\\. 训练过程中模型是基于训练数据优化的，天然更贴合训练数据的分布；b\\. 测试数据与训练数据存在分布差异（即使来自同一总体，也存在随机波动）；c\\. 模型可能学习到训练数据中的噪声，这些噪声在测试数据中不存在，导致测试误差升高；d\\. 过拟合场景下，模型过度贴合训练数据细节，对测试数据的适配性大幅下降，误差差距会更明显。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 21,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3801",
+    "year": 2025,
+    "line": 3801,
+    "originalNumber": "15",
+    "type": "简答题",
+    "title": "解释Softmax函数的数学形式与物理意义。",
+    "body": "答案：① 数学形式：对于k分类任务，给定线性输出z₁,z₂,…,zₖ（zᵢ=wᵢ·x \\+ bᵢ），Softmax函数将其转换为类别概率pᵢ = e^zᵢ / Σ（j=1到k）e^zⱼ；② 物理意义：a\\. 归一化：将任意线性输出转换为\\[0,1\\]区间的概率，且所有类别概率之和为1，满足概率分布的基本要求；b\\. 放大差异：指数函数会放大不同zᵢ之间的差距，使“优势类别”的概率更接近1，“劣势类别”的概率更接近0，增强分类的确定性；c\\. 概率解释：pᵢ表示输入x属于类别i的概率，可直接用于多分类决策（选择概率最大的类别）。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 30,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3807",
+    "year": 2025,
+    "line": 3807,
+    "originalNumber": "12",
+    "type": "简答题",
+    "title": "为什么深层神经网络训练需要反向传播算法？梯度下降与反向传播的关系是什么？",
+    "body": "答案：① 反向传播的必要性：深层神经网络包含大量参数（权重w、偏置b），直接计算损失函数对每个参数的梯度极其复杂；反向传播通过链式法则，从输出层反向推导各层参数的梯度，大幅降低计算复杂度，使深层网络的参数优化可行。② 两者关系：反向传播是“计算梯度的方法”，梯度下降是“利用梯度更新参数的优化算法”；反向传播为梯度下降提供关键的梯度信息，梯度下降依赖这些梯度沿负方向调整参数，两者协同完成模型训练——先通过反向传播算梯度，再通过梯度下降更参数。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 31,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3813",
+    "year": 2025,
+    "line": 3813,
+    "originalNumber": "13",
+    "type": "简答题",
+    "title": "简述深度学习与传统机器学习（如逻辑回归、SVM）的核心区别。",
+    "body": "答案：① 特征提取方式：传统机器学习依赖人工特征工程（如手动设计图像的边缘特征、文本的TF\\-IDF特征），深度学习通过多层网络自动学习高层抽象特征（无需人工干预）；② 模型结构：传统机器学习多为浅层模型（如逻辑回归无隐藏层、SVM仅含核函数映射），深度学习是含多个隐藏层的深层模型；③ 数据与算力需求：传统机器学习对数据量要求较低，算力需求小；深度学习需海量训练数据才能充分学习特征，且依赖GPU等算力支持；④ 表达能力：传统机器学习难以处理复杂非线性问题（如图像识别、自然语言理解），深度学习通过多层非线性变换，具备更强的复杂规律学习能力。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 29,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3819",
+    "year": 2025,
+    "line": 3819,
+    "originalNumber": "14",
+    "type": "简答题",
+    "title": "什么是“梯度消失”？深层神经网络中如何缓解这一问题？",
+    "body": "答案：① 梯度消失定义：训练深层网络时，梯度通过反向传播从输出层向输入层传递，若使用Sigmoid等激活函数，梯度会随着层数增加逐渐趋近于0，导致浅层参数更新停滞，模型无法学习。② 缓解方法：a\\. 更换激活函数：用ReLU（梯度在正区间恒为1）替代Sigmoid，避免梯度衰减；b\\. 残差连接：如Residual Net的跳跃连接，让梯度直接传递到浅层；c\\. 批量归一化（Batch Normalization）：标准化各层输入，稳定梯度分布；d\\. 合理初始化参数：避免初始参数过大或过小，减少梯度衰减的初始影响。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 32,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3825",
+    "year": 2025,
+    "line": 3825,
+    "originalNumber": "15",
+    "type": "简答题",
+    "title": "卷积神经网络（CNN）除了图像分类，还可应用于哪些领域？请举例说明并简要解释适配性。",
+    "body": "答案：① 自然语言处理（NLP）：如TextCNN用于文本分类，将文本的词向量矩阵视为“文本图像”（序列长度×词向量维度），通过卷积核提取局部语义特征（如短语、短句），适配文本的局部语义相关性；② 语音识别：将语音的频谱图（时间×频率）视为二维图像，CNN提取频谱图的局部特征（如声调、音节），适配语音的时频局部相关性；③ 围棋/棋盘游戏：如AlphaGo将围棋棋盘（19×19）视为二维网格，CNN提取局部棋形特征（如活棋、断点），适配棋盘的局部战术规律；④ 目标检测：如YOLO、Faster R\\-CNN，通过CNN提取图像特征并预测目标的位置和类别，适配目标在图像中的局部存在特性。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 33,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3831",
+    "year": 2025,
+    "line": 3831,
+    "originalNumber": "15",
+    "type": "简答题",
+    "title": "RNN系列模型在自然语言处理（NLP）中有哪些典型应用？请举例说明并简要解释适配性。",
+    "body": "答案：① 文本生成：如诗歌生成、对话系统，RNN/LSTM/GRU能建模词语间的时序依赖，按顺序生成连贯文本；② 机器翻译：如英文到中文翻译，序列到序列模型（编码器\\+解码器）\\+ Attention机制能处理输入输出长度不同的序列，适配翻译任务；③ 情感分析：如判断文本正面/负面情绪，双向RNN能捕捉上下文依赖（如转折关系），提升分析精度；④ 命名实体识别：如识别文本中的人名、地名，双向RNN\\+CRF能利用双向时序信息，准确标注实体边界；⑤ 语音识别：如语音转文字，CTC\\+GRU能处理语音序列与文本序列的对齐问题，适配无标注对齐的场景。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 34,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3837",
+    "year": 2025,
+    "line": 3837,
+    "originalNumber": "15",
+    "type": "简答题",
+    "title": "自注意力（Self-attention）在自然语言处理（NLP）和计算机视觉（CV）中的典型应用有哪些？",
+    "body": "答案：① NLP领域：a\\. 机器翻译（Transformer模型的核心组件），捕捉词语间语义依赖；b\\. 文本分类/情感分析（BERT模型），捕捉上下文语义；c\\. 命名实体识别，捕捉实体与上下文的关联；d\\. 文本生成，建模词语时序依赖；② CV领域：a\\. 图像分类（Vision Transformer，ViT），将图像patch视为序列，捕捉patch间关联；b\\. 目标检测（DETR），用自注意力替代锚框，建模目标间关系；c\\. 图像生成（Self\\-Attention GAN），提升生成图像的细节一致性；d\\. 语义分割，捕捉像素与区域的关联。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 35,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3843",
+    "year": 2025,
+    "line": 3843,
+    "originalNumber": "12",
+    "type": "简答题",
+    "title": "解释BERT与GPT的核心差异（结构、预训练任务、适用场景）。",
+    "body": "答案：① 结构差异：BERT基于Transformer Encoder（双向注意力），无掩码机制；GPT基于Transformer Decoder（掩码自注意力），避免未来信息泄露；② 预训练任务差异：BERT是自编码模型（Autoencoder），核心任务是掩码预测（双向上下文）；GPT是自回归模型（Autoregressive），核心任务是下一个token生成（单向上下文）；③ 适用场景差异：BERT适配语义理解类任务（文本分类、问答、命名实体识别）；GPT适配文本生成类任务（诗歌生成、对话系统、文本续写）。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 40,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3849",
+    "year": 2025,
+    "line": 3849,
+    "originalNumber": "11",
+    "type": "简答题",
+    "title": "简述LMIR（语言模型检索）的核心思想与排序逻辑。",
+    "body": "答案：① 核心思想：将每个文档视为一个语言模型，假设用户的查询是从该模型中随机生成的；② 排序逻辑：按文档生成查询的概率P\\(q\\|d\\)降序排列文档；③ 概率推导：根据贝叶斯公式，P\\(d\\|q\\) ∝ P\\(q\\|d\\)P\\(d\\)，由于P\\(q\\)对所有文档相同，且默认P\\(d\\)均匀（所有文档先验概率相同），因此排序等价于按P\\(q\\|d\\)排序。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 12,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3855",
+    "year": 2025,
+    "line": 3855,
+    "originalNumber": "14",
+    "type": "简答题",
+    "title": "简述LMIR（语言模型检索）与向量空间模型（VSM）的核心区别。",
+    "body": "答案：① 理论基础：LMIR基于概率论（生成模型），VSM基于线性代数（几何相似度）；② 核心指标：LMIR用P\\(q\\|d\\)（生成概率）排序，VSM用余弦相似度排序；③ 词频与归一化：LMIR用原始词频，概率本身隐含长度归一化；VSM需单独进行长度归一化（如余弦归一化）；④ 全局信息利用：LMIR通过平滑融合语料库概率（类似IDF的作用），VSM直接使用IDF加权。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 12,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3861",
+    "year": 2025,
+    "line": 3861,
+    "originalNumber": "16",
+    "type": "简答题",
+    "title": "已知语料库包含两个文档：d1（“Xerox reports a profit but revenue is down”，长度|d1|=8）、d2（“Lucene narrows quarter loss but revenue decreases further”，长度|d2|=8）；查询q=“revenue down”；语料库总词数T=16，cf_revenue=2（revenue在语料库出现2次），cf_down=1（down在语料库出现1次）。使用Jelinek-Mercer平滑（λ=1/2）计算P(q|d1)和P(q|d2)，并排序。",
+    "body": "答案：\n\n步骤1：明确核心公式\n\nP\\(q\\|d\\) = P\\(revenue\\|d\\) × P\\(down\\|d\\)\n\n其中，P\\(t\\|d\\) = \\[λ×\\(tf\\_t,d/\\|d\\|\\) \\+ \\(1\\-λ\\)×\\(cf\\_t/T\\)\\]  \n\n步骤2：计算各词项的概率  \n\n- 词项“revenue”：tf\\_revenue,d1=1，tf\\_revenue,d2=1\n\nP\\(revenue\\|d1\\) = \\(1/2×1/8\\) \\+ \\(1/2×2/16\\) = 1/16 \\+ 1/16 = 2/16 = 1/8\n\nP\\(revenue\\|d2\\) = 同d1 = 1/8  \n\n- 词项“down”：tf\\_down,d1=1，tf\\_down,d2=0\n\nP\\(down\\|d1\\) = \\(1/2×1/8\\) \\+ \\(1/2×1/16\\) = 1/16 \\+ 1/32 = 3/32\n\nP\\(down\\|d2\\) = \\(1/2×0/8\\) \\+ \\(1/2×1/16\\) = 0 \\+ 1/32 = 1/32  \n\n步骤3：计算P\\(q\\|d\\)  \n\n- P\\(q\\|d1\\) = 1/8 × 3/32 = 3/256 ≈ 0\\.0117  \n\n- P\\(q\\|d2\\) = 1/8 × 1/32 = 1/256 ≈ 0\\.0039  \n\n    步骤4：排序\n\n    d1 \\> d2（P\\(q\\|d1\\) \\> P\\(q\\|d2\\)）  \n\n    最终答案：P\\(q\\|d1\\)=3/256，P\\(q\\|d2\\)=1/256，排序为d1优于d2。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 13,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3897",
+    "year": 2025,
+    "line": 3897,
+    "originalNumber": "17",
+    "type": "简答题",
+    "title": "沿用第1题的文档和语料库信息，使用Dirichlet平滑（α=8）计算P(q|d1)和P(q|d2)（提示：P(t|Mc)=cf_t/T）。",
+    "body": "答案：\n\n步骤1：明确核心公式\n\nP\\(t\\|d\\) = \\(tf\\_t,d \\+ α×P\\(t\\|Mc\\)\\) / \\(\\|d\\| \\+ α\\)\n\nP\\(q\\|d\\) = P\\(revenue\\|d\\) × P\\(down\\|d\\)  \n\n步骤2：计算P\\(t\\|Mc\\)  \n\n- P\\(revenue\\|Mc\\) = cf\\_revenue/T = 2/16 = 1/8  \n\n- P\\(down\\|Mc\\) = cf\\_down/T = 1/16  \n\n    步骤3：计算各词项的P\\(t\\|d\\)  \n\n- 词项“revenue”：\n\nP\\(revenue\\|d1\\) = \\(1 \\+ 8×1/8\\)/\\(8\\+8\\) = \\(1\\+1\\)/16 = 2/16 = 1/8\n\nP\\(revenue\\|d2\\) = \\(1 \\+ 8×1/8\\)/16 = 2/16 = 1/8  \n\n- 词项“down”：\n\nP\\(down\\|d1\\) = \\(1 \\+ 8×1/16\\)/\\(16\\) = \\(1 \\+ 0\\.5\\)/16 = 1\\.5/16 = 3/32\n\nP\\(down\\|d2\\) = \\(0 \\+ 8×1/16\\)/16 = \\(0\\.5\\)/16 = 1/32  \n\n步骤4：计算P\\(q\\|d\\)  \n\n- P\\(q\\|d1\\) = 1/8 × 3/32 = 3/256 ≈ 0\\.0117  \n\n- P\\(q\\|d2\\) = 1/8 × 1/32 = 1/256 ≈ 0\\.0039  \n\n    最终答案：P\\(q\\|d1\\)=3/256，P\\(q\\|d2\\)=1/256，排序为d1优于d2。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 14,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3937",
+    "year": 2025,
+    "line": 3937,
+    "originalNumber": "11",
+    "type": "简答题",
+    "title": "简述倒排索引的核心优势及构建流程。",
+    "body": "答案：① 核心优势：a\\. 存储高效（仅存储非零元素，解决稀疏矩阵问题）；b\\. 查询快速（直接定位含查询词的文档，无需遍历所有文档）；c\\. 支持多种查询（布尔、短语、邻近查询）。② 构建流程：a\\. 文本预处理：分词（Tokenization）、归一化（大小写统一、词干提取、停用词过滤）；b\\. 生成词项\\-文档ID对：记录每个词项在哪些文档中出现；c\\. 排序：按词项字典序\\+文档ID升序排序；d\\. 合并与构建：合并同一词项的文档ID，生成postings列表，构建词典（含词项、文档频率、postings指针）。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 1,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3941",
+    "year": 2025,
+    "line": 3941,
+    "originalNumber": "12",
+    "type": "简答题",
+    "title": "解释布尔检索模型的优缺点及适用场景。",
+    "body": "答案：① 优点：a\\. 逻辑清晰，易于理解和实现；b\\. 查询速度快（基于倒排索引的合并操作）；c\\. 精确匹配，适合需要明确结果的场景。② 缺点：a\\. 无相关性排序，无法区分文档优先级；b\\. 对查询语法要求高（需正确使用AND/OR/NOT）；c\\. 无法处理模糊查询、短语查询（普通布尔模型）。③ 适用场景：a\\. 结构化数据检索（如邮件、图书馆目录）；b\\. 需精确匹配的场景（如法律文档检索）；c\\. 简单查询需求（如“含A且不含B”）。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 2,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3947",
+    "year": 2025,
+    "line": 3947,
+    "originalNumber": "11",
+    "type": "简答题",
+    "title": "简述tf-idf加权的计算步骤及各部分的意义。",
+    "body": "答案：① 计算词项频率（tf）：统计词项t在文档d中的出现次数tfₜ,d；② tf加权：常用对数加权（1\\+log\\(tfₜ,d\\)），抑制高频词过度影响；③ 计算逆文档频率（idf）：idfₜ=log\\(N/dfₜ\\)，N为语料库文档总数，dfₜ为含t的文档数，衡量词项的全局信息量；④ 计算tf\\-idf：tf\\-idfₜ,d = tf加权 × idfₜ，综合词项在文档中的重要性和全局稀有度。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 7,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3951",
+    "year": 2025,
+    "line": 3951,
+    "originalNumber": "12",
+    "type": "简答题",
+    "title": "为什么向量空间模型需要长度归一化？常用的归一化方式是什么？",
+    "body": "答案：① 归一化的必要性：长文档可能因包含更多词项导致向量长度更长，若不归一化，相似度会偏向长文档，无法公平比较长短文档；② 常用方式：L2归一化（欧几里得归一化），将向量各元素除以向量的L2范数（√Σw²），使向量变为单位向量，相似度仅由夹角决定。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 9,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3955",
+    "year": 2025,
+    "line": 3955,
+    "originalNumber": "13",
+    "type": "简答题",
+    "title": "对比布尔检索模型与向量空间模型的优缺点。",
+    "body": "答案：① 布尔检索：优点是逻辑清晰、查询速度快；缺点是无相关性排序（要么匹配要么不匹配）、对查询语法要求高、易出现“结果过多或过少”；② 向量空间模型：优点是支持排序检索、能区分相关性高低、对用户更友好（无需布尔语法）；缺点是计算复杂度高（高维向量运算）、依赖词项加权的合理性、忽略词项顺序（词袋模型）。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 10,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3959",
+    "year": 2025,
+    "line": 3959,
+    "originalNumber": "14",
+    "type": "简答题",
+    "title": "解释“词袋模型（Bag of Words）”的含义及局限性。",
+    "body": "答案：① 含义：将文档视为词项的集合，忽略词项的顺序和语法结构（如“我爱你”和“你爱我”向量相同）；② 局限性：丢失词项的位置信息，无法处理短语查询（如“machine learning”）、歧义句（如“咬死了猎人的狗”），仅能捕捉词项的共现关系。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 6,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3965",
+    "year": 2025,
+    "line": 3965,
+    "originalNumber": "16",
+    "type": "简答题",
+    "title": "已知语料库文档总数N=10000，词项t1的文档频率dfₜ₁=100，词项t2的文档频率dfₜ₂=1000。某文档d中t1出现5次，t2出现8次。请计算t1和t2在d中的tf-idf权重（tf采用对数加权1+log(tf)，idf以10为底）。",
+    "body": "答案：\n\n步骤1：计算idf  \n\n- idfₜ₁=log₁₀\\(N/dfₜ₁\\)=log₁₀\\(10000/100\\)=log₁₀\\(100\\)=2  \n\n- idfₜ₂=log₁₀\\(10000/1000\\)=log₁₀\\(10\\)=1  \n\n    步骤2：计算tf加权  \n\n- tf加权ₜ₁=1\\+log₁₀\\(5\\)=1\\+0\\.69897≈1\\.699  \n\n- tf加权ₜ₂=1\\+log₁₀\\(8\\)=1\\+0\\.90309≈1\\.903  \n\n    步骤3：计算tf\\-idf  \n\n- tf\\-idfₜ₁=1\\.699×2≈3\\.398  \n\n- tf\\-idfₜ₂=1\\.903×1≈1\\.903  \n\n    最终答案：t1的tf\\-idf≈3\\.40，t2的tf\\-idf≈1\\.90。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 8,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3991",
+    "year": 2025,
+    "line": 3991,
+    "originalNumber": "11",
+    "type": "简答题",
+    "title": "简述精确率（Precision）与召回率（Recall）的权衡关系（Trade-off）。",
+    "body": "答案：① 权衡逻辑：精确率和召回率通常呈反向关系——提高精确率（如严格筛选结果）可能导致召回率下降（遗漏部分相关文档）；提高召回率（如扩大检索范围）可能导致精确率下降（引入更多无关文档）；② 举例：检索时仅返回前3条结果，精确率可能很高但召回率低；返回所有文档，召回率为1但精确率极低；③ 应用场景：需根据需求侧重调整——网页搜索侧重精确率，法律检索侧重召回率，F₁分数可综合两者。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 16,
+    "duplicate": false
+  },
+  {
+    "id": "2025-3997",
+    "year": 2025,
+    "line": 3997,
+    "originalNumber": "16",
+    "type": "简答题",
+    "title": "已知某查询的总相关文档数为8篇，检索系统返回10篇文档，其中真正相关的有5篇。请计算精确率（Precision）、召回率（Recall）和F₁分数。",
+    "body": "答案：\n\n步骤1：明确核心公式  \n\n- 精确率P = 检索到的相关文档数 / 检索到的总文档数 = TP/\\(TP\\+FP\\)  \n\n- 召回率R = 检索到的相关文档数 / 总相关文档数 = TP/\\(TP\\+FN\\)  \n\n- F₁ = 2×P×R/\\(P\\+R\\)  \n\n    步骤2：代入数值计算  \n\n- TP=5（检索到的相关文档），TP\\+FP=10（检索到的总文档），TP\\+FN=8（总相关文档）  \n\n- P=5/10=0\\.5（50%）  \n\n- R=5/8=0\\.625（62\\.5%）  \n\n- F₁=2×0\\.5×0\\.625/\\(0\\.5\\+0\\.625\\)=0\\.625/\\(1\\.125\\)≈0\\.555（55\\.5%）  \n\n    最终答案：精确率=50%，召回率=62\\.5%，F₁≈55\\.5%。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 17,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4023",
+    "year": 2025,
+    "line": 4023,
+    "originalNumber": "14",
+    "type": "简答题",
+    "title": "为什么推荐系统需要“重排”环节？核心优化手段有哪些？",
+    "body": "答案：① 重排的必要性：精排侧重精准度，可能导致结果同质化（如连续推荐同一类笔记），且未考虑平台生态（如广告插入），重排可弥补这些缺陷；② 核心优化手段：a\\. 多样性抽样（MMR、DPP），避免内容重复；b\\. 规则打散，降低相似笔记的连续展示；c\\. 生态调整，插入广告、运营推广内容，平衡用户体验与平台收益。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 55,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4029",
+    "year": 2025,
+    "line": 4029,
+    "originalNumber": "22",
+    "type": "简答题",
+    "title": "说明RNN、LSTM、GRU的关系及核心差异。",
+    "body": "答案：\n\n- 关系：LSTM和GRU是RNN的改进版本，均用于解决RNN的梯度消失问题，适用于长序列数据；\n\n- 核心差异：LSTM通过输入门、遗忘门、输出门及细胞状态存储长期信息；GRU简化门控结构，仅保留重置门和更新门，参数更少，计算效率更高，效果与LSTM相近。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 34,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4039",
+    "year": 2025,
+    "line": 4039,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "简述布尔检索模型与向量空间模型的核心区别。",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 10,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4043",
+    "year": 2025,
+    "line": 4043,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "简述倒排索引中跳表（Skip Pointers）的作用及原理。",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 4,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4047",
+    "year": 2025,
+    "line": 4047,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "简述信息检索系统评价中 Precision 和 Recall 的定义及二者的权衡关系。",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 16,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4051",
+    "year": 2025,
+    "line": 4051,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "简述生成式 AI 与传统判别式 AI 的核心区别。",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 38,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4055",
+    "year": 2025,
+    "line": 4055,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "什么是过拟合？在机器学习模型（如线性回归）中如何缓解过拟合？",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 21,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4059",
+    "year": 2025,
+    "line": 4059,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "简述逻辑回归与线性回归的核心区别及适用场景。",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 20,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4063",
+    "year": 2025,
+    "line": 4063,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "什么是自监督学习？在大语言模型中自监督学习的典型任务是什么？",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 39,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4067",
+    "year": 2025,
+    "line": 4067,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "简述推荐系统中协同过滤的两种核心类型（UserCF 和 ItemCF）的原理。",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 52,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4071",
+    "year": 2025,
+    "line": 4071,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "什么是推荐系统中的冷启动问题？在推荐系统中如何缓解物品冷启动？",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 56,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4075",
+    "year": 2025,
+    "line": 4075,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "简述推荐系统中双塔模型的 Pointwise 与 Pairwise 训练方式的核心差异。",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 54,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4079",
+    "year": 2025,
+    "line": 4079,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "简述神经网络中激活函数的作用及 Sigmoid 激活函数的特点。",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 30,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4083",
+    "year": 2025,
+    "line": 4083,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "简述 Transformer 模型的核心组件及自注意力机制的作用。",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 37,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4087",
+    "year": 2025,
+    "line": 4087,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "什么是离散特征的 Embedding？其相较于 One-Hot 编码的核心优势是什么？",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 46,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4091",
+    "year": 2025,
+    "line": 4091,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "简述基于大语言模型的AI Agent 与传统问答型 AI 的区别。",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 50,
+    "duplicate": false
+  },
+  {
+    "id": "2025-4095",
+    "year": 2025,
+    "line": 4095,
+    "originalNumber": null,
+    "type": "简答题",
+    "title": "什么是RLHF（基于人类反馈的强化学习）？其在大语言模型训练中的作用是什么？",
+    "body": "",
+    "hasAnswer": false,
+    "hasMissingImage": false,
+    "unit": 42,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1609",
+    "year": 2026,
+    "line": 1609,
+    "originalNumber": "4",
+    "type": "名词解释",
+    "title": "精确率与召回率（Precision and Recall）",
+    "body": "参考答案：\n\n  精确率和召回率是信息检索系统中常用的效果评价指标（1 分）。精确率又称查准率，指检索\n到的相关文档数占全部检索文档数的比例（1 分），用于衡量检索结果的准确程度（1 分）；\n\n召回率又称查全率，指检索到的相关文档数占文档集合中全部相关文档数的比例（1 分），用\n\n于衡量检索系统对相关文档的覆盖程度（1 分）。\n\n题解：\n\n根据文档是否相关及是否被检索，可以构建如下混淆矩阵。\n\n\n\n\n根据混淆矩阵：\n\n                                         TP\n                         Precision =\n                                       TP + FP\n                                       TP\n                          Recall =\n                                     TP + FN\n\n得分点： 评价指标定义、精确率公式、精确率作用、召回率公式、召回率作用。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 16,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1641",
+    "year": 2026,
+    "line": 1641,
+    "originalNumber": "5",
+    "type": "名词解释",
+    "title": "归一化折损累积增益（Normalized Discounted Cumulative Gain，NDCG）",
+    "body": "参考答案：\n\nNDCG 是一种用于评价检索结果或推荐结果排序质量的指标（1 分），支持文档的多级相关性\n\n评价（1 分），通过增益函数体现不同相关性等级的价值（1 分），通过位置折损降低排名靠\n\n后文档的贡献（1 分），将实际排序的 DCG 除以理想排序的 IDCG，实现归一化评价（1 分）。\n\n题解：\n一种常见的 DCG 计算方式为：\n                                K          re l i\n                                         2 −1\n                       DCG @ K = ∑ ❑\n                                i=1    log 2 ⁡(i + 1)\n\n其中，re l i为第 i 个结果的相关性等级。\n\n将文档按照相关性等级从高到低进行理想排序，计算 IDCG：\n\n                                       DCG @ K\n                        NDCG @ K =\n                                      IDCG @ K\n\n当 IDCG 大于 0 时，NDCG 取值通常在 0 至 1 之间，越接近 1 表示实际排序越接近理想排序。\n\n相同相关性等级的文档，排名越靠前，其对 DCG 的贡献越大。\n\n得分点： 指标定义、多级相关性、增益函数、位置折损、归一化方法。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 19,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1675",
+    "year": 2026,
+    "line": 1675,
+    "originalNumber": "3",
+    "type": "名词解释",
+    "title": "主成分分析（Principal Component Analysis，PCA）",
+    "body": "参考答案：\n\n主成分分析是一种常用的无监督线性降维方法（1 分），通过正交线性变换将原始变量转换为\n\n一组互不相关的主成分（1 分），按照各主成分所解释的方差大小进行排序（1 分），选取前\n\n若干个主成分（1 分），在降低数据维度的同时尽可能保留原始数据中的方差信息（1 分）。\n\n题解：\n\nPCA 的基本过程包括：\n\n（1）对原始数据进行中心化，必要时进行标准化。\n\n（2）计算数据的协方差矩阵。\n\n（3）计算协方差矩阵的特征值和特征向量。\n\n（4）将特征值从大到小排列，选取前 k 个特征值对应的特征向量。\n\n（5）将原始数据投影到选定特征向量构成的低维空间中。\n\n例如，某三维数据集的协方差矩阵具有三个特征值，分别为 6、3、1。若保留前两个主成分，\n\n则累计方差贡献率为：\n                                  6+3\n                            η=         = 90 %\n                                 6+3+1\n\n 得分点： 无监督降维、线性变换、正交主成分、方差排序、方差信息保留。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 23,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1711",
+    "year": 2026,
+    "line": 1711,
+    "originalNumber": "1",
+    "type": "名词解释",
+    "title": "决策树（Decision Tree）",
+    "body": "参考答案：\n\n 决策树是一种树形结构的监督学习模型（1 分），由根节点、内部节点、分支和叶节点组成\n\n （1 分），通过信息增益、信息增益率或基尼指数等指标选择划分属性（1 分），递归地将数\n\n 据划分为不同子集（1 分），最终由叶节点给出类别预测或数值预测结果（1 分）。\n\n 题解：\n\n 决策树将复杂的分类过程转换为一系列具有明确含义的条件判断。其中：\n\n1. 根节点：表示初始数据集合。\n\n1. 内部节点：表示对某个属性的判断。\n\n1. 分支：表示属性判断的不同结果。\n\n1. 叶节点：表示最终预测结果。\n\n 得分点： 模型定义、树形结构、属性划分、递归构建、预测结果。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 26,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1735",
+    "year": 2026,
+    "line": 1735,
+    "originalNumber": "2",
+    "type": "名词解释",
+    "title": "朴素贝叶斯分类（Naive Bayes Classification）",
+    "body": "参考答案：\n\n 朴素贝叶斯分类是一种基于贝叶斯定理的概率分类方法（1 分），在给定类别的条件下假设各\n\n 特征之间相互独立（1 分），通过计算不同类别的先验概率与特征条件概率（1 分），估计类\n\n 别的后验概率（1 分），并选择后验概率最大的类别作为预测结果（1 分）。\n\n 题解：\n\n 贝叶斯公式为：\n\n                                      P( X | C ) P(C )\n                         P(C | X )=\n                                          P( X )\n引入条件独立假设后：\n                                         n\n                      P(C | X )∝ P(C ) ∏ ❑ P( x i | C )\n                                        i=1\n\n\n最终分类结果为：\n                     ^                       n\n                     C =arg ⁡max P(C ) ∏ ❑ P( x i | C )\n                               C         i=1\n\n\n该条件独立假设能够简化高维特征联合概率的计算，因此朴素贝叶斯常用于垃圾邮件识别、新\n\n闻分类和情感分析。\n\n得分点： 贝叶斯定理、条件独立假设、先验概率、后验概率、分类规则。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 25,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1771",
+    "year": 2026,
+    "line": 1771,
+    "originalNumber": "3",
+    "type": "名词解释",
+    "title": "K 近邻算法（K-Nearest Neighbors，KNN）",
+    "body": "参考答案：\n\nKNN 是一种基于实例的监督学习方法（1 分），通过计算待预测样本与训练样本之间的距离\n\n（1 分），选取距离最近的 K 个样本（1 分），根据这些样本的类别进行多数投票，或根据其\n\n数值标签进行平均或加权计算（1 分），从而完成分类或回归任务（1 分）。\n\n题解：\n\nKNN 属于惰性学习（Lazy Learning）方法，通常不需要预先训练复杂的参数模型，而是在预\n\n测时搜索最近邻样本。\n\n其性能主要受到以下因素的影响：\n\n（1）K 值的选择。\n\n（2）距离度量方式。\n\n（3）数据属性的数值尺度。\n\n（4）训练样本的数量及分布。\n\n得分点： 实例学习、距离度量、邻居选择、预测规则、算法用途。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 24,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1799",
+    "year": 2026,
+    "line": 1799,
+    "originalNumber": "4",
+    "type": "名词解释",
+    "title": "随机森林（Random Forest）",
+    "body": "参考答案：\n随机森林是一种以决策树为基础的集成学习方法（1 分），通过自助抽样（Bootstrap）生成\n\n不同训练子集（1 分），在决策树节点划分时随机选择候选特征（1 分），构建多棵具有差异\n\n性的决策树并通过多数投票或平均运算得到最终预测结果（1 分），从而降低模型方差并改善\n\n泛化性能（1 分）。\n\n题解：\n\n随机森林具有两种主要的随机性：\n\n样本随机性：通过有放回抽样获得不同的训练样本集合。\n\n特征随机性：在节点划分时，从随机选取的候选特征中寻找较优划分属性。\n\n这两种随机性能够降低不同决策树之间的相关性，从而发挥集成学习的优势。\n\n得分点： 集成学习、自助抽样、随机特征、预测融合、泛化能力。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 27,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1825",
+    "year": 2026,
+    "line": 1825,
+    "originalNumber": "2",
+    "type": "名词解释",
+    "title": "协同过滤（Collaborative Filtering，CF）",
+    "body": "参考答案：\n\n协同过滤是一种利用用户群体历史交互行为进行个性化推荐的方法（1 分），通过用户评分、\n\n点击、购买等信息建立用户—物品交互关系（1 分），计算用户之间或物品之间的相似性，或\n\n者学习潜在协同表示（1 分），预测目标用户对未交互物品的兴趣程度（1 分），典型方法包\n\n括 UserCF、ItemCF 和基于矩阵分解的协同过滤（1 分）。\n\n题解：\n\n\n\n\nUserCF 关注用户之间的兴趣相似关系；ItemCF 关注物品之间由用户行为反映出的相似关系。\n两者通常不需要直接分析物品的文本内容。\n\n得分点： 用户群体行为、交互关系、相似性或潜在表示、兴趣预测、典型方法。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 52,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1850",
+    "year": 2026,
+    "line": 1850,
+    "originalNumber": "1",
+    "type": "名词解释",
+    "title": "反向传播（Backpropagation，BP）",
+    "body": "参考答案：\n\n反向传播是一种用于训练人工神经网络的梯度计算算法（1 分），首先通过前向传播获得模型\n\n预测结果并计算损失函数（1 分），再利用微积分中的链式法则（1 分），从输出层向输入方\n\n向逐层计算损失函数对各层参数的梯度（1 分），为梯度下降等优化算法更新模型参数提供依\n\n据（1 分）。\n\n题解：\n\n神经网络训练通常包括三个环节：\n\n前向传播：根据当前模型参数计算预测结果。\n\n反向传播：计算损失函数对各层参数的梯度。\n\n参数更新：利用优化算法根据梯度调整模型参数。\n\n反向传播负责计算梯度，本身并不等同于参数更新算法。\n\n得分点： 神经网络训练、前向传播、链式法则、梯度计算、参数优化。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 31,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1876",
+    "year": 2026,
+    "line": 1876,
+    "originalNumber": "2",
+    "type": "名词解释",
+    "title": "卷积神经网络（Convolutional Neural Network，CNN）",
+    "body": "参考答案：\n\n卷积神经网络是一类利用卷积运算进行特征提取的深度神经网络（1 分），具有局部连接和权\n\n重共享等特点（1 分），通过卷积层提取输入数据的局部特征（1 分），可结合激活函数、池\n\n化层和多层网络结构形成层次化特征表示（1 分），广泛应用于图像识别、文本分类及其他模\n\n式识别任务（1 分）。\n\n题解：\n\nCNN 中的常见组成部分包括：\n                     点击图片可查看完整电子表格\n\n在文本分类中，可以使用一维卷积捕捉相邻词项组成的局部语义模式。\n\n得分点： 深度神经网络、局部连接、权重共享、特征提取、应用场景。",
+    "hasAnswer": true,
+    "hasMissingImage": true,
+    "unit": 33,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1898",
+    "year": 2026,
+    "line": 1898,
+    "originalNumber": "3",
+    "type": "名词解释",
+    "title": "长短期记忆网络（Long Short-Term Memory，LSTM）",
+    "body": "参考答案：\n\n长短期记忆网络是一种改进的循环神经网络（1 分），通过引入细胞状态实现信息的持续传递\n\n（1 分），利用遗忘门、输入门和输出门控制历史信息保留、新信息写入及当前输出（2 分），\n\n从而缓解普通 RNN 在长序列学习中出现的梯度消失问题，提高长期依赖关系的建模能力（1\n\n分）。\n\n题解：\n\nLSTM 中的三个门具有不同作用。\n\n\n\n\n                     点击图片可查看完整电子表格\n\nLSTM 适合处理具有时间或顺序依赖关系的数据，例如文本序列、语音信号和时间序列。\n\n得分点： RNN 改进、细胞状态、遗忘门、输入门与输出门、长期依赖。",
+    "hasAnswer": true,
+    "hasMissingImage": true,
+    "unit": 34,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1923",
+    "year": 2026,
+    "line": 1923,
+    "originalNumber": "4",
+    "type": "名词解释",
+    "title": "自注意力机制（Self-Attention）",
+    "body": "参考答案：\n\n自注意力机制是一种用于建模同一输入序列内部元素之间关联关系的注意力机制（1 分），通\n\n过对输入序列进行线性变换获得查询矩阵 Q、键矩阵 K 和值矩阵 V（1 分），计算不同位置之\n\n间的匹配得分（1 分），经过 Softmax 等操作获得注意力权重，并对值向量进行加权求和（1\n\n分），从而使每个位置获得融合上下文信息的特征表示（1 分）。\n\n题解：\n\n以缩放点积自注意力为例：\n\n                     Q = X W Q , K = X W K ,V = X W V\n\n                                                  Q KT\n                  Attention(Q , K ,V )= Softmax\n                                                  ( )\n                                                  √dk\n                                                       V\n\n\n自注意力中的 Q、K、V 均来自同一输入序列，而交叉注意力中的 Q 与 K、V 通常来自不同的\n\n序列或表示。\n\n得分点： 序列内部关系、QKV 映射、匹配得分、加权聚合、上下文表示。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 35,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1954",
+    "year": 2026,
+    "line": 1954,
+    "originalNumber": "5",
+    "type": "名词解释",
+    "title": "Transformer",
+    "body": "参考答案：\n\nTransformer 是一种以注意力机制为核心的深度神经网络架构（1 分），原始模型由编码器和\n\n解码器组成（1 分），主要利用多头注意力、前馈神经网络、残差连接及层归一化等结构进行\n\n特征学习（1 分），通过位置编码等机制引入序列顺序信息（1 分），能够有效建模上下文及\n\n长距离依赖关系，并支持训练阶段的序列并行计算（1 分）。\n\n题解：\n\n基于 Transformer 可以构建不同类型的语言模型：\n                       点击图片可查看完整电子表格\n\n得分点： 注意力机制、编解码结构、核心模块、位置编码、模型特点。",
+    "hasAnswer": true,
+    "hasMissingImage": true,
+    "unit": 37,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1976",
+    "year": 2026,
+    "line": 1976,
+    "originalNumber": "1",
+    "type": "名词解释",
+    "title": "大语言模型（Large Language Model，LLM）",
+    "body": "参考答案：\n\n大语言模型是一类具有大规模参数的语言模型（1 分），通常基于 Transformer 等深度神经网\n\n络架构（1 分），通过大规模语料进行预训练（1 分），学习语言规律、语义关系及上下文信\n\n息（1 分），具备文本理解、文本生成、问答等多种任务处理能力（1 分）。\n\n题解： 大语言模型通过预训练获得通用能力，并可通过微调、提示词工程等方式适应具体任\n\n务。\n\n得分点： 大规模参数、网络架构、预训练、语言表示、任务能力。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 38,
+    "duplicate": false
+  },
+  {
+    "id": "2026-1992",
+    "year": 2026,
+    "line": 1992,
+    "originalNumber": "2",
+    "type": "名词解释",
+    "title": "预训练（Pre-training）",
+    "body": "参考答案：\n\n预训练是指在执行具体下游任务之前（1 分），利用大规模通用数据（1 分），通过自监督学\n\n习等训练方式（1 分），使模型学习具有普遍适用性的特征表示和知识（1 分），为后续微调\n\n及下游任务提供模型初始化基础的过程（1 分）。\n\n题解： BERT 通过掩码词预测等任务进行预训练，GPT 主要通过下一 Token 预测进行预训练。\n\n得分点： 训练阶段、大规模数据、自监督学习、通用表示、下游任务。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 39,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2006",
+    "year": 2026,
+    "line": 2006,
+    "originalNumber": "3",
+    "type": "名词解释",
+    "title": "监督微调（Supervised Fine-Tuning，SFT）",
+    "body": "参考答案：\n监督微调是在预训练模型基础上进行的进一步训练（1 分），使用包含输入与目标输出的监督\n\n数据（1 分），通过计算预测结果与目标输出之间的损失（1 分），更新全部或部分模型参数\n\n（1 分），使模型更好地适应特定任务或遵循用户指令（1 分）。\n\n题解： SFT 可以利用人工整理的问答、指令和任务示例改善模型在具体任务中的表现。\n\n得分点： 预训练模型、监督数据、损失计算、参数更新、任务适应。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 41,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2020",
+    "year": 2026,
+    "line": 2020,
+    "originalNumber": "4",
+    "type": "名词解释",
+    "title": "LoRA（Low-Rank Adaptation）",
+    "body": "参考答案：\n\nLoRA 是一种参数高效微调方法（1 分），通过冻结预训练模型的原始权重（1 分），将权重\n\n增量表示为两个低秩矩阵的乘积（1 分），仅训练少量新增参数（1 分），从而降低微调过程\n\n中的计算成本和参数存储开销（1 分）。\n\n\n\n\n题解： LoRA 通过少量低秩参数学习原始权重的增量，不需要对全部预训练参数进行更新。\n\n得分点： 参数高效微调、冻结权重、低秩分解、参数训练、资源开销。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 43,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2037",
+    "year": 2026,
+    "line": 2037,
+    "originalNumber": "5",
+    "type": "名词解释",
+    "title": "提示词工程（Prompt Engineering）",
+    "body": "参考答案：\n\n提示词工程是指通过合理设计输入大语言模型的提示信息（1 分），明确任务目标、背景、约\n\n束条件及输出要求（1 分），利用任务示例等方式引导模型理解用户需求（1 分），通常不需\n\n要更新模型参数（1 分），从而提高模型输出的准确性、相关性和稳定性的方法（1 分）。\n题解： 常见方法包括零样本提示、少样本提示、角色提示以及结构化输出提示等。\n\n得分点： 提示设计、任务描述、引导方式、参数不变、输出优化。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 45,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2053",
+    "year": 2026,
+    "line": 2053,
+    "originalNumber": "1",
+    "type": "名词解释",
+    "title": "检索增强生成（Retrieval-Augmented Generation，RAG）",
+    "body": "参考答案：\n\n检索增强生成是一种结合信息检索与大语言模型生成的技术框架（1 分），根据用户查询从外\n\n部知识库检索相关文档（1 分），对检索结果进行筛选和组织（1 分），将相关知识与用户问\n\n题共同输入大语言模型（1 分），从而提高生成答案的知识覆盖能力、准确性和事实依据充分\n\n程度（1 分）。\n\n题解： RAG 允许模型在不直接更新参数的情况下利用外部知识，适用于企业知识库问答、学\n\n术文献检索等任务。\n\n得分点： 检索与生成结合、外部知识库、相关文档、上下文增强、答案质量。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 49,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2071",
+    "year": 2026,
+    "line": 2071,
+    "originalNumber": "2",
+    "type": "名词解释",
+    "title": "文本嵌入（Text Embedding）",
+    "body": "参考答案：\n\n文本嵌入是一种将文本转换为数值向量的表示方法（1 分），通过词嵌入模型或深度神经网络\n\n（1 分），将词语、句子或文档映射到连续向量空间（1 分），使向量能够反映文本的语义特\n\n征及关联关系（1 分），并支持文本相似度计算、语义检索、聚类等任务（1 分）。\n\n题解： 在经过适当训练的 Embedding 空间中，语义相近的文本通常具有较高的向量相似度。\n\n得分点： 向量表示、编码模型、向量空间、语义关系、应用任务。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 46,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2085",
+    "year": 2026,
+    "line": 2085,
+    "originalNumber": "3",
+    "type": "名词解释",
+    "title": "向量数据库（Vector Database）",
+    "body": "参考答案：\n\n向量数据库是一种用于存储、管理和检索向量数据的数据库系统（1 分），能够保存\n\nEmbedding 向量及其关联的元数据（1 分），通过构建向量索引（1 分），利用余弦相似度、\n\n向量内积或欧氏距离等度量方式（1 分），实现大规模向量数据的高效相似性检索（1 分）。\n\n题解： 向量数据库通常采用近似最近邻检索（ANN）等技术提高查询效率，常见索引方法包\n  括 HNSW 和 IVF 等。\n\n  得分点： 向量存储、元数据、向量索引、相似度计算、高效检索。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 47,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2101",
+    "year": 2026,
+    "line": 2101,
+    "originalNumber": "4",
+    "type": "名词解释",
+    "title": "大模型幻觉（Hallucination）",
+    "body": "参考答案：\n\n  大模型幻觉是指生成式人工智能模型产生与真实事实、输入材料或已有证据不一致的内容（2\n\n  分），这些内容可能具有较高的语言流畅性和表面合理性（1 分），其产生与训练数据、知识\n\n  缺失及生成机制等因素有关（1 分），可以通过检索增强、事实核查和模型对齐等方式进行缓\n\n  解（1 分）。\n\n  题解： 例如，大语言模型生成了实际上不存在的论文题目、作者和参考文献，即属于典型的\n\n  幻觉现象。\n\n  得分点： 错误或无依据内容、表面合理性、产生原因、缓解方法。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 48,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2119",
+    "year": 2026,
+    "line": 2119,
+    "originalNumber": "5",
+    "type": "名词解释",
+    "title": "智能体（AI Agent）",
+    "body": "参考答案：\n\n  智能体是一种能够根据目标和环境信息进行决策与行动的人工智能系统（1 分），基于大语言\n\n  模型的智能体通常具有任务理解、推理及规划能力（1 分），能够利用记忆模块保存任务相关\n\n  信息（1 分），通过调用外部工具与环境进行交互（1 分），并根据反馈结果调整后续行动，\n\n  逐步完成任务（1 分）。\n\n  题解： 智能体不仅能够生成文本，还可以通过工具调用完成信息查询、数据分析及多步骤任\n\n  务。\n\n  得分点： 目标驱动、任务规划、记忆模块、工具调用、反馈与行动。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 50,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2140",
+    "year": 2026,
+    "line": 2140,
+    "originalNumber": "1",
+    "type": "名词解释",
+    "title": "上下文学习（In-context Learning）",
+    "body": "1. 参考答案   模型在推理时从当前提示中的说明和示例推断任务要求，并按同样的规律处理新输\n\n  入。示例作为输入上下文参与计算，模型权重保持固定。\n\n1. 得分点   推理阶段（1 分），说明或示例及任务迁移（2 分），模型权重固定（2 分）。\n1. 题解   用“好评 → 正面、差评 → 负面”示范后，再让模型给新评论贴标签。换一组标签示例\n\n  可能改变本次回答，但这些示例没有通过梯度更新写入权重。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 45,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2152",
+    "year": 2026,
+    "line": 2152,
+    "originalNumber": "4",
+    "type": "名词解释",
+    "title": "自监督学习（Self-Supervised Learning）",
+    "body": "1. 参考答案   自监督学习从数据本身构造预测目标，通过预测被隐藏或后续出现的信息来学习表\n\n  示。无需为每个训练样本人工标注任务标签。\n\n1. 得分点   从数据构造监督目标（2 分），利用预测误差学习（1 分），正确举出训练任务（2\n\n  分）。\n\n1. 题解   把“学校今天开课”中的“今天”遮住，原词就成为预测目标。也可以给定“学校今\n\n  天”预测后续词元。两种任务都能直接由原文生成训练样本。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 39,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2166",
+    "year": 2026,
+    "line": 2166,
+    "originalNumber": "5",
+    "type": "名词解释",
+    "title": "多头注意力（Multi-Head Attention）",
+    "body": "1. 参考答案   把输入映射到多组查询、键和值，在各组中分别计算注意力，加权汇总后将各头的\n\n  输出拼接并作线性变换。多组表示使模型可以关注不同位置及关系。\n\n1. 得分点   多组查询、键、值（2 分），各头独立计算（1 分），融合输出及作用（2 分）。\n\n1. 题解   同一词与邻近修饰词、与远处指代对象都可能有关。多个头有机会学习不同的关联方式，\n\n  每个头具体学到什么由训练决定。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 36,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2185",
+    "year": 2026,
+    "line": 2185,
+    "originalNumber": "2",
+    "type": "简答题",
+    "title": "根据给定的文档集合，构建倒排索引，并给出指定查询的检索结果。",
+    "body": "已知文档集合如下，假设各词项已经完成分词处理。\n\n\n\n\n                 点击图片可查看完整电子表格\n\n要求：\n\n（1）构建包含文档编号与词频的倒排索引。\n\n（2）计算每个词项的文档频率 DF。\n\n（3）执行查询“数据 AND 算法”。\n\n（4）执行查询“数据 AND NOT 挖掘”。\n\n参考答案：\n\n第一步，扫描各文档，生成词项与文档编号的对应关系，并统计词频。\n\n第二步，将相同词项的记录合并，得到倒排索引：\n\n\n\n\n                 点击图片可查看完整电子表格\n\n第三步，执行布尔查询。\n查询①：数据 AND 算法\n\n                   {D 1 , D 2 , D 4 }∩ {D 2 , D 3 , D 5 }= {D 2 }\n\n查询②：数据 AND NOT 挖掘\n\n                     {D 1 , D 2 , D 4 }− {D 2 , D 4 }= {D 1 }\n\n最终答案分别为 D2 和 D1。\n\n评分标准：\n\n\n\n\n                      点击图片可查看完整电子表格",
+    "hasAnswer": true,
+    "hasMissingImage": true,
+    "unit": 3,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2236",
+    "year": 2026,
+    "line": 2236,
+    "originalNumber": "1",
+    "type": "简答题",
+    "title": "简述布尔检索模型、向量空间模型、BM25 模型和语言模型检索的基本原理，并比较它们之间的区别。",
+    "body": "参考答案：\n\n（1）布尔检索模型：基于集合理论和布尔逻辑，利用 AND、OR、NOT 等运算符构造查询条\n\n件，判断文档是否满足条件，基本模型不提供相关性程度排序。\n\n（2）向量空间模型：将文档与查询表示为统一向量空间中的向量，通常采用 TF-IDF 进行词\n\n项加权，利用余弦相似度计算查询与文档之间的匹配程度。\n\n（3）BM25 模型：基于概率检索思想，综合利用词频、逆文档频率、词频饱和及文档长度归\n\n一化机制，计算文档与查询之间的相关性得分。\n\n（4）语言模型检索：为每篇文档构建语言模型。在查询似然方法中，通过计算文档语言模型\n\n生成用户查询的概率进行排序，并利用平滑技术缓解零概率问题。\n四种检索模型的主要区别如下：\n\n\n\n\n                 点击图片可查看完整电子表格\n\n布尔检索适合逻辑条件明确的查询；VSM 具有直观的几何解释；BM25 是关键词排序检索中\n\n的经典方法；LMIR 则从查询生成概率的角度解释文档相关性。\n\n评分标准：\n                     点击图片可查看完整电子表格\n\n题解： 本题重点考查不同检索模型的理论基础和相关性计算方式。四种模型均可用于信息检\n\n索，但其文档表示形式、匹配机制和排序依据不同。",
+    "hasAnswer": true,
+    "hasMissingImage": true,
+    "unit": 15,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2279",
+    "year": 2026,
+    "line": 2279,
+    "originalNumber": "3",
+    "type": "简答题",
+    "title": "简述 Bagging 与 Boosting 的基本原理，并比较随机森林与 AdaBoost 的主要区别。",
+    "body": "参考答案：\n\n（1）Bagging 的基本原理。\n\nBagging 通过对原始训练数据进行有放回抽样，生成多个不同的训练子集，分别训练多个基学\n\n习器，再通过多数投票或平均得到最终预测结果。其主要作用是降低模型方差，提高预测稳定\n\n性。\n\n（2）Boosting 的基本原理。\n\nBoosting 通过逐步训练多个基学习器，使后续学习器重点改善已有集成模型的不足，并对多\n\n个基学习器的预测结果进行加权组合，从而提高整体模型的预测能力。\n\n\n\n\n（3）随机森林。\n\n随机森林属于 Bagging 思想的扩展，结合 Bootstrap 抽样和随机特征选择构建多棵决策树，通\n\n过投票或平均完成预测。\n\n（4）AdaBoost。\nAdaBoost 通过调整训练样本的权重，使后续弱学习器更加关注此前被错误分类的样本，并根\n\n据各弱学习器的分类效果进行加权组合。\n\n（5）两种算法的区别。\n\n\n\n\n                    点击图片可查看完整电子表格\n\n评分标准：\n\n① 正确说明 Bagging 的基本原理（2 分）。\n\n② 正确说明 Boosting 的基本原理（2 分）。\n\n③ 正确说明随机森林的工作机制（2 分）。\n\n④ 正确说明 AdaBoost 的工作机制（2 分）。\n\n⑤ 正确比较两种算法的区别（2 分）。\n\n题解： Bagging 强调多个学习器之间的差异性与相对独立性，而 Boosting 强调学习器之间的\n\n逐步改进关系。",
+    "hasAnswer": true,
+    "hasMissingImage": true,
+    "unit": 28,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2337",
+    "year": 2026,
+    "line": 2337,
+    "originalNumber": "3",
+    "type": "简答题",
+    "title": "简述 Bagging 与 Boosting 的基本原理，并比较随机森林与 AdaBoost 的主要区别。",
+    "body": "参考答案：\n\n（1）Bagging 的基本原理。\n\nBagging 通过对原始训练数据进行有放回抽样，生成多个不同的训练子集，分别训练多个基学\n习器，再通过多数投票或平均得到最终预测结果。其主要作用是降低模型方差，提高预测稳定\n\n性。\n\n（2）Boosting 的基本原理。\n\nBoosting 通过逐步训练多个基学习器，使后续学习器重点改善已有集成模型的不足，并对多\n\n个基学习器的预测结果进行加权组合，从而提高整体模型的预测能力。\n\n\n\n\n（3）随机森林。\n\n随机森林属于 Bagging 思想的扩展，结合 Bootstrap 抽样和随机特征选择构建多棵决策树，通\n\n过投票或平均完成预测。\n\n（4）AdaBoost。\n\nAdaBoost 通过调整训练样本的权重，使后续弱学习器更加关注此前被错误分类的样本，并根\n\n据各弱学习器的分类效果进行加权组合。\n\n（5）两种算法的区别。\n                   点击图片可查看完整电子表格\n\n评分标准：\n\n① 正确说明 Bagging 的基本原理（2 分）。\n\n② 正确说明 Boosting 的基本原理（2 分）。\n\n③ 正确说明随机森林的工作机制（2 分）。\n\n④ 正确说明 AdaBoost 的工作机制（2 分）。\n\n⑤ 正确比较两种算法的区别（2 分）。\n\n题解： Bagging 强调多个学习器之间的差异性与相对独立性，而 Boosting 强调学习器之间的\n\n逐步改进关系。",
+    "hasAnswer": true,
+    "hasMissingImage": true,
+    "unit": 28,
+    "duplicate": true
+  },
+  {
+    "id": "2026-2392",
+    "year": 2026,
+    "line": 2392,
+    "originalNumber": "5",
+    "type": "简答题",
+    "title": "某文本分类模型在不同训练阶段的训练集和验证集准确率如下表所示。",
+    "body": "点击图片可查看完整电子表格\n要求：\n\n（1）分析该模型在训练过程中的性能变化。\n\n（2）判断模型是否出现过拟合，并说明依据。\n\n（3）确定应优先保留哪个训练轮次的模型参数。\n\n（4）提出缓解过拟合的措施，并解释 L1、L2 正则化的区别。\n\n参考答案：\n\n（1）模型性能变化分析。\n\n\n\n\n在前 30 轮训练过程中，训练集与验证集准确率均不断提高，说明模型逐渐学习到有效的数据\n\n规律。\n\n第 30 轮之后，训练集准确率继续提高，但验证集准确率明显下降，训练效果与泛化效果之间\n\n的差距不断扩大。\n\n（2）过拟合判断。\n\n模型出现了明显的过拟合现象。\n\n第 50 轮时，训练集准确率达到 99%，而验证集准确率仅为 76%。这说明模型可能过度学习了\n\n训练数据中的细节、噪声或偶然规律，导致泛化能力下降。\n\n（3）模型参数选择。\n应优先保留第 30 轮的模型参数，因为此时验证集准确率最高，为 89%。这体现了早停策略的\n\n基本思想。\n\n（4）缓解过拟合的方法。\n\n① 增加具有代表性的训练数据，提高训练数据覆盖范围。\n\n② 降低模型复杂度，例如限制决策树深度、减少神经网络参数。\n\n③ 使用早停策略，根据验证集效果选择最佳模型。\n\n④ 引入正则化约束模型参数。\n\n⑤ 对神经网络使用 Dropout 等方法，降低对特定神经元的过度依赖。\n\n⑥ 检查数据中的重复样本、标签错误及训练集与验证集的分布差异。\n\n评分标准：\n\n① 正确分析训练集与验证集的性能变化（2 分）。\n\n② 正确判断过拟合并说明依据（2 分）。\n\n③ 正确选择最佳训练轮次（1 分）。\n\n④ 提出合理的过拟合缓解措施（2 分）。\n\n题解： 训练集表现较好并不代表模型具有较强的泛化能力。模型选择应以验证集表现为重要\n\n依据，并使用独立测试集进行最终评价。",
+    "hasAnswer": true,
+    "hasMissingImage": true,
+    "unit": 22,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2468",
+    "year": 2026,
+    "line": 2468,
+    "originalNumber": "3",
+    "type": "简答题",
+    "title": "简述大型推荐系统中召回、粗排序、精排序和重排序四个阶段的功能，并说明双塔模型如何实现高效召回。",
+    "body": "参考答案：\n\n（1）大型推荐系统的整体架构。\n① 召回（Recall）。\n\n从海量物品中快速筛选与用户兴趣可能相关的候选物品，强调计算效率和候选覆盖能力。\n\n常见方法包括 UserCF、ItemCF、双塔模型、热门召回和内容召回等。实际系统可以采用多路\n\n召回策略，将不同方法得到的候选结果进行合并与去重。\n\n② 粗排序（Pre-ranking）。\n\n使用计算成本相对较低的模型，对召回结果进行初步打分，快速排除相关性较低的候选物品，\n\n减轻精排序阶段的计算压力。\n\n③ 精排序（Ranking）。\n\n利用更加丰富的用户、物品和上下文特征，通过复杂的机器学习或深度学习模型，预测用户点\n\n击率、转化率等目标，对候选物品进行精细排序。\n\n④ 重排序（Re-ranking）。\n\n在精排序结果的基础上，综合考虑推荐多样性、新颖性、内容去重、物品之间的相互影响和业\n务约束，优化最终推荐列表。\n\n（2）双塔模型实现高效召回的原理。\n\n双塔模型分别建立用户编码网络和物品编码网络：\n\n                  u = f θ ( X u ), v = g ϕ ( X i )\n\n通过内积得到用户与物品的匹配得分：\n                                          T\n                     Score ( u , i )= u v\n\n其训练过程可以利用用户实际点击或购买的物品作为正样本，并采用适当的负采样策略构造负\n\n样本，使用户向量与正样本物品向量具有更高的匹配程度。\n\n（3）双塔模型的离线计算与在线检索过程。\n\n离线阶段：提前计算物品隐向量，并构建向量索引。\n\n在线阶段：根据用户当前特征计算用户向量，利用近似最近邻检索等技术从物品向量库中快速\n\n获取匹配程度较高的候选物品。\n\n（4）双塔模型的优点与局限性。\n\n双塔模型能够独立计算用户和物品表示，具有较高的检索效率，适合海量物品召回。\n\n但由于用户特征和物品特征主要在最终相似度计算阶段发生交互，其细粒度特征交互能力通常\n\n不如复杂排序模型，因此往往需要与精排序模型配合使用。\n\n评分标准：\n\n① 正确解释召回阶段的作用（1 分）。\n\n② 正确解释粗排序阶段的作用（1 分）。\n\n③ 正确解释精排序阶段的作用（1 分）。\n\n④ 正确解释重排序阶段的作用（1 分）。\n\n⑤ 正确说明双塔模型结构与匹配机制（2 分）。\n\n⑥ 正确说明离线计算与在线检索过程（3 分）。\n\n⑦ 正确分析双塔模型的局限性（1 分）。\n题解： 多阶段推荐架构的设计目的是平衡计算效率与推荐准确性。前面的阶段负责快速缩小\n\n候选范围，后面的阶段负责进行更加精细的兴趣预测和推荐结果优化。",
+    "hasAnswer": true,
+    "hasMissingImage": false,
+    "unit": 51,
+    "duplicate": false
+  },
+  {
+    "id": "2026-2554",
+    "year": 2026,
+    "line": 2554,
+    "originalNumber": "2",
+    "type": "简答题",
+    "title": "简述大语言模型的训练与对齐过程。",
+    "body": "要求：\n\n（1）说明预训练的作用。\n\n（2）解释 SFT 与 RLHF 的区别。\n\n（3）比较全参数微调与 LoRA 微调。\n\n参考答案：\n\n（1）预训练通过大规模语料学习语言规律、通用知识及上下文表示，为模型提供基础能力。\n\n（2）SFT 与 RLHF 是两种不同的训练方法。\n\nSFT 利用指令—回答数据进行监督训练，使模型学习如何完成任务及遵循指令。\n\n经典 RLHF 通过收集人类偏好数据、训练奖励模型，并利用强化学习优化语言模型，使输出更\n\n符合人类偏好。\n\n（3）全参数微调与 LoRA 的区别。\n\n\n\n\n                   点击图片可查看完整电子表格\n\n评分标准： 预训练原理（2 分）；SFT 与 RLHF（4 分）；微调方法比较（4 分）。\n\n题解： 预训练主要获得基础能力，SFT 主要改善任务执行能力，RLHF 等偏好优化方法主要\n\n改善模型输出与人类偏好的一致性。LoRA 则属于参数更新方式，并非独立的对齐阶段。",
+    "hasAnswer": true,
+    "hasMissingImage": true,
+    "unit": 44,
+    "duplicate": false
+  }
+];
+
+
+</script>
+<script>
+// Original study explanations and drills, separate from the supplied question bank.
+const L=(title,en,priority,explain,example,points,quiz,answer)=>({title,en,priority,explain,example,points:points.split("｜"),quiz,answer});
+window.CHAPTERS=[
+ {title:"传统信息检索",subtitle:"从词项到相关性排序",start:1,end:15},
+ {title:"检索评价指标",subtitle:"衡量检索与排序质量",start:16,end:19},
+ {title:"机器学习与数据挖掘",subtitle:"经典算法与综合分析",start:20,end:28},
+ {title:"神经网络与深度学习",subtitle:"从梯度到 Transformer",start:29,end:37},
+ {title:"大语言模型与生成式 AI",subtitle:"训练、对齐与应用",start:38,end:50},
+ {title:"推荐系统",subtitle:"从海量候选到个性化",start:51,end:56}
+];
+window.LESSONS=[
+L("倒排索引","Inverted Index","S",
+"想象一本书最后的索引：你不知道“数据挖掘”出现在哪一页，查索引即可找到相关页码。搜索引擎把这个思想扩展到大量文档。正排索引是文档 → 词项，倒排索引反过来，是词项 → 出现该词的文档列表。\n倒排索引由词典和倒排记录表（postings list）组成。词典记录词项及其 DF、指向列表的指针；记录表一般按文档 ID 排序，可附词频 TF 与位置。构建时先对文档分词、归一化，再生成词项—文档对、排序、合并相同词项，最后建立词典。",
+"示例：D1 为“信息 检索 基础”，D2 为“信息 检索 技术”，D3 为“数据 挖掘 基础”，D4 为“信息 数据 分析”。信息 → D1,D2,D4；检索 → D1,D2；基础 → D1,D3。搜索“信息 AND 检索”时只需对这两个列表取交集，得到 D1、D2。",
+"一句话定义：词项到文档的映射｜词典、DF、指针与 postings 列表｜预处理 → 生成词项文档对 → 排序 → 合并｜避免扫描所有文档；支持复杂查询",
+"为什么倒排索引通常比线性扫描更快？请写出它的组成与构建步骤。",
+"倒排索引由词典和有序倒排记录列表组成。通过分词、规范化、生成词项—文档ID对、排序合并建立映射。查询时直接定位引用该词项的文档并合并列表，无需逐文档线性扫描。"),
+
+L("布尔检索模型","Boolean Retrieval","S",
+"布尔检索把每个词项看作一个文档集合。文档是否满足条件的结果只有真或假，不像分数排序模型那样比较谁更相关。AND 是交集、OR 是并集、NOT 是补集或差集。用倒排索引取出集合再执行逻辑运算。\n它适合对逻辑条件很明确的查询，但仅靠匹配与否无法区分多篇结果的相关程度，也易出现太多或太少结果。",
+"若 A={D1,D2,D4}、B={D2,D3}，则 A AND B={D2}，A OR B={D1,D2,D3,D4}，A AND NOT B={D1,D4}。",
+"基于集合与布尔逻辑｜AND/OR/NOT｜精确匹配、实现清晰、高效｜不做相关性排序；要求查询逻辑明确",
+"布尔检索为什么不能直接比较两篇已匹配文档的相关程度？","基本布尔模型只有匹配/不匹配二值判断，没有连续相关性评分，因此满足同一逻辑条件的文档不能按相关程度排序。"),
+
+L("构建倒排索引与布尔查询","Index Construction · Calculation","A",
+"遇到这类计算题，先按文档逐词扫描，记录每个词在各篇文档的出现次数（TF），再按词项汇总为有序的 (文档ID,TF) 列表。DF 是包含词项的不同文档数，不是所有词频之和。\nAND 取两个文档ID集合的交集；A AND NOT B 从 A 的文档集合删除 B 中出现的文档。原题中的完整文档表未出现在可提取文字里；不要擅自补造它。",
+"原题文字能确认：数据 → {D1,D2,D4}；算法 → {D2,D3,D5}；挖掘 → {D2,D4}。因此数据 AND 算法={D2}；数据 AND NOT 挖掘={D1}。补充练习：D1=数据 数据 算法，D2=数据 挖掘，则数据的倒排表为 [(D1,2),(D2,1)]，DF=2。",
+"逐文档统计 TF｜合并同一词项，文档ID升序｜DF=列表中文档个数｜AND=交集，AND NOT=差集",
+"补充题：D1=检索 检索 数据，D2=数据 挖掘，D3=检索。求检索的倒排表、DF 和 检索 AND NOT 数据。",
+"检索→[(D1,2),(D3,1)]，DF=2。检索集合{D1,D3}减去数据集合{D1,D2}，结果{D3}。"),
+
+L("跳跃指针","Skip Pointers","B",
+"两个有序列表求交集时，朴素做法逐项比较。如果某一列表当前ID很小，可以用跳跃指针直接跳过一段不可能匹配的记录。仅当跳到的位置不超过另一个列表的当前目标ID时才跳，这样不会漏解。\n跳跃指针有空间成本，越密集越占空间，过疏又不够灵活；它改善实际合并速度，最坏情况仍可能需要线性扫描。",
+"A=[1,3,5,7,9,11]，B=[9,12]。A 从1出发可沿有效跳指针到5，再到9，省去一些逐项比较，交集为{9}。",
+"加速有序 postings 合并｜比较跳跃目标与另一列表当前ID｜仅跳过不可能匹配的元素｜权衡指针存储与速度",
+"若 A 当前为 2，下一跳为 10，B 当前为 7，能否直接跳到 10？","不能。可能跳过值为7的匹配记录。应正常向前移动，或选不超过7的有效跳跃。"),
+
+L("布尔查询优化","Boolean Query Optimization","B",
+"复杂布尔查询先估计各子表达式的结果大小。AND 的中间结果最大不超过输入中最小的集合，优先处理短倒排列表通常能更早缩小候选集合。OR 的结果集可能增大，可用各参与词项 DF 之和作为保守的大小估计。\n对于 (A OR B) AND (C OR D)，先估计两个 OR 子句大小，再优先处理估计小的子句并进行集合运算。",
+"DF(A)=100、DF(B)=20、DF(C)=5、DF(D)=8，则两个 OR 子句估计上界为120和13，应优先处理(C OR D)。实际集合大小可能因重叠而更小。",
+"利用 DF 做查询计划｜AND 优先短列表｜OR 大小可由 DF 之和估计｜减少中间结果与合并开销",
+"若三个 AND 词项的 DF 为 1000、10、200，推荐处理顺序？","10 → 200 → 1000。优先较小候选集，尽早排除不匹配的文档。"),
+
+L("词袋模型","Bag of Words","B",
+"词袋模型忽略词语顺序和语法，把文档表示成固定词汇表上的计数向量。每个维度对应一个词，值可以是出现次数、是否出现或权重。它提供了从文本到可计算数字的桥梁。\n缺点是无法区分词序变化、上下文语义和一词多义。位置索引、n-gram 或上下文嵌入可以解决一部分局限。",
+"词汇表=[我, 爱, 你]：“我爱你”和“你爱我”的计数向量都是[1,1,1]，但语义方向不同。",
+"词项频次向量表示｜忽略词序及句法｜易计算、可用于 TF-IDF｜不能充分表达上下文和短语",
+"为什么“你喜欢我”和“我喜欢你”可能有相同词袋向量？","词袋只记录词出现的次数，不保留词序或句法。两句话含相同词项和次数。"),
+
+L("TF-IDF 权重","Term Frequency × Inverse Document Frequency","B",
+"TF 衡量某个词在一篇文档里有多重要，IDF 衡量这个词在整个文档集合里有多稀有。某词在当前文档中频繁出现、在其他文档中很少出现，通常更能区分这篇文档。\n常用对数 TF 为 1+log₁₀(tf)（tf=0 时取0），IDF=log₁₀(N/df)，最终 w=tf_weight×idf。DF 是包含词项的文档数，而不是词在全集出现的次数 CF。",
+"N=100，某词出现在10篇，当前文档出现10次：TF权重=1+log₁₀10=2；IDF=log₁₀(100/10)=1；TF-IDF=2。",
+"TF 局部重要性｜IDF 全局稀有性｜对数 TF 抑制重复词｜权重为二者乘积",
+"N=1000，df=100，tf=1，计算对数 TF-IDF。","TF=1+log₁₀1=1；IDF=log₁₀10=1；乘积为1。"),
+
+L("TF-IDF 计算题","TF-IDF Worked Example","B",
+"计算时先写清题目给出的 N、df 和 tf，注意题设规定对数底。先分别算 IDF 和 TF 加权，再乘起来。不要把 N/df 写成 df/N，也不要将 df 与 tf 混用。",
+"2025 原题：N=10000；t1 的 df=100、tf=5；t2 的 df=1000、tf=8。IDF₁=2，IDF₂=1。TF₁≈1.699，TF₂≈1.903。结果 w₁≈3.398，w₂≈1.903，约为3.40、1.90。",
+"写出公式｜分别代入两词 N/df｜对 TF 取 1+log｜乘积并保留合理小数",
+"补充题：N=1000，df=10，tf=100。按 10 为底计算 TF-IDF。","IDF=log₁₀(1000/10)=2，TF=1+log₁₀100=3，所以权重=6。"),
+
+L("余弦相似度与归一化","Cosine Similarity","B",
+"向量空间模型把查询和文档表示为向量。点积既受方向也受模长影响；余弦相似度=点积÷两个向量的 L2 范数，专门比较方向。复制一篇文档会增大向量长度，却不改变它的词分布方向。\nL2 归一化将每个分量除以向量模长，变为单位向量。对于非负 TF-IDF 向量，余弦通常在[0,1]；对一般可含负值的向量，范围为[-1,1]。零向量无法直接计算余弦。",
+"u=(1,2)，v=(2,4)；u·v=10，模长为√5、2√5，相除得1。欧氏距离√5，却仍是同方向。",
+"余弦公式｜衡量夹角，不受整体正比例缩放影响｜L2 归一化｜区别一般向量与非负 TF-IDF 的值域",
+"为什么长文档向量的模长更大时，不一定更相关？","模长可能只反映词数和重复次数，余弦比较词项比例/方向，有助于消除长度带来的偏置。"),
+
+L("向量空间模型","Vector Space Model · VSM","S",
+"VSM 将文档和查询映射到同一词汇空间，每一维代表词项，常用 TF-IDF 权重，计算余弦相似度并按分数降序排序。它能部分匹配，也能比较相关程度。\n布尔模型只判定是否满足逻辑条件；VSM 可排序，用户不必严格写逻辑表达式，但计算成本及表示质量影响效果，也不直接保留词序。",
+"查询=“数据 算法”，文档A两个词均出现、文档B只有数据；VSM仍可为B分配部分匹配分数，而“数据 AND 算法”布尔查询会排除B。",
+"统一词汇向量空间｜TF-IDF 加权｜余弦相似度排序｜与布尔模型二值匹配对比",
+"为什么 VSM 更适合普通搜索框中的自然关键词查询？","即使查询词不全部命中，VSM仍能计算匹配程度并排序，对用户不要求精确布尔语法，更能区分结果相关性。"),
+
+L("BM25 模型","Okapi BM25","S",
+"BM25 是经典关键词相关性评分模型，在概率检索思想上加入词频饱和与文档长度调整。重复同一关键词带来的增益会逐渐变小；长文档中的相同词频不一定和短文档一样显著。\n常见单词项因子：IDF(t) × tf(k₁+1) / [tf+k₁(1−b+b|d|/avgdl)]。k₁ 控制词频饱和，b 控制长度归一化力度。",
+"k₁=0 时非零词频不再区分大小；b=0 时不调整文档长度；b=1 时完全按公式中的相对长度调整。考试主要解释各参数的物理意义，而非只背数字。",
+"概率检索基础｜词频非线性饱和｜文档长度调整｜k₁ 控制 TF，b 控制长度",
+"如果 b=0 会发生什么？","BM25 的长度归一化项不再依赖文档长度；文档长度不会通过该项影响词频评分。"),
+
+L("语言模型检索","Language Model Retrieval · LMIR","S",
+"语言模型检索为每篇文档建立一个概率模型，问“这篇文档多大可能生成用户输入的查询？”查询似然排序使用 P(q|d)，独立词项假设下为各查询词概率的乘积。未出现词可能导致乘积变零，因此引入平滑。\nVSM 从向量几何相似度出发，LMIR 从生成概率出发；平滑借用集合层面信息，比只依赖文档词频更稳健。",
+"查询 q='数据 算法'；文档中 P(数据|d)=0.2、P(算法|d)=0.1，则 P(q|d)=0.02（独立假设）。真实系统常用对数和避免数值下溢。",
+"每个文档一个语言模型｜查询似然概率排序｜独立词项概率乘积｜与 VSM 的概率/几何基础区分",
+"如果所有文档先验概率相同，为什么可按 P(q|d) 排序？","由贝叶斯公式 P(d|q) ∝ P(q|d)P(d)，P(d)相同，P(q)也是常数，所以排序等价于 P(q|d)。"),
+
+L("Jelinek-Mercer 平滑","Jelinek–Mercer Smoothing","B",
+"仅用文档自身词频估计生成概率，未出现查询词的概率会是0，整个查询似然乘积也变0。JM 平滑把文档概率与语料库概率线性混合。按题库约定 P(t|d)=λ·tf(t,d)/|d|+(1−λ)·cf(t)/T。不同教材 λ 的定义可能相反，考试按题设。",
+"原题 λ=1/2：revenue 在两个文档各出现1次，集合频率2/16，故概率均1/8。down 在 d1 出现1次，d2 为0，集合频率1/16，故概率3/32、1/32。查询似然 d1=3/256≈0.0117；d2=1/256≈0.0039，d1 排在前面。",
+"指出零概率问题｜文档与集合概率混合｜正确代 λ、TF/长度 与 CF/总词数｜各词概率相乘，排序",
+"某词不在文档出现，但集合中概率为0.1；λ=0.6，平滑后是多少？","0.6×0+0.4×0.1=0.04。"),
+
+L("Dirichlet 平滑","Dirichlet Smoothing","B",
+"Dirichlet 平滑把语料库概率作为先验伪计数，公式 P(t|d)=[tf(t,d)+α P(t|Mc)]/(|d|+α)。α 越大，越依赖集合概率；短文档由于自身证据少，通常获得更强的平滑。它可看作带文档长度自适应权重的混合。",
+"原题 α=8，文档长度均8，集合 P(revenue)=1/8，P(down)=1/16。revenue=(1+8/8)/16=1/8；down 在 d1 为(1+0.5)/16=3/32，d2 为0.5/16=1/32。最终 d1=3/256，d2=1/256。",
+"公式与符号｜集合概率 CF/T｜伪计数与分母 |d|+α｜计算查询概率并排序",
+"若 tf=0、|d|=10、α=10、P(t|Mc)=0.2，求平滑词概率。","(0+10×0.2)/(10+10)=2/20=0.1。"),
+
+L("四种检索模型综合比较","Boolean · VSM · BM25 · LMIR","A",
+"这是一道典型综合比较题。不要四段答成同一个东西，要抓住理论基础、文档表示、评分方式、有无排序四个维度：布尔检索看集合条件；VSM 看向量角度；BM25 看词频饱和与长度调整；LMIR 看生成查询的概率与平滑。\n先分述原理，再列出相同点与区别，最后指出适用场景。",
+"快速记忆：Boolean=是否符合；VSM=有多相似；BM25=关键词相关性分数；LMIR=生成查询概率。它们都用于寻找相关文档，但相关性的数学含义不同。",
+"四种模型各自的理论基础｜文档/查询的表示｜匹配或评分公式含义｜优缺点和适用场景",
+"哪个模型需要平滑缓解零概率？哪个模型考虑词频饱和？","LMIR 常用平滑；BM25 体现词频饱和以及文档长度调整。"),
+
+L("Precision、Recall 与 F1","Precision · Recall · F₁","S",
+"精确率关心返回的结果有多少真的相关，召回率关心所有相关结果里有多少被找到了。TP 是检索且相关；FP 是检索但不相关；FN 是相关但漏掉；TN 是不相关且未检索。\nP=TP/(TP+FP)，R=TP/(TP+FN)，F1=2PR/(P+R)。F1 是调和平均，任何一个很低都会拉低 F1。扩大检索范围通常提升召回但可能引入更多误报；这种权衡不是必然的严格反比。",
+"若一共相关8篇，返回10篇，其中5篇相关，TP=5，FP=5，FN=3。P=50%，R=62.5%，F1≈55.56%。",
+"混淆矩阵中 TP/FP/FN/TN｜P 与 R 的分母区别｜F1 调和平均｜权衡与应用场景",
+"总共有20篇相关文档，检索了10篇，其中8篇相关。P、R、F1分别是多少？","P=8/10=0.8，R=8/20=0.4，F1=2×0.8×0.4/1.2≈0.5333。"),
+
+L("P、R、F1 计算题","Evaluation Calculation","B",
+"先把题目翻译成三个数量：真正返回的相关文档 TP、检索总数 TP+FP、全部相关总数 TP+FN。再代公式，不要把检索总数当作相关总数。写清每一个分母，后面通常就不会错。",
+"2025 原题：TP=5，检索共10篇，相关共8篇。FP=10−5=5；FN=8−5=3。P=5/10=0.5；R=5/8=0.625；F1=0.625/1.125=5/9≈0.5556。",
+"辨认 TP、FP、FN｜逐步算查准率与查全率｜代入 F1 或 2TP/(2TP+FP+FN)｜百分数适当取整",
+"系统返回12篇，其中9篇相关；总相关15篇。求P、R和F1。","P=9/12=0.75；R=9/15=0.6；F1=2×0.75×0.6/1.35=2/3≈66.67%。"),
+
+L("平均精度 AP 与 MAP","Average Precision","B",
+"Precision@k 只看前 k 条结果中的相关比例。平均精度 AP 考虑相关结果出现的位置：每遇到一个相关文档，记录该排名处的精确率，求和后除以查询的全部相关文档数（未检索的相关文档贡献为0）。MAP 则是多个查询 AP 的平均值。",
+"若共有3篇相关文档，排名1、3、5为相关，AP=(1/1+2/3+3/5)/3≈0.7556。若只找回前两篇，第3篇贡献0。",
+"只在相关文档排名处累加 P@k｜分母为该查询全部相关文档数｜位置靠前贡献较高｜MAP 跨查询平均",
+"相关文档共2篇，分别出现在第2和第4位，AP是多少？","AP=(1/2+2/4)/2=0.5。"),
+
+L("NDCG 排序指标","Normalized Discounted Cumulative Gain","A",
+"AP 通常使用二级相关性；NDCG 支持不同相关性等级，例如0不相关、1略相关、3高度相关。增益让高相关等级更有价值，位置折损让后排贡献降低。DCG@K=Σ(2^relᵢ−1)/log₂(i+1)，理想排序 DCG 称为 IDCG，NDCG=DCG/IDCG。",
+"实际排序等级=[1,3]：DCG=1+7/log₂3≈5.417。理想[3,1]：IDCG=7+1/log₂3≈7.631。NDCG≈0.710。相同内容，顺序变好即可提高指标。",
+"排序评价指标｜多级相关性｜增益函数｜位置折损｜理想排序归一化；IDCG=0时需约定处理",
+"为什么相同相关性等级的文档放在第1位比第10位贡献更大？","对数折损分母 log₂(i+1) 随排名 i 增大而增大，因此更靠后的贡献更小。"),
+
+L("线性回归与逻辑回归","Linear vs Logistic Regression","B",
+"线性回归预测连续数值，例如房价；常见输出 ŷ=wᵀx+b，以平方误差学习参数。逻辑回归虽然名称有“回归”，却常用于二分类，它把线性分数 z=wᵀx+b 经 Sigmoid 转为0到1的概率，再依据阈值分类，常用交叉熵训练。",
+"预测考试分数为82.5属于回归；判断是否及格时，输出通过概率0.87属于二分类。逻辑回归也可推广到多分类。",
+"预测目标：连续 vs 类别｜线性输出 vs Sigmoid 概率｜平方误差 vs 交叉熵｜适用场景",
+"分类垃圾邮件和预测邮件到达时间分别适合哪种模型？","垃圾邮件二分类可用逻辑回归；预测连续的到达时间可用回归模型。"),
+
+L("泛化能力与过拟合","Generalization · Overfitting","S",
+"模型在训练集上学习规律，但真正要处理的是未见过的数据。泛化能力表示模型在新数据上的表现。过拟合是模型过于适应训练样本的噪声或偶然特征，训练误差低而验证/测试误差高。欠拟合则训练和验证都差。\n缓解手段：更多有代表性数据、简化模型、L1/L2 正则化、特征选择、早停、Dropout、交叉验证等。",
+"学生只背某本练习册的答案，原题能全对，一换问法就不会，类似过拟合。验证集是期中模拟，独立测试集相当于最后考试。",
+"训练性能高、验证性能下降或差距大｜泛化能力定义｜原因是模型复杂或噪声｜降复杂度、正则、数据、早停",
+"训练准确率99%，验证准确率70%，最可能有什么问题？","提示过拟合，但还应排查数据分布差异和划分问题；可降低复杂度、早停、正则化或增补代表性训练数据。"),
+
+L("过拟合曲线与正则化","Learning Curve · L1/L2","A",
+"综合分析题先看训练与验证准确率怎么变化，再判断是否过拟合，选择验证指标最佳的检查点，最后给出缓解办法。最佳模型不等于训练准确率最高。L1 将 λΣ|w| 加入损失，常促使部分参数变为0，适合特征选择；L2 加入 λΣw²，压缩较大权重，通常保留多个特征。",
+"你上传的原图：验证集准确率按10、20、30、40、50轮为70%、82%、89%、83%、76%，30轮最佳；50轮训练集99%而验证集76%，说明泛化下降，应保留第30轮参数并早停。原图蓝线其他点未逐点标数，不把它们作为精确原题数值。",
+"先描述曲线趋势｜依据训练验证差距判断过拟合｜选择第30轮（验证89%）｜早停、数据、Dropout、正则及 L1/L2 区别",
+"训练准确率逐轮提高，验证准确率在第25轮最高而后下降，应该保留哪一轮？","第25轮。以验证集而不是训练集最优作为模型选择依据，最终再用独立测试集评估。"),
+
+L("PCA 主成分分析","Principal Component Analysis","A",
+"PCA 是无监督线性降维，不需要类别标签。它找出数据方差最大的互相正交方向，将原始向量投影到前几个主成分上，尽可能减少丢失的方差信息。通常先中心化（量纲差异明显时标准化），算协方差矩阵，求特征值与特征向量，按特征值排序后投影。",
+"特征值=6、3、1，保留前两个方向，累计方差贡献率=(6+3)/(6+3+1)=90%。主成分是原始特征线性组合，不一定对应可解释的某个原始变量。",
+"无监督线性降维｜中心化、协方差｜特征值/向量及正交｜按方差排序、保留前k维｜尽量保留方差信息",
+"特征值5、3、2，保留前两个主成分，保留方差比例是多少？","(5+3)/(5+3+2)=80%。"),
+
+L("K 近邻算法","K-Nearest Neighbors · KNN","A",
+"KNN 不预先学习复杂参数，而是保留训练样本。预测时计算新样本到已有样本的距离，挑选最近 K 个；分类时多数投票，回归时平均或加权平均。K 小易受噪声影响，K 大可能忽略局部模式。不同量纲应先缩放，避免收入等数值较大的特征主导距离。",
+"K=3，三个最近邻类别分别为猫、猫、狗，则预测猫。分类时可用距离倒数加权，近邻越近影响越大。",
+"监督式、实例学习｜选择距离度量与K个近邻｜分类投票、回归平均｜尺度、K 值影响表现",
+"如果 K=5 的邻居标签为A、B、A、C、A，预测哪类？","A，有3票，票数最多。"),
+
+L("朴素贝叶斯分类","Naive Bayes","A",
+"贝叶斯定理 P(C|X)=P(X|C)P(C)/P(X) 把先验概率与观察到的特征联系起来。朴素贝叶斯认为给定类别后各特征条件独立，因此 P(X|C)=∏P(xᵢ|C)。在同一待预测样本下分母 P(X)相同，选择先验×各条件概率乘积最大的类别。",
+"垃圾邮件先验0.2，P(优惠|垃圾)=0.7；正常邮件先验0.8，P(优惠|正常)=0.05。未归一化分数0.14 vs 0.04，预测垃圾邮件。真实应用可用 Laplace 平滑避免零概率。",
+"贝叶斯定理｜给定类别时条件独立｜先验和条件概率｜比较后验概率最大类别",
+"朴素贝叶斯假设的独立是无条件独立还是条件独立？","是给定类别条件下的特征独立假设，不要求所有特征在总体数据中无条件独立。"),
+
+L("决策树","Decision Tree","A",
+"决策树把预测转化为一系列条件判断。根节点是全部训练样本，每个内部节点按一个特征或阈值分割样本，分支表示判断结果，叶节点给出类别或预测值。分类树常用信息增益、信息增益率或基尼不纯度选划分。",
+"贷款风险分类示例：根节点判断收入范围，再判断已有负债水平，最后把每条路径对应到某一预测类别。限制深度或剪枝可避免过拟合。这里只用于理解算法，不作真实金融决策建议。",
+"树形监督模型｜根/内部/分支/叶｜指标选属性｜递归分裂｜叶节点预测与剪枝",
+"为什么越深的决策树可能越容易过拟合？","划分越来越细可能记住训练噪声及偶然样本，泛化能力下降，需要剪枝或限制深度。"),
+
+L("随机森林","Random Forest","A",
+"随机森林以多棵决策树集成预测，属于 Bagging 思想的扩展。两种随机性非常重要：训练数据采用 Bootstrap 有放回抽样，每个节点划分只从随机选取的特征子集中挑特征。这样降低单棵树之间的相关性，分类用投票、回归用平均，主要降低方差。",
+"三棵树预测 A、B、A，森林投票预测 A。与直接用一棵很深的树相比，多个有差异的树平均后一般更稳定。",
+"决策树集成｜Bootstrap样本随机性｜候选特征随机性｜投票/平均｜减弱树相关性，改善泛化",
+"随机森林的两种随机性分别是什么？","样本有放回抽样，以及每个节点划分时随机选择候选特征。"),
+
+L("Bagging 与 Boosting","Ensemble Learning","A",
+"Bagging 独立地训练多个基学习器，常通过 Bootstrap 形成不同样本集，最后等权投票或平均，主要降低方差。Boosting 则按顺序训练学习器，后一个着重修正前面模型的错误，按权重组合，常降低偏差但也需防止过拟合。\n随机森林=Bagging＋随机特征；AdaBoost=逐轮调整样本权重并对弱学习器加权投票。",
+"图中左边多条并行分支→投票/平均，右边连续弱学习器→调整权重→加权组合。考试分点写原理和区别，不要只说“都有多个模型”。",
+"Bagging 抽样、独立训练、融合｜Boosting 顺序训练、纠错、加权｜RF 的两种随机性｜AdaBoost 错分样本权重提高｜并行性与偏差/方差区别",
+"随机森林和 AdaBoost 分别属于哪类？主要区别是什么？","随机森林属于Bagging思想，树可相对独立构建，降低方差；AdaBoost属于Boosting，顺序关注错分样本并加权组合。"),
+
+L("深度学习与传统机器学习","Deep Learning vs Machine Learning","B",
+"传统机器学习通常先设计特征，再训练较浅的分类或回归模型；深度学习使用多层可训练网络，逐层学习从低层到高层的表示。它特别适合图像、音频、自然语言等非结构化复杂数据，但一般需要更多计算与数据。传统模型仍可能在小数据、结构化任务中表现更合适。",
+"传统图像分类可手工提取边缘或纹理，再交给 SVM；CNN 则从像素逐层学习边缘、局部部件和类别表示。",
+"人工特征工程 vs 自动表示学习｜浅层 vs 多层非线性网络｜数据算力需求｜表达能力与适用场景",
+"为什么深度学习能减少人工特征工程？","多层网络可以从原始数据自动学习适用于任务的分层表示，并与预测目标端到端联合优化。"),
+
+L("激活函数、Sigmoid 与 Softmax","Activation Functions","B",
+"如果多层网络都只做线性变换，整体仍然是线性变换，无法表达复杂非线性关系。激活函数提供非线性。Sigmoid(z)=1/(1+e^(−z))，把实数映射到(0,1)，大正负值容易饱和导致梯度很小。\nSoftmax 将一组 logits zᵢ 转成多分类概率 pᵢ=e^zᵢ/Σe^zⱼ，所有概率相加为1。通常为了数值稳定先减去最大logit。",
+"z=(0,0)，Softmax=(0.5,0.5)。z=(0,ln 2)，指数值=(1,2)，概率=(1/3,2/3)。Sigmoid(0)=0.5。",
+"激活函数提供非线性｜Sigmoid公式、范围、饱和｜Softmax公式与归一化｜概率解释、多分类",
+"Softmax([ln 2,ln 3]) 的两个概率是多少？","exp值为2与3，除以总和5，得到0.4和0.6。"),
+
+L("反向传播与梯度下降","Backpropagation · Gradient Descent","S",
+"训练神经网络分三步：前向传播计算预测和损失；反向传播利用链式法则从输出层向前计算每个参数对损失的梯度；梯度下降或 Adam 根据梯度更新参数。BP 是算梯度的方法，优化器才执行更新。\n最简单的更新式 w_new=w_old−η∂L/∂w，η 为学习率。",
+"若损失 L=(w−3)²，当前 w=1，梯度2(w−3)=−4，学习率0.1，更新 w=1−0.1×(−4)=1.4。",
+"前向传播与损失｜链式法则｜逐层计算梯度｜优化器依梯度更新｜BP 与梯度下降区别",
+"若梯度为正，梯度下降一般如何调整当前参数？","在正学习率下向梯度反方向更新，参数减小 η×梯度。"),
+
+L("梯度消失","Vanishing Gradient","B",
+"深层网络使用链式法则计算梯度时，需要许多局部导数连乘。如果这些导数多数小于1，乘积会随深度变得极小，靠前的层难以获得有效学习信号。Sigmoid 在饱和区域导数很小，是典型原因之一。\n缓解方式包括 ReLU 等激活函数、残差连接、合理初始化、归一化；序列模型中 LSTM/GRU 用门控缓解长期依赖问题。",
+"若每层梯度系数为0.1，连续10层后乘积为0.1¹⁰=10⁻¹⁰。浅层几乎不能更新。",
+"链式法则连乘｜梯度趋近0，浅层难训练｜ReLU、残差、初始化、归一化｜序列模型门控",
+"残差连接为何有助于梯度传递？","跳跃连接提供更直接的信息和梯度传递路径，降低所有梯度都必须穿过大量非线性层造成的衰减。"),
+
+L("CNN 与池化层","Convolutional Neural Network","S",
+"CNN 使用卷积核扫描局部区域，提取空间或序列的局部模式。感受野指某个神经元可感知的输入范围；权重共享表示同一卷积核在不同位置使用相同参数，从而减少参数并识别不同位置的相同模式。多层卷积逐步组合特征，池化做下采样。\n最大池化保留窗口最大值，平均池化取平均。CNN 可用于图像分类、目标检测、文本局部 n-gram 特征和语音频谱。",
+"2×2 最大池化窗口 [[1,3],[2,4]] 输出4；平均池化输出2.5。池化减少空间尺寸与计算，但可能损失细节。",
+"局部连接与感受野｜同一核权重共享｜卷积提取局部特征｜池化下采样｜典型应用",
+"一个卷积核在不同图像位置检测边缘时是否需要一套新权重？","不需要，标准卷积使用参数共享；同一核在空间各位置重复使用。"),
+
+L("RNN、LSTM、GRU","Recurrent Neural Networks","S",
+"RNN 通过隐藏状态循环传递历史信息，适合序列数据；普通 RNN 长序列反向传播容易梯度消失。LSTM 增加细胞状态及遗忘门、输入门、输出门，分别控制旧信息保留、新信息写入与当前输出，改善长期依赖。GRU 以更新门与重置门简化结构，参数通常较少。\n应用包括文本生成、序列标注、翻译、时间序列与语音任务。",
+"读句子“我本以为会下雨，但最后晴天了”，模型需要保留前后语境。LSTM 的细胞状态可选择记住长期信息，而不是每一步都完全覆盖。",
+"RNN循环状态与时序依赖｜梯度消失/长期依赖｜LSTM细胞状态与三门｜GRU重置门、更新门｜典型应用",
+"LSTM 中遗忘门、输入门和输出门分别控制什么？","遗忘门控制旧细胞状态保留，输入门控制新信息写入，输出门控制细胞状态形成当前隐藏输出的程度。"),
+
+L("自注意力机制","Self-Attention","S",
+"自注意力让序列中每个位置根据内容与其他位置建立联系。同一输入 X 映射为 Q=XWQ、K=XWK、V=XWV。Q与K点积衡量匹配，除以√dₖ避免分数过大，Softmax 得到权重，再对V加权：Attention(Q,K,V)=softmax(QKᵀ/√dₖ)V。\n相较 RNN，自注意力可在训练时并行；相较局部 CNN，可直接建立长距离联系，但标准全局注意力随序列长度具有二次复杂度。",
+"在“苹果发布手机，因为它……”中，注意力可根据语境让“它”的表示更多融合与其相关词语的信息，而不是仅看前一个词。掩码自注意力还可禁止看到未来词。",
+"同一序列形成Q/K/V｜匹配得分与缩放｜Softmax加权V｜上下文表示｜并行与长距离依赖优势",
+"Q、K、V分别承担什么功能？","Q表示当前位置要查找的信息，K用于计算其他位置匹配程度，V携带按注意力权重汇总的内容。"),
+
+L("多头注意力","Multi-Head Attention","S",
+"单个注意力头只有一组投影，可能只擅长一种关系。多头注意力把输入投影到多组 Q、K、V，每个头独立计算注意力，最后拼接各头输出并线性变换。不同子空间可学习不同关系，但不能保证每个头都有可解释且唯一的职责。",
+"一个头可能更重视近邻词语，另一个可能更重视远距离指代。合并各头后，表示更丰富。",
+"多组Q/K/V线性投影｜各头并行独立注意力｜拼接、输出线性映射｜捕捉多种关联",
+"多头注意力是否只把同一份注意力结果复制几次？","不是。各头通常有不同的可训练投影，独立计算，再融合结果。"),
+
+L("Transformer 架构","Transformer","S",
+"Transformer 以注意力机制为核心。原始架构由编码器和解码器组成：多头注意力建立上下文关系，前馈神经网络逐位置变换表示，残差连接和层归一化稳定训练。注意力本身没有词序概念，因此引入位置编码或其他位置信息。解码器使用因果掩码避免看到未来，原始编码器—解码器还含交叉注意力。",
+"编码器模型如 BERT 侧重上下文理解；解码器型 GPT 采用因果注意力生成序列；编码器—解码器可用于输入到输出的序列转换。",
+"注意力为核心｜编码器/解码器｜多头注意力、FFN、残差、归一化｜位置编码｜并行训练与长依赖",
+"为什么 Transformer 需要位置编码或其他位置机制？","单纯无位置自注意力对排列缺少固定顺序感；加入位置信息使模型区分词语位置和相对顺序。"),
+
+L("生成式 AI 与 LLM","Generative AI · Large Language Model","S",
+"判别式模型侧重预测输入属于哪类或给出评分，生成式模型学习数据分布或条件生成规律，能够产生新的文本、图像等结构化内容。LLM 是在大规模语料上训练的语言模型，现代模型通常基于 Transformer，能进行文本理解、生成和任务适配。二者不是绝对互斥：同一基础模型也能承担分类任务。",
+"图片分类器输出“猫/狗”标签；生成模型按提示生成图像。语言模型通过预测 token 学习语言，接下来可以用于问答、摘要、翻译和分类。",
+"生成式与判别式的目标和输出区别｜LLM大规模参数与语料｜常见Transformer架构｜理解/生成等能力",
+"生成式语言模型和传统情感分类器的主要任务区别是什么？","前者主要生成新的序列，后者主要根据输入预测类别；生成式模型也可以通过提示完成分类。"),
+
+L("自监督学习与预训练","Self-Supervised Learning · Pre-training","S",
+"自监督学习从数据本身构造监督目标，不需要人工逐项标注。例如遮住句中的某个词让模型恢复它，或者用前文预测下一 token。预训练是在大规模数据上先学通用语言和语义表示，使模型为下游任务获得良好初始化。自监督是一种训练方法，预训练是一个训练阶段，两者并非同义。",
+"原文“学校今天开课”：MLM 可遮住“今天”进行预测；自回归模型可给出“学校今天”预测“开课”的后续 token。",
+"监督信号由数据自身构造｜预测目标及损失｜举出 MLM 或下一 token 预测｜预训练通用能力与下游基础",
+"预训练和自监督学习的区别是什么？","预训练是先学习通用表示的训练阶段，自监督是从原始数据构造预测目标的学习方式，预训练可使用自监督等方式。"),
+
+L("自回归生成、BERT 与 GPT","Autoregressive Generation · BERT · GPT","B",
+"自回归生成按顺序逐 token 预测下一个单位，已有 token 作为上下文。原始 BERT 基于 Transformer 编码器，使用双向注意力，预训练任务主要为 MLM 并含 NSP；GPT 基于解码器型因果 Transformer，用前文预测下一 token。BERT 擅长表示与理解，GPT 特别适合生成。",
+"给定“今天天气很”，模型预测下一 token，采样得到“好”，把它追加后继续预测，直到结束。BERT 则可用左右上下文恢复中间被遮住的词。",
+"自回归逐 token、依赖已生成内容｜BERT encoder + 双向 MLM｜GPT decoder + 因果预测｜理解 vs 生成的典型应用",
+"为什么 GPT 预训练不能在预测当前 token 时看到未来 token？","否则目标答案会泄露，训练与真实生成不一致；因果掩码确保只依赖之前位置。"),
+
+L("监督微调 SFT","Supervised Fine-Tuning","A",
+"SFT 在预训练基础上，利用带有目标输出的示范样本继续训练。通常给模型指令、输入与参考回答，计算模型输出与目标的损失，通过梯度更新全量或部分参数，使模型更擅长执行任务、遵循指令。它与只写提示词不同：SFT 会改变模型学习参数。",
+"训练样本可为“请把句子翻译成英文”及正确翻译。大量这种指令—回答样本让模型掌握任务格式与响应方式。",
+"基于预训练模型｜监督输入与目标输出｜损失、梯度、参数更新｜任务适应与指令遵循",
+"只在聊天里给模型三个示例，是否已经进行了 SFT？","没有。聊天示例属于提示或上下文学习，通常不更新模型权重；SFT 需要训练步骤。"),
+
+L("RLHF 与模型对齐","Reinforcement Learning from Human Feedback","S",
+"模型对齐希望模型输出更贴合人类意图、偏好与安全要求。经典 RLHF 先收集人类对多份回答的偏好比较，训练奖励模型，再使用强化学习优化语言模型，以获得更符合偏好的行为。现代对齐也可采用其他偏好优化方法。\nRLHF 与 SFT 的主要区别是：SFT 学习示范答案，RLHF 学习人类对回答的相对偏好并优化奖励目标。",
+"人类比较回答甲乙，认为甲更准确、清楚和安全，偏好数据训练奖励模型，使后续模型更倾向类似的优质回答。",
+"对齐目标与意义｜收集人类偏好｜奖励模型｜强化学习优化｜与 SFT 区分",
+"RLHF 中为什么需要偏好比较或奖励信号？","为了将人类难以直接写成固定答案的偏好转换成可优化的目标，指导模型输出更符合人类预期。"),
+
+L("LoRA 微调","Low-Rank Adaptation","A",
+"全参数微调会更新原模型的大量权重。LoRA 冻结原始权重 W₀，在某些线性层学习低秩增量 ΔW=(α/r)BA，其中 A 为 r×k，B 为 d×r，r远小于d、k。前向输出 W₀x+(α/r)BAx。只有 A、B 等少量参数需要训练，节省显存和存储。",
+"假设原权重为1000×1000，有100万参数；若 r=8，A和B总参数约16000，仅约1.6%（不包括其他模块），说明低秩适配的参数效率。LoRA 是微调方式，不是独立对齐阶段。",
+"冻结原权重｜增量低秩分解BA｜只训练A/B等少量参数｜参数效率与资源节省｜区别全参数微调",
+"LoRA 的原始权重 W₀ 是否更新？为什么计算资源开销较低？","通常冻结 W₀，仅训练低秩矩阵A和B，新增参数量为r(k+d)，远小于dk。"),
+
+L("大语言模型的训练与对齐","LLM Training Pipeline","A",
+"综合题建议按训练目的顺序答：预训练负责基础能力；SFT 利用监督示范训练指令遵循；RLHF 或其他偏好优化进行对齐。全参数微调与 LoRA 的比较属于参数更新策略，不要把 LoRA 当成 SFT 后必经的独立阶段。\n四个维度分别写目标、数据、机制、是否/哪些参数更新。",
+"预训练：大量语料；SFT：指令—参考答案；RLHF：人类偏好、奖励与强化学习；LoRA：冻结基础权重，低秩新增参数。回答时加一句“预训练获得通用能力，SFT改善任务执行，RLHF改善人类偏好一致性”。",
+"说明预训练作用｜SFT与RLHF数据和优化目标差异｜全参数微调更新全部参数｜LoRA只训练少量低秩参数｜LoRA不是独立对齐阶段",
+"若模型基础能力不错但输出格式不遵循要求，哪种训练通常更直接？LoRA能否作为其微调实现？","监督微调通常很直接，因为可以用格式良好的任务示范训练；LoRA 可作为参数高效的 SFT 实现方式。"),
+
+L("提示词工程与上下文学习","Prompt Engineering · ICL","S",
+"提示词工程是设计任务、背景、限制和输出格式，引导模型更准确地完成需求。上下文学习是在推理时给模型示例，从当前上下文推断任务规律并处理新输入；示例不通过梯度写入参数，模型权重保持固定。常见有 zero-shot（无示例）、few-shot（少量示例）、角色和结构化提示。",
+"给出“喜欢→正面，讨厌→负面”，再输入“真棒”，模型按示例输出“正面”。它在本次上下文中适配规则，不代表完成了参数训练。",
+"明确任务、上下文、约束与输出格式｜示例引导任务迁移｜推理阶段权重固定｜零样本与少样本",
+"上下文学习与监督微调有什么本质区别？","上下文学习只调整推理输入、权重不变；监督微调用有标签示范计算损失并更新参数。"),
+
+L("文本与离散特征 Embedding","Embedding Representation","S",
+"Embedding 把文本或离散ID映射为连续、通常低维的稠密数值向量，以便进行相似度计算或交给神经网络。文本 embedding 使用编码模型学习语义表示；离散特征 embedding 可通过可训练查表得到每个类别的向量。One-hot 每类一维、稀疏且通常缺少类别间语义距离。",
+"10万个商品ID用 one-hot 需要10万维；embedding 可为每个ID学习64维向量。两个语义接近的句子在合适训练的向量空间中应更近。",
+"离散或文本到连续向量｜稠密低维表示｜学习潜在语义或关联｜相对 One-hot 支持更有效的计算与相似度",
+"为什么商品ID在推荐系统中常被转换成 embedding 而不是直接用其整数值？","整数ID的数值大小通常没有语义；embedding 学习可用于匹配的稠密表示，而不是假设ID大小有意义。"),
+
+L("向量数据库","Vector Database · ANN","A",
+"向量数据库管理 embedding 及相关元数据，并构建索引以快速查找相似向量。通常用余弦、内积或欧氏距离检索，通过 ANN（近似最近邻）等索引（如 HNSW、IVF）在效率与召回率间权衡。向量数据库不会自己理解文本，需要编码模型产生向量。",
+"先把文献编码入库，并记录文章标题、出处。用户输入一句问题，编码为查询向量，查找最接近的文献向量并返回原文片段与元数据。",
+"存储管理向量及元数据｜建立向量索引｜相似度度量｜高效近似最近邻｜支持语义检索",
+"向量数据库和传统关键词检索最大的不同是什么？","向量数据库按向量相似度找语义或潜在关联；传统关键词检索主要匹配词项和相关性权重。"),
+
+L("大模型幻觉","Hallucination","A",
+"幻觉是模型输出看似通顺合理却与事实、输入材料或可核验证据不一致的内容。语言模型训练强调预测与生成，不保证每个生成断言都真实；知识缺失、数据、提示或解码过程都可能影响幻觉。缓解方式包括 RAG、引用原文、工具核查、对齐训练、约束生成以及明确表达不确定性。",
+"模型编出不存在的论文题目、作者和 DOI，语句格式却非常像真实参考文献，这就是典型的幻觉。",
+"错误或无依据内容｜语言表面合理｜原因与知识/生成机制｜RAG、事实核查、对齐等缓解",
+"RAG 能完全消除幻觉吗？","不能。检索可能遗漏或返回错误材料，模型也可能误解证据；需要评估检索与生成并进行事实核查。"),
+
+L("检索增强生成 RAG","Retrieval-Augmented Generation","S",
+"RAG 将外部信息检索与语言模型生成结合。通常将文档切块、编码建立索引；用户查询被编码检索相关片段；筛选/重排并拼接到模型上下文；模型根据证据生成回答。它不一定需要更新模型参数，适合知识库问答和需要提供时效性证据的任务。",
+"你问学校考试安排，大模型自身可能不知道最新通知。RAG 先检索学校公告，再把具体内容交给模型组织回答，并尽量引用原文。注意检索质量决定上下文是否可靠。",
+"检索与生成结合｜外部知识库及索引｜根据查询检索筛选｜上下文增强｜提高知识覆盖和事实依据",
+"RAG 与 SFT 在更新知识方面有何区别？","RAG 在推理时从外部检索知识，通常无需更新参数；SFT 通过训练更新参数，让模型适配数据与任务。"),
+
+L("AI Agent 与多智能体辩论","AI Agent · Multi-agent Debate","S",
+"常规问答模型接收输入后生成回答；基于 LLM 的智能体还可根据目标规划多步任务，利用记忆、调用工具与环境交互，根据工具反馈调整行动。多智能体辩论则让多个角色或模型分别提出看法、互相评估，综合多视角改进结论。辩论不能自动保证事实正确，需要外部证据核对。",
+"研究助手可先搜索资料、提取事实、调用计算工具、检查结果，最后汇总；相比单次问答，它包含计划—行动—反馈的闭环。",
+"目标驱动、规划、记忆、工具调用、反馈｜区别单次问答｜多智能体提出观点、互相修正、综合",
+"为什么能够聊天不等于已经是智能体？","智能体还要能够围绕目标规划行动、使用工具与环境交互，并根据反馈继续行动；仅生成文本并不具备完整闭环。"),
+
+L("推荐系统四阶段","Multi-stage Recommendation","S",
+"面对百万级物品，不可能对每个候选用复杂模型精确打分。因此推荐系统用多阶段漏斗：召回速度优先，从海量物品筛出候选；粗排用轻量模型过滤；精排用丰富交叉特征和复杂模型预测点击或转化；重排考虑多样性、去重、新颖性和业务规则。",
+"原图示意：100万→5000（多路召回）→500（粗排序）→100（精排序）→20（重排序与展示）。数字是示例，不是所有系统的固定规模。",
+"召回：效率与覆盖｜粗排：轻量初筛｜精排：丰富特征准确预测｜重排：多样性与约束｜用漏斗平衡效率和效果",
+"为何不直接对百万商品全部使用精排序模型？","复杂排序模型需针对大量候选计算丰富特征，在线开销很高。前置召回、粗排大幅减少候选后才能兼顾延迟和准确率。"),
+
+L("协同过滤与召回方法","Collaborative Filtering","S",
+"协同过滤利用用户群体的历史点击、评分、购买等交互关系。UserCF 找兴趣相近的用户，再推荐这些用户喜欢而目标用户未交互的物品；ItemCF 找目标用户已喜欢物品的相似物品。多路召回还可使用双塔、内容关键词、热门、地理位置、聚类等。",
+"你喜欢电影A，相似用户还喜欢C，则 UserCF 推荐C；如果A和C常被同一批用户观看，则 ItemCF 根据物品相似性推荐C。两种方法都依赖历史交互，冷启动时需补充内容或探索策略。",
+"用户—物品历史交互｜UserCF 用户相似｜ItemCF 物品相似｜预测兴趣并召回｜三种以上常见召回方式",
+"“给用户推荐与他刚看过的视频相似的视频”更符合哪一种？","ItemCF（若相似性来自用户共同交互）；若只由内容特征确定相似，则属于内容召回。"),
+
+L("双塔模型与高效召回","Two-Tower Model","S",
+"双塔分别用用户网络和物品网络编码特征，得到 u=fθ(Xu)、v=gφ(Xi)。通过内积 uᵀv 或余弦计算匹配程度。训练中使用正负样本拉近合适的用户物品表示。由于两塔在匹配前独立，物品向量可以离线预计算并建立索引；在线只编码一次用户，再用 ANN 快速取 TopK。",
+"如果有100万个物品，预先将每个物品生成向量，再按在线用户向量进行相似性检索，比在线对每个用户—物品对完整执行复杂交叉网络更省时。局限是细粒度交互较弱，所以仍常配合精排。",
+"用户塔和物品塔独立编码｜向量内积/余弦｜正负样本训练｜离线物品向量索引、在线用户检索｜高效但交互有限",
+"双塔高效召回的关键为何是两个塔的独立性？","物品表示可离线独立计算并缓存；在线只计算用户表示，在向量索引中近邻检索，无需逐物品完整双边推理。"),
+
+L("Pointwise 与 Pairwise","Ranking Training Objectives","B",
+"Pointwise 把每个用户—物品对单独视为训练样本，预测点击概率、评分等标签，常用交叉熵或回归损失。Pairwise 将同一用户的正负物品组成对，通过损失鼓励正样本得分高于负样本，如 −log σ(s⁺−s⁻)。前者直接拟合单项标签，后者学习相对排序偏好。",
+"同一用户点击A没点击B。Pointwise 学A标签1、B标签0；Pairwise 关注 score(A)>score(B)。两者都可以用于双塔训练，需注意负样本质量。",
+"训练样本单位：单对 vs 正负对｜单项预测损失 vs 相对得分差｜排序偏好｜负采样",
+"Pairwise 一定要求正样本的预测概率等于1吗？","不一定。主要约束正样本得分高于负样本，并使差距足够合理。"),
+
+L("重排与 MMR","Re-ranking · Maximal Marginal Relevance","S",
+"精排可能连续推荐相似物品，结果精准却单调。重排在精排的基础上调整最终列表，将相关性、多样性、新颖性、去重与规则综合考虑。MMR 贪心选取物品：MMR(i)=λ·score(i)−(1−λ) max_{j∈S}sim(i,j)。每轮既奖励高分，又惩罚与已选物品过于相似。λ越大越偏相关性。",
+"已选A；B精排0.9、与A相似0.95，C精排0.75、相似0.1；λ=0.6。MMR(B)=0.54−0.38=0.16，MMR(C)=0.45−0.04=0.41，选C以增加多样性。滑动窗口可只和最近选择的若干物品比较。",
+"重排目的及场景｜MMR相关性奖励与相似性惩罚｜迭代选取｜λ 的平衡作用｜DPP、规则打散等其他方式",
+"MMR 的 λ=1 时只考虑什么？","仅考虑相关性/精排分数，相似性惩罚项权重为0。"),
+
+L("推荐系统冷启动","Cold Start","B",
+"冷启动表示新用户、新物品或新平台缺乏历史交互，导致依赖协同信息的模型难以准确预测。对新物品可用内容类别、关键词、文本/图片 embedding、聚类召回和少量已交互种子用户做 Look-Alike 扩散。推荐系统也可提供探索曝光、默认 embedding 或内容表示进行初始化。新用户可结合显式兴趣、热门和内容推荐。",
+"一篇刚发布的技术文章没有点击记录，但其标题/内容仍可编码进向量空间，根据学习编程的用户兴趣进行内容召回，同时适量探索收集反馈。",
+"缺乏交互导致协同表示不准｜内容特征、类目关键词｜聚类与Look-Alike｜双塔冷启动改造｜探索和流量调控",
+"为什么新物品不适合仅用传统 ItemCF 推荐？","ItemCF 依赖历史用户共同交互来计算物品相似度，新物品缺乏交互。应利用内容特征、探索流量等补充。")
+];
+window.SUPPLEMENTAL_ANSWERS={
+"2025-4039":"布尔检索以集合和逻辑运算确定匹配或不匹配，基本模型无相关性程度排序；VSM用词项向量（常采用TF-IDF），以余弦相似度度量查询与文档相关性，能够部分匹配并按分数排序。",
+"2025-4043":"跳跃指针是倒排记录表中的辅助链接，在有序表求交集中比较当前文档ID，若可跳到不超过另一个表当前ID的位置，就跳过不可能匹配的若干条记录，从而减少比较次数。它需额外空间，最坏情况下仍可能线性合并。",
+"2025-4047":"Precision=TP/(TP+FP)，衡量已检索结果中相关文档比例；Recall=TP/(TP+FN)，衡量全部相关文档中被检索比例。扩大返回范围通常提高召回但可能降低精确率，严格筛选可能反过来，实际根据业务侧重选择，亦可用F1综合评价。",
+"2025-4051":"生成式AI侧重学习数据分布或条件生成规律并生成新的复杂内容，如文本、图像；判别式AI侧重学习类别边界或条件概率，输出类别、评分或判断。二者目标和输出形式不同，生成式模型也可通过指令执行判别任务。",
+"2025-4055":"过拟合指模型训练表现好但在新数据上表现差，原因包括模型过度拟合噪声或偶然规律。可增加代表性数据、降低模型复杂度、进行特征选择，使用L1/L2正则化、交叉验证或早停等。",
+"2025-4059":"线性回归预测连续数量，常用线性输出和平方误差；逻辑回归通常用于分类，先计算线性分数，再通过Sigmoid输出概率，并通过阈值或概率大小分类，常用交叉熵。适用例子分别为数值预测和二分类。",
+"2025-4063":"自监督学习利用数据自身构造监督目标，无需人工逐样本标注，通过预测误差学习表示。典型大语言模型任务包括掩码词预测（MLM）和用前文预测下一Token（自回归语言建模）。",
+"2025-4067":"UserCF根据用户历史交互找到兴趣相似的用户，推荐这些用户喜欢而目标用户未交互的物品；ItemCF根据历史交互计算物品相似度，推荐与目标用户喜欢物品相似的候选。区别在于相似性计算对象是用户或物品。",
+"2025-4071":"冷启动指新用户、新物品或平台历史交互不足导致推荐难以准确。物品冷启动可采用内容或类目/关键词召回、内容向量聚类、默认或相似物品Embedding初始化、Look-Alike用户扩散及流量探索等。",
+"2025-4075":"Pointwise把每个用户—物品对单独训练，预测点击概率或评分，使用单样本监督损失；Pairwise将同一用户的正、负物品组成对，优化正样本得分高于负样本的相对排序损失。前者侧重单项预测，后者侧重偏好。",
+"2025-4079":"激活函数给神经网络引入非线性，使多层网络可表达复杂关系。Sigmoid(z)=1/(1+e^(−z))，值域(0,1)，可将分数转为概率形式，连续可微但在较大或较小输入时容易饱和，导致梯度很小。",
+"2025-4083":"Transformer以注意力为核心，原始模型含编码器、解码器，多头注意力、前馈网络、残差连接、层归一化和位置信息。自注意力计算序列元素之间的匹配权重并加权汇总V，建立全局上下文和长距离依赖，同时支持并行计算。",
+"2025-4087":"离散特征Embedding将类别或ID映射到可学习的低维稠密向量。相较One-hot，它维度较低、运算更高效，并可通过任务训练学习类别之间的潜在关联或语义，与其他特征实现有效融合。",
+"2025-4091":"传统问答型AI通常收到问题后直接生成答复；基于LLM的Agent面向目标，具有任务理解、规划、记忆、外部工具调用及环境反馈等能力，能在多步行动中根据结果调整后续步骤完成任务。",
+"2025-4095":"RLHF是利用人类偏好反馈进行强化学习的经典模型对齐技术。通过收集回答偏好、训练奖励模型、基于奖励优化语言模型，使模型输出更符合人类意图、偏好和安全要求。"
+};
+
+
+</script>
+<script>
+(() => {
+"use strict";
+const lessons=window.LESSONS, bank=window.QUESTION_BANK, chapters=window.CHAPTERS, supplementary=window.SUPPLEMENTAL_ANSWERS;
+if(!Array.isArray(lessons)||lessons.length!==56||bank.length!==110)throw new Error("题库数据不完整");
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const pad=n=>String(n).padStart(2,"0");
+const getChapter=n=>chapters.findIndex(c=>n>=c.start&&n<=c.end);
+const getUnit=n=>lessons[n-1];
+const getQ=id=>bank.find(q=>q.id===id);
+const sourceUrl=id=>"https://chatgpt.com/library?file_id="+encodeURIComponent(id)+"&account_id=personal";
+const imgIds={
+ 15:"libfile_fde3_f-e0a90904b5188191846a78aa972b87cd_1720ec01616881919f5f017ff26c0677",
+ 16:"libfile_fde3_f-631adbb6d55c81919092222430b87eb6_1720ec01616881919f5f017ff26c0677",
+ 22:"libfile_fde3_f-40f2d6867ce08191976b8b25685ae545_1720ec01616881919f5f017ff26c0677",
+ 28:"libfile_fde3_f-5beeaba4cfbc819196e6a3238079dad7_1720ec01616881919f5f017ff26c0677",
+ 43:"libfile_fde3_f-207020ca63a88191a70e1cc41bbeaba5_1720ec01616881919f5f017ff26c0677",
+ 51:"libfile_fde3_f-d5af15c5fb9481918cd3c4ff56adca12_1720ec01616881919f5f017ff26c0677",
+ 52:"libfile_fde3_f-32d45bf81e548191925c43d2dda62206_1720ec01616881919f5f017ff26c0677"
+};
+function readState(){try{return JSON.parse(localStorage.getItem("ir-review-v1"))||{};}catch{return {};}}
+const saved=readState();
+const state={id:Number(saved.last)||1,view:"lesson",tab:"learn",mastered:new Set((saved.mastered||[]).filter(n=>n>=1&&n<=56)),bookmarks:new Set((saved.bookmarks||[]).filter(n=>n>=1&&n<=56)),drafts:saved.drafts||{},opened:new Set(),onlyBookmarks:false,onlyUnmastered:false,bankSearch:"",bankYear:"all",bankType:"all",bankAnswer:"all",bankPage:1,revealed:false,openQuestion:null};
+if(state.id<1||state.id>56)state.id=1;
+state.opened.add(getChapter(state.id));
+function persist(){try{localStorage.setItem("ir-review-v1",JSON.stringify({last:state.id,mastered:[...state.mastered],bookmarks:[...state.bookmarks],drafts:state.drafts}));}catch{}}
+function toast(txt){const e=$("toast");e.textContent=txt;e.hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>e.hidden=true,2100);}
+function closeSide(){$("sidebar").classList.remove("open");$("overlay").hidden=true;$("mobile-toggle").setAttribute("aria-expanded","false");}
+function openSide(){$("sidebar").classList.add("open");$("overlay").hidden=false;$("mobile-toggle").setAttribute("aria-expanded","true");}
+function scrollTop(){window.scrollTo({top:0,behavior:"instant"});}
+function updateHash(hash){if(location.hash!==hash)history.pushState(null,"",hash);}
+function go(n,tab="learn",question=null){
+ if(!Number.isInteger(n)||n<1||n>56)return;
+ state.id=n;state.view="lesson";state.tab=tab;state.revealed=false;state.openQuestion=question;state.opened=new Set([getChapter(n)]);state.onlyBookmarks=false;persist();updateHash("#lesson-"+n);closeSide();closeSearch();render();scrollTop();
+ if(question)requestAnimationFrame(()=>{const e=document.getElementById("question-"+question);if(e){e.open=true;e.scrollIntoView({block:"center",behavior:"smooth"});}});
+}
+function showBank(){state.view="bank";state.openQuestion=null;state.bankPage=1;updateHash("#bank");closeSide();closeSearch();render();scrollTop();}
+function changeTab(tab){if(state.view!=="lesson")return;state.tab=tab;state.revealed=false;state.openQuestion=null;renderPage();scrollTop();}
+function route(){if(location.hash==="#bank"){state.view="bank";render();scrollTop();return;}const m=location.hash.match(/^#lesson-(\d+)$/);if(m){const n=Number(m[1]);if(n>=1&&n<=56){state.id=n;state.view="lesson";state.tab="learn";state.revealed=false;state.opened=new Set([getChapter(n)]);render();scrollTop();}}}
+function toggleMaster(n,force){const previous=state.mastered.has(n);const next=force==null?!previous:force;next?state.mastered.add(n):state.mastered.delete(n);persist();renderSidebar();renderProgress();renderRail();updateMobileActions();toast(next?"已记录本单元掌握状态":"已标记为待复习");}
+function toggleBookmark(n){state.bookmarks.has(n)?state.bookmarks.delete(n):state.bookmarks.add(n);persist();renderSidebar();renderRail();updateMobileActions();toast(state.bookmarks.has(n)?"已添加书签":"已取消书签");}
+function renderProgress(){const n=state.mastered.size,pct=Math.round(n/56*100);$("ring").style.setProperty("--angle",pct*3.6+"deg");$("ring-number").textContent=n+"/56";$("progress-count").textContent=n+" / 56 单元";$("percentage").textContent=pct+"% 已掌握";$("progress-bar").style.width=pct+"%";}
+function renderSidebar(){let html="";
+ chapters.forEach((c,i)=>{const ids=Array.from({length:c.end-c.start+1},(_,j)=>c.start+j);const visible=state.onlyBookmarks?ids.filter(n=>state.bookmarks.has(n)):ids;if(state.onlyBookmarks&&!visible.length)return;
+ const open=state.opened.has(i)||state.onlyBookmarks;const count=ids.filter(n=>state.mastered.has(n)).length;
+ html+='<div class="chapter"><button class="chapter-btn '+(open?"open":"")+'" data-action="chapter" data-index="'+i+'" aria-expanded="'+open+'"><span class="chapter-index">第 '+(i+1)+' 章</span><span class="chapter-title" title="'+esc(c.title)+'">'+esc(c.title)+'</span><span class="chapter-count">'+count+'/'+ids.length+'</span><span class="chev" aria-hidden="true">›</span></button>';
+ if(open)html+='<div class="lesson-items">'+visible.map(n=>'<button class="lesson-nav '+(state.view==="lesson"&&state.id===n?"selected ":"")+(state.mastered.has(n)?"completed":"")+'" data-action="go" data-unit="'+n+'" aria-label="'+pad(n)+' '+esc(getUnit(n).title)+'" '+(state.id===n&&state.view==="lesson"?'aria-current="page"':"")+'><span class="status"></span><span class="lesson-no">'+pad(n)+'</span><span class="lesson-name" title="'+esc(getUnit(n).title)+'">'+esc(getUnit(n).title)+'</span>'+(state.bookmarks.has(n)?'<span class="bookmark-tiny">★</span>':"")+'</button>').join("")+'</div>';html+='</div>';});
+ if(!html)html='<div class="bank-empty">还没有书签</div>';
+$("chapter-nav").innerHTML=html;$("bookmarks-nav").classList.toggle("active",state.onlyBookmarks);$("bookmarks-nav").innerHTML=state.onlyBookmarks?"★":"☆";$("bookmarks-nav").setAttribute("aria-pressed",String(state.onlyBookmarks));const selected=$("chapter-nav").querySelector(".lesson-nav.selected");if(selected){const list=selected.parentElement;if(selected.offsetTop+selected.offsetHeight>list.clientHeight)list.scrollTop=Math.max(0,selected.offsetTop-list.clientHeight/2);}
+}
+function sourceTag(q){return '<div class="q-meta"><span class="q-tag year">'+q.year+'</span><span class="q-tag">'+q.type+'</span>'+(q.duplicate?'<span class="q-tag year">同年重复记录</span>':"")+(q.hasAnswer?"":'<span class="q-tag supp">补充答案</span>')+(q.hasMissingImage?'<span class="q-tag img">涉及原题图表</span>':"")+'</div>';}
+function normalizeRaw(s,year){
+ s=String(s??"").replace(/\\([\-+()[\]<>_*.|])/g,"$1").replace(/\*\*/g,"").replace(/<PARSED TEXT FOR PAGE:.*?>/g,"").replace(/\n\s*点击图片可查看完整电子表格\s*/g,"\n【原文包含嵌入图表】\n");
+ if(year===2026){
+  const raw=s.split("\n").map(t=>t.trim()).filter(Boolean);const grouped=[];
+  for(const t of raw){
+    const newGroup=/^(?:\d+\.\s|（\d+）|[①②③④⑤⑥⑦⑧]|参考答案|得分点|评分标准|题解|要求：|步骤|查询[①②]|【|例如|其中|最终|第一|第二|第三|离线阶段|在线阶段)/.test(t);
+    const previous=grouped[grouped.length-1];
+    if(previous&&!newGroup&&!/[。！？；：：]$/.test(previous)&&!/[=∑√^]/.test(t)&&t.length>1&&previous.length<260&&!/【.*】/.test(previous)){grouped[grouped.length-1]+=t;}
+    else grouped.push(t);
+  }return grouped.join("\n\n");
+ }
+ return s.replace(/\n{3,}/g,"\n\n");
+}
+function renderQuestion(q,open=false){
+ let raw=q.body;let stem="";if(q.year===2026){const i=raw.indexOf("参考答案");if(i>0){stem=raw.slice(0,i).trim();raw=raw.slice(i);}}const userFig=[15,16,22,28,43,51,52].includes(q.unit);
+ let out='<details class="q-item" id="question-'+q.id+'" '+(open?"open":"")+'><summary><div class="q-head">'+sourceTag(q)+'<b>'+esc(q.title)+'</b></div></summary><div class="q-body">';
+ if(stem&&!/^\s*(1\.\s*)?$/.test(stem))out+='<div class="answer-label">原题要求</div><div class="raw-text">'+esc(normalizeRaw(stem,q.year))+'</div>';
+ if(q.hasMissingImage)out+='<div class="source-notice">'+(userFig?'原文中的图表占位保留；本单元上方已按你上传的附图补充知识图解。':'原文有嵌入图表，完整图表尚未从 Word 正文提取。下方保留可核实的题干与参考答案；不虚构缺失数据。')+'</div>';
+ if(q.hasAnswer)out+='<h3>题库参考答案与得分点</h3><div class="raw-text">'+esc(normalizeRaw(raw,q.year))+'</div>';else out+='<h3>补充参考答案（非老师原答案）</h3><div class="answer-box">'+esc(supplementary[q.id]||getUnit(q.unit).answer)+'</div><p class="muted-text">原题库未附可读取的参考答案。此答案为学习补充。</p>';
+ out+='<div class="source-line">来源：'+q.year+' 年题库 · '+q.type+(q.originalNumber!==null?' · 原题编号 '+esc(q.originalNumber):" · 原题未编号")+' · 文本行 '+q.line+'<br>参考答案以题库提取文本为准，公式与知识理解请结合讲解页。</div></div></details>';return out;
+}
+function quizHint(l){return l.points[0].replace(/｜/g,"，");}
+function table(headers,rows){return '<table class="viz-table"><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join("")+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+esc(c)+'</td>').join("")+'</tr>').join("")+'</tbody></table>';}
+function figHead(id,title){return '<div class="figure-head"><span>'+esc(title)+'</span>'+(imgIds[id]?'<a class="fig-ref" href="'+sourceUrl(imgIds[id])+'" target="_blank" rel="noopener noreferrer">原附图</a>':"")+'</div>';}
+function fig(id,title,body,note=""){return '<figure class="figure">'+figHead(id,title)+body+(note?'<figcaption class="figure-note">'+esc(note)+'</figcaption>':"")+'</figure>';}
+const node=(s,classes="")=>'<div class="flow-node '+classes+'">'+esc(s)+'</div>';
+const arrow='<span class="diagram-arrow" aria-hidden="true">→</span>';
+const down='<div class="flow-down" aria-hidden="true">↓</div>';
+function visualFor(n){
+ if(n===1)return fig(1,"从文档集合到倒排记录表",'<div class="two-tables"><div><div class="mini-head">文档集合</div>'+table(["文档 ID","分词结果"],[["D1","信息 检索 基础"],["D2","信息 检索 技术"],["D3","数据 挖掘 基础"],["D4","信息 数据 分析"]])+'</div>'+arrow+'<div><div class="mini-head">倒排记录表</div>'+table(["词项","文档列表","DF"],[["信息","D1, D2, D4","3"],["检索","D1, D2","2"],["基础","D1, D3","2"],["数据","D3, D4","2"],["挖掘","D3","1"],["技术","D2","1"],["分析","D4","1"]])+'</div></div>',"补充示例：查找词项即可快速定位包含它的文档。");
+ if(n===3)return fig(3,"原题文字中可确认的倒排列表",table(["词项","已知文档ID","DF"],[["数据","D1, D2, D4","3"],["算法","D2, D3, D5","3"],["挖掘","D2, D4","2"]]),"原题完整文档表仍缺失；这些集合由题库文字参考答案可核实。");
+ if(n===15)return fig(15,"四种检索模型的计算逻辑",'<div class="model-flow">'+[["布尔检索","集合与逻辑运算","是否满足条件"],["向量空间模型","向量表示与相似度","相似度得分"],["BM25","词频饱和与长度调整","相关性得分"],["语言模型检索","文档生成查询的概率","查询似然"]].map(x=>'<div class="model-row">'+node(x[0])+arrow+node(x[1],"white")+arrow+node(x[2],"output")+'</div>').join("")+'</div>',"根据你上传的四种检索模型图整理。");
+ if(n===16)return fig(16,"检索状态 × 文档真实相关性",'<div class="metric-grid"><div></div><div class="matrix-axis">实际相关</div><div class="matrix-axis">实际不相关</div><div class="matrix-axis">已检索</div><div class="matrix-cell good"><strong>TP</strong><span>正确检索</span></div><div class="matrix-cell error"><strong>FP</strong><span>错误检索</span></div><div class="matrix-axis">未检索</div><div class="matrix-cell error"><strong>FN</strong><span>遗漏相关文档</span></div><div class="matrix-cell"><strong>TN</strong><span>正确排除</span></div></div><div class="formula" style="margin-top:12px">P = TP / (TP + FP)\nR = TP / (TP + FN)\nF1 = 2PR / (P + R)</div>',"根据你上传的混淆矩阵图重新排版。");
+ if(n===22)return fig(22,"训练集与验证集准确率",'<div class="chart-legend"><span style="--c:#5e65cc">训练集（未标值为图读数近似）</span><span style="--c:#d99142">验证集（原图标注）</span></div><div class="chart-wrap"><canvas id="curve" role="img" aria-label="验证集准确率10、20、30、40、50轮为70%、82%、89%、83%、76%，训练集继续提高，第50轮99%"></canvas></div>'+table(["训练轮次","验证集准确率"],[["10","70%"],["20","82%"],["30 · 最佳","89%"],["40","83%"],["50","76%"]]),"你上传的原图：第30轮验证集最优；蓝线除第50轮99%外未逐点标注，图中趋势以近似读数绘制。");
+ if(n===28)return fig(28,"Bagging 并行集成 vs Boosting 顺序纠错",'<div class="split-diagram"><div class="flow-col"><div class="flow-title">Bagging</div>'+node("原始训练数据")+down+'<div class="parallel">'+[1,2,3].map(x=>node("子集 "+x)).join("")+'</div>'+down+'<div class="parallel">'+[1,2,3].map(x=>node("模型 "+x)).join("")+'</div>'+down+node("投票 / 平均","output")+'</div><div class="flow-col"><div class="flow-title">Boosting</div>'+node("原始训练数据")+down+node("弱学习器 1")+down+node("调整权重 · 弱学习器 2")+down+node("调整权重 · 弱学习器 3")+down+node("加权组合","output")+'</div></div>',"根据你上传的 Bagging / Boosting 示意图整理；两张相同的附图合并展示。");
+ if(n===43)return fig(43,"LoRA 的低秩增量",'<div class="flow-col">'+node("输入 x")+down+'<div class="split-diagram"><div class="flow-col">'+node("原始权重 W₀ · 冻结 (d×k)","white")+'</div><div class="flow-col">'+node("A：r × k · 可训练")+down+node("B：d × r · 可训练")+'</div></div>'+down+node("原输出与低秩增量求和","output")+'<div class="formula" style="text-align:center">y = W₀x + (α/r)BAx</div></div>',"根据你上传的 LoRA 图整理。");
+ if(n===49)return fig(49,"检索增强生成的流程",'<div class="flow-col">'+node("文档分块 · Embedding · 索引")+down+node("用户查询 → 检索相关片段")+down+node("筛选、重排并组织上下文")+down+node("LLM 基于证据生成答案","output")+'</div>',"补充学习流程图；不代表所有 RAG 系统均采用同一实现。");
+ if(n===51)return fig(51,"推荐系统多阶段漏斗",'<div class="rec-funnel">'+[["用户行为画像 × 物品内容库","海量候选","100%"],["多路召回","100万 → 5000","93%"],["粗排序","5000 → 500","84%"],["精排序","500 → 100","73%"],["重排序 · 多样性与约束","100 → 20","63%"],["个性化推荐展示","20 件物品","50%"]].map(x=>'<div class="rec-step" style="--w:'+x[2]+'"><b>'+esc(x[0])+'</b><small>'+esc(x[1])+'</small></div>').join("")+'</div>',"根据上传图整理；数量均为示意，不是系统固定规模。");
+ if(n===52)return fig(52,"UserCF 和 ItemCF 的两条路径",'<div class="model-flow"><div class="mini-head">UserCF：相似用户喜欢的物品</div><div class="model-row">'+node("目标用户")+arrow+node("相似用户","white")+arrow+node("物品 C","output")+'</div><div class="mini-head" style="margin-top:9px">ItemCF：用户喜欢的相似物品</div><div class="model-row">'+node("目标用户")+arrow+node("已喜欢物品 A","white")+arrow+node("相似物品 C","output")+'</div></div>',"根据你上传的协同过滤图重新排版。");
+ if(n===53)return fig(53,"双塔如何实现高效召回",'<div class="split-diagram"><div class="flow-col">'+node("用户特征")+down+node("用户编码塔")+down+node("用户向量 u")+'</div><div class="flow-col">'+node("物品特征")+down+node("物品编码塔")+down+node("离线物品向量 v")+'</div></div>'+down+'<div class="formula" style="text-align:center">匹配分数 = uᵀv 或 cos(u, v)</div>'+down+node("向量索引 · Top K 召回","output"),"物品塔离线计算，用户塔在线计算，独立编码是高效召回的关键。");
+ return "";
+}
+function drawCurve(){const canvas=$("curve");if(!canvas)return;const ratio=devicePixelRatio||1,rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return;canvas.width=rect.width*ratio;canvas.height=rect.height*ratio;const ctx=canvas.getContext("2d");if(!ctx)return;ctx.scale(ratio,ratio);const w=rect.width,h=rect.height,p={l:39,r:15,t:20,b:31},cw=w-p.l-p.r,ch=h-p.t-p.b;const X=i=>p.l+i*cw/4,Y=v=>p.t+(100-v)/40*ch;
+ctx.font="12px sans-serif";ctx.lineWidth=1;ctx.textAlign="right";ctx.textBaseline="middle";
+[60,70,80,90,100].forEach(v=>{ctx.strokeStyle="#e8e3f2";ctx.beginPath();ctx.moveTo(p.l,Y(v));ctx.lineTo(w-p.r,Y(v));ctx.stroke();ctx.fillStyle="#8d82a5";ctx.fillText(v+"%",p.l-7,Y(v));});
+ctx.strokeStyle="#a89bc8";ctx.setLineDash([5,4]);ctx.beginPath();ctx.moveTo(X(2),p.t);ctx.lineTo(X(2),p.t+ch);ctx.stroke();ctx.setLineDash([]);
+function series(a,color){ctx.strokeStyle=color;ctx.lineWidth=3;ctx.beginPath();a.forEach((v,i)=>i?ctx.lineTo(X(i),Y(v)):ctx.moveTo(X(i),Y(v)));ctx.stroke();a.forEach((v,i)=>{ctx.beginPath();ctx.arc(X(i),Y(v),4.4,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();});}
+series([72,85,93,97,99],"#5e65cc");series([70,82,89,83,76],"#d99142");ctx.textAlign="center";[10,20,30,40,50].forEach((v,i)=>{ctx.fillStyle="#6e6386";ctx.fillText(v+"轮",X(i),h-13);ctx.fillStyle="#a56928";ctx.fillText([70,82,89,83,76][i]+"%",X(i),Y([70,82,89,83,76][i])+15);});ctx.fillStyle="#5e65cc";ctx.textAlign="right";ctx.fillText("99%",X(4)-4,Y(99)-9);}
+function relatedQ(n){const cross={1:[3],2:[15],10:[15],11:[15],12:[15],21:[22],42:[44],53:[51],55:[51]};return (cross[n]||[]).flatMap(x=>bank.filter(q=>q.unit===x&&q.year===2026&&!q.duplicate));}
+function headerHTML(l,n){const q=bank.filter(x=>x.unit===n);const years=[...new Set([...q,...relatedQ(n)].map(x=>x.year))].sort();return '<div class="reading-head"><h1>'+esc(l.title)+'</h1><div class="en-title">'+esc(l.en)+'</div><div class="meta-row"><span class="tag accent">'+years.join(" · ")+' '+(years.length>1?"相关":"题库")+'</span><span class="tag">第 '+n+' / 56 单元</span><span class="tag '+(l.priority==="S"?"accent":l.priority==="A"?"warn":"neutral")+'">'+({S:"S · 两年关联重点",A:"A · 2026 重点",B:"B · 2025 补充"}[l.priority])+'</span></div></div><div class="mobile-actions" id="mobile-actions"></div><div class="reading-tabs" role="tablist">'+[["learn","理解讲解"],["questions","题库原题与答案"],["quiz","自测练习"]].map(([t,s])=>'<button role="tab" aria-selected="'+(state.tab===t)+'" class="'+(state.tab===t?"active":"")+'" data-action="tab" data-tab="'+t+'">'+s+(t==="questions"?'<span class="count">'+q.length+'</span>':"")+'</button>').join("")+'</div>';}
+function footerHTML(n){return '<div class="lesson-footer"><button class="secondary" data-action="go" data-unit="'+(n-1)+'" '+(n===1?"disabled":"")+'>上一单元</button><button class="primary" data-action="go" data-unit="'+(n+1)+'" '+(n===56?"disabled":"")+'>下一单元</button></div>';}
+function learnHTML(l,n){const lines=l.explain.split("\n").filter(Boolean);const questions=bank.filter(q=>q.unit===n&&!q.duplicate);return '<section class="section" id="concept"><h2>概念与定义</h2>'+lines.map(s=>'<p>'+esc(s)+'</p>').join("")+'<div class="focus-callout"><span class="focus-icon">i</span><div><strong>核心理解</strong><p>'+esc(quizHint(l))+'。</p></div></div></section><section class="section" id="example"><h2>示例理解</h2>'+visualFor(n)+'<div class="example-box"><span class="label">讲解与例题</span>'+esc(l.example)+'</div></section><section class="section" id="points"><h2>考试得分点</h2><ol class="point-list">'+l.points.map((s,i)=>'<li><span class="point-num">'+(i+1)+'</span><span>'+esc(s)+'</span></li>').join("")+'</ol></section><section class="section" id="original"><h2>相关原题</h2><p class="section-sub">已按知识点归并，点开任意题目看参考答案。</p><div class="q-list">'+questions.slice(0,3).map(q=>renderQuestion(q,false)).join("")+'</div><button class="section-link" data-action="tab" data-tab="questions">查看本单元全部题库题目（'+bank.filter(q=>q.unit===n).length+' 条）</button></section>';}
+function questionsHTML(l,n){const qs=bank.filter(x=>x.unit===n);const related=relatedQ(n);return '<section class="section" id="original"><h2>原题与参考答案</h2><p class="section-sub">本单元 '+qs.length+' 条原始题库记录；保留原题年份和编号。原题库未附答案的条目显示补充答案。</p>'+visualFor(n)+'<div class="q-list">'+qs.map(q=>renderQuestion(q,state.openQuestion===q.id)).join("")+'</div>'+(related.length?'<div style="margin-top:20px"><h2>关联综合题</h2><p class="section-sub">今年题库中与本单元直接相关的综合考法。</p><div class="q-list">'+related.map(q=>'<button class="secondary" style="text-align:left;justify-content:flex-start" data-action="go-question" data-qid="'+q.id+'">'+esc(q.title)+'</button>').join("")+'</div></div>':"")+'</section><section class="section" id="points"><h2>补充考试得分点</h2><ol class="point-list">'+l.points.map((s,i)=>'<li><span class="point-num">'+(i+1)+'</span><span>'+esc(s)+'</span></li>').join("")+'</ol></section>';}
+function quizHTML(l,n){return '<section class="section" id="quiz"><div class="self-card"><h2>闭卷自测</h2><p class="muted-text">先尝试独立写出答案，再与参考解答比较。此处是自评练习，不会假装自动评分。</p><p class="self-q">'+esc(l.quiz)+'</p><label for="quiz-draft">我的答题记录（本机自动保存）</label><textarea id="quiz-draft" placeholder="试着像考试一样，分点写出答案……">'+esc(state.drafts[n]||"")+'</textarea><div class="self-actions"><button class="primary" data-action="reveal">'+(state.revealed?"收起参考答案":"显示参考答案")+'</button><button class="secondary" data-action="tab" data-tab="questions">回看题库</button></div>'+(state.revealed?'<div class="revealed-answer"><strong>补充自测参考答案</strong>'+esc(l.answer)+'</div><div class="self-actions"><button class="primary" data-action="master-force">我已掌握</button><button class="secondary" data-action="review-again">还不熟练，稍后复习</button></div>':"")+'</div></section><section class="section"><h2>答题时注意</h2><ol class="point-list">'+l.points.map((p,i)=>'<li><span class="point-num">'+(i+1)+'</span><span>'+esc(p)+'</span></li>').join("")+'</ol></section>';}
+function updateMobileActions(){const el=$("mobile-actions");if(!el)return;const done=state.mastered.has(state.id),bm=state.bookmarks.has(state.id);el.innerHTML='<button class="primary '+(done?"done":"")+'" data-action="master">'+(done?"✓ 已掌握":"标记已掌握")+'</button><button class="secondary" data-action="bookmark">'+(bm?"★ 已添加书签":"☆ 添加书签")+'</button>';}
+function renderPage(){const e=$("reading"),l=getUnit(state.id);if(state.view==="bank"){renderBank();renderRail();return;}e.className="reading";e.innerHTML=headerHTML(l,state.id)+(state.tab==="learn"?learnHTML(l,state.id):state.tab==="questions"?questionsHTML(l,state.id):quizHTML(l,state.id))+footerHTML(state.id);updateMobileActions();renderRail();if($("curve"))requestAnimationFrame(drawCurve);}
+function renderRail(){const aside=$("inspector");if(state.view==="bank"){aside.innerHTML='<div class="rail-card"><h2>题库范围</h2><p class="muted-text">2025 年：77 条<br>2026 年：33 条<br>合计 110 条原始记录，归并为 56 个复习单元。</p><div class="source-notice">仅名词解释、简答题（含计算和分析）。题库重复与未附答案的情况均有标签。</div><button class="primary full" data-action="go" data-unit="'+state.id+'">继续学习</button></div>';return;}const n=state.id,done=state.mastered.has(n),bm=state.bookmarks.has(n);let h='<div class="rail-card"><h2>本节学习</h2><div class="state-row"><span class="status-dot '+(done?"done":"")+'">'+(done?"✓":"")+'</span><span>'+(done?"已掌握":"待掌握")+'</span></div><button class="primary full '+(done?"done":"")+'" data-action="master">'+(done?"✓ 已掌握 · 点击撤销":"✓ 标记已掌握")+'</button><button class="bookmark-row" data-action="bookmark" aria-pressed="'+bm+'"><span>☆ 添加书签</span><span class="toggle '+(bm?"on":"")+'"></span></button></div>';
+ if(n<56)h+='<div class="rail-card"><h2>下一单元</h2><button class="related-button" data-action="go" data-unit="'+(n+1)+'"><strong>'+pad(n+1)+' '+esc(getUnit(n+1).title)+'</strong><small>'+esc(getUnit(n+1).en)+'</small></button></div>';
+ const links=state.tab==="learn"?[["concept","概念与定义"],["example","示例理解"],["points","考试得分点"],["original","相关原题"]]:state.tab==="questions"?[["original","原题与参考答案"],["points","补充考试得分点"]]:[["quiz","闭卷自测"]];
+ h+='<div class="rail-card outline-card"><h2>本页目录</h2><div class="outline-list">'+links.map(([id,t])=>'<button data-action="scroll" data-target="'+id+'">'+esc(t)+'</button>').join("")+'</div></div><span class="rail-note">学习进度和书签保存在当前浏览器</span>';aside.innerHTML=h;}
+function renderBreadcrumbs(){const c=getChapter(state.id);$("breadcrumbs").innerHTML=state.view==="bank"?'<span>信息检索与数据挖掘</span><span class="crumb-sep">›</span><span>全部题库</span>':'<span>信息检索与数据挖掘</span><span class="crumb-sep">›</span><span>第 '+(c+1)+' 章 '+esc(chapters[c].title)+'</span><span class="crumb-sep">›</span><span>'+pad(state.id)+' '+esc(getUnit(state.id).title)+'</span>';}
+function render(){renderSidebar();renderProgress();renderBreadcrumbs();renderPage();}
+function renderBank(){const e=$("reading");e.className="reading bank-page";e.innerHTML='<div class="reading-head bank-header"><h1>全部题库</h1><div class="en-title">Question Bank</div><div class="meta-row"><span class="tag accent">110 条原始题库记录</span><span class="tag">40 名词解释</span><span class="tag">70 简答题</span></div></div><div class="bank-filter"><div><label for="bank-search">搜索题目</label><input id="bank-search" type="search" placeholder="例如：TF-IDF、过拟合" value="'+esc(state.bankSearch)+'"></div><div><label for="bank-year">年份</label><select id="bank-year"><option value="all">全部年份</option><option value="2026">2026</option><option value="2025">2025</option></select></div><div><label for="bank-type">题型</label><select id="bank-type"><option value="all">全部题型</option><option>名词解释</option><option>简答题</option></select></div><div><label for="bank-answer">答案来源</label><select id="bank-answer"><option value="all">全部答案</option><option value="original">原题参考答案</option><option value="supp">补充答案</option></select></div><div><label for="bank-status">学习状态</label><select id="bank-status"><option value="all">全部状态</option><option value="new">仅待掌握</option><option value="bookmarks">仅书签</option></select></div></div><div id="bank-list"></div>';$("bank-year").value=state.bankYear;$("bank-type").value=state.bankType;$("bank-answer").value=state.bankAnswer;$("bank-status").value=state.bankStatus||"all";renderBankList();}
+function renderBankList(){const target=$("bank-list");if(!target)return;const needle=state.bankSearch.trim().toLowerCase();let results=bank.filter(q=>(state.bankYear==="all"||q.year===Number(state.bankYear))&&(state.bankType==="all"||q.type===state.bankType)&&(state.bankAnswer==="all"||(state.bankAnswer==="original"?q.hasAnswer:!q.hasAnswer))&&(!state.bankStatus||state.bankStatus==="all"||(state.bankStatus==="new"?!state.mastered.has(q.unit):state.bookmarks.has(q.unit)))&&(!needle||(q.title+" "+q.body+" "+getUnit(q.unit).title+" "+getUnit(q.unit).en).toLowerCase().includes(needle))).sort((a,b)=>a.unit-b.unit||b.year-a.year||a.line-b.line);const pageCount=Math.max(1,Math.ceil(results.length/16));state.bankPage=Math.max(1,Math.min(state.bankPage,pageCount));const slice=results.slice((state.bankPage-1)*16,state.bankPage*16);target.innerHTML='<div class="bank-count">找到 '+results.length+' 条记录，按复习顺序排列。</div><div class="bank-results">'+(slice.length?slice.map(q=>'<div class="bank-item"><div class="bank-main">'+sourceTag(q)+'<strong>'+esc(q.title)+'</strong><div class="bank-unit">'+pad(q.unit)+' · '+esc(getUnit(q.unit).title)+(state.mastered.has(q.unit)?" · 已掌握":"")+'</div></div><button class="open-bank" data-action="go-question" data-qid="'+q.id+'">查看答案</button></div>').join(""):'<div class="bank-empty">没有匹配的题目。试试其他关键词或筛选条件。</div>')+'</div>'+(pageCount>1?'<div class="bank-pages"><button class="secondary" data-action="bank-page" data-page="'+(state.bankPage-1)+'" '+(state.bankPage===1?"disabled":"")+'>上一页</button><span>'+state.bankPage+' / '+pageCount+'</span><button class="secondary" data-action="bank-page" data-page="'+(state.bankPage+1)+'" '+(state.bankPage===pageCount?"disabled":"")+'>下一页</button></div>':"");}
+function closeSearch(){$("search-results").hidden=true;}
+function searchGlobal(){const input=$("global-search");const k=input.value.trim().toLowerCase();if(!k){closeSearch();return;}const us=lessons.map((l,i)=>({id:i+1,l})).filter(x=>(x.l.title+" "+x.l.en+" "+x.l.explain+" "+x.l.points.join(" ")).toLowerCase().includes(k));const qs=bank.filter(q=>(q.title+" "+q.body).toLowerCase().includes(k));const sr=$("search-results");sr.innerHTML=us.slice(0,5).map(x=>'<button class="search-result" data-action="go" data-unit="'+x.id+'"><b>'+pad(x.id)+' '+esc(x.l.title)+'</b><small>知识点 · '+esc(x.l.en)+'</small></button>').join("")+qs.slice(0,4).map(q=>'<button class="search-result" data-action="go-question" data-qid="'+q.id+'"><b>'+esc(q.title)+'</b><small>'+q.year+' · '+q.type+' · 第 '+q.unit+' 单元</small></button>').join("")+((us.length||qs.length)?'<button class="search-result" data-action="search-all"><b>在全部题库搜索</b><small>匹配到 '+qs.length+' 条题库记录</small></button>':'<div class="bank-empty" style="padding:16px">暂无结果</div>');sr.hidden=false;}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-action]");
+ if(!e.target.closest(".searchbox"))closeSearch();
+ if(!b)return;const action=b.dataset.action;
+ if(action==="chapter"){const i=Number(b.dataset.index);state.opened=state.opened.has(i)?new Set():new Set([i]);renderSidebar();}
+ else if(action==="go"){go(Number(b.dataset.unit));$("global-search").value="";}
+ else if(action==="go-question"){const q=getQ(b.dataset.qid);if(q){go(q.unit,"questions",q.id);$("global-search").value="";}}
+ else if(action==="tab"){changeTab(b.dataset.tab);}
+ else if(action==="master"){toggleMaster(state.id);}
+ else if(action==="master-force"){toggleMaster(state.id,true);}
+ else if(action==="review-again"){toggleMaster(state.id,false);state.revealed=false;renderPage();}
+ else if(action==="bookmark"){toggleBookmark(state.id);}
+ else if(action==="scroll"){document.getElementById(b.dataset.target)?.scrollIntoView({behavior:"smooth",block:"start"});}
+ else if(action==="reveal"){state.revealed=!state.revealed;const y=window.scrollY;renderPage();window.scrollTo(0,y);}
+ else if(action==="bank-page"){state.bankPage=Number(b.dataset.page);renderBankList();$("bank-list")?.scrollIntoView({behavior:"smooth"});}
+ else if(action==="search-all"){state.bankSearch=$("global-search").value;showBank();}
+});
+document.addEventListener("input",e=>{if(e.target.id==="global-search")searchGlobal();if(e.target.id==="bank-search"){state.bankSearch=e.target.value;state.bankPage=1;renderBankList();}if(e.target.id==="quiz-draft"){state.drafts[state.id]=e.target.value;persist();}});
+document.addEventListener("change",e=>{const id=e.target.id;const fields={"bank-year":"bankYear","bank-type":"bankType","bank-answer":"bankAnswer","bank-status":"bankStatus"};if(fields[id]){state[fields[id]]=e.target.value;state.bankPage=1;renderBankList();}});
+$("bank-button").addEventListener("click",()=>{state.bankSearch="";showBank();});
+$("bookmarks-nav").addEventListener("click",()=>{state.onlyBookmarks=!state.onlyBookmarks;renderSidebar();});
+$("reset-progress").addEventListener("click",()=>{if(confirm("清空当前浏览器的掌握记录、书签和自测草稿？")){state.mastered.clear();state.bookmarks.clear();state.drafts={};persist();render();toast("学习记录已清空");}});
+$("mobile-toggle").addEventListener("click",()=>{$("sidebar").classList.contains("open")?closeSide():openSide();});
+$("overlay").addEventListener("click",closeSide);
+document.querySelector(".brand").addEventListener("click",e=>{e.preventDefault();go(1);});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("global-search").focus();}if(e.key==="Escape"){closeSearch();closeSide();}if(e.key==="Enter"&&document.activeElement===$("global-search")){state.bankSearch=$("global-search").value;showBank();}});
+window.addEventListener("popstate",route);window.addEventListener("hashchange",route);window.addEventListener("resize",()=>{if($("curve"))drawCurve();});
+render();if(location.hash)route();else history.replaceState(null,"","#lesson-"+state.id);
+})();
+
+
+</script>
+</body>
+</html>
+
