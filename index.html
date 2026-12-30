@@ -1899,7 +1899,7 @@ window.SUPPLEMENTAL_ANSWERS={
   const sup = {'⁰':'0','¹':'1','²':'2','³':'3','⁴':'4','⁵':'5','⁶':'6','⁷':'7','⁸':'8','⁹':'9','⁻':'−','⁺':'+','ᵀ':'T','ᵗ':'t'};
   const escapeRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const symbol = {le:'≤',leq:'≤',ge:'≥',geq:'≥',ne:'≠',neq:'≠',approx:'≈',times:'×',cdot:'·',div:'÷',mid:'|',vert:'|',in:'∈',notin:'∉',cap:'∩',cup:'∪',to:'→',rightarrow:'→',propto:'∝',pm:'±',infty:'∞',partial:'∂',sum:'∑',prod:'∏',alpha:'α',beta:'β',gamma:'γ',delta:'δ',Delta:'Δ',lambda:'λ',mu:'μ',eta:'η',theta:'θ',phi:'φ',sigma:'σ',Sigma:'Σ',pi:'π',epsilon:'ε'};
-  const normal = new Set(['log','ln','exp','sin','cos','tan','max','min','lim','softmax','argmax','IDF','idf','TF','tf','DF','df','CF','cf','DCG','IDCG','NDCG','Precision','Recall','Attention','Sigmoid','Softmax','Score','MMR','avgdl','AP','MAP']);
+  const normal = new Set(['log','ln','exp','sin','cos','tan','max','min','lim','softmax','argmax','IDF','idf','TF','tf','DF','df','CF','cf','DCG','IDCG','NDCG','Precision','Recall','Attention','Sigmoid','Softmax','Score','MR','MMR','TP','FP','FN','TN','avgdl','AP','MAP']);
   function scripts(s) {
     return s.replace(/[₀₁₂₃₄₅₆₇₈₉ᵢⱼₖₜₙₘₐₑₚₛₓ]+/g,a=>'_{'+[...a].map(c=>sub[c]).join('')+'}')
       .replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ᵀᵗ]+/g,a=> '^{'+[...a].map(c=>sup[c]).join('')+'}');
@@ -1915,6 +1915,9 @@ window.SUPPLEMENTAL_ANSWERS={
     const skip=()=>{while(/\s/.test(s[i]||'') && i<s.length)i++;};
     const textGroup=()=>{skip();if(s[i]!=='{')return s[i++]||'';i++;let st=i,n=1;while(i<s.length&&n){if(s[i]==='{')n++;else if(s[i]==='}')n--;i++;}return s.slice(st,i-1);};
     function group(){skip();if(s[i]==='{'){i++;return row(seq('}'));}return atom();}
+    // A TeX script without braces is exactly one token, not a whole word.
+    // In particular, \prod_{i=1}^nP(x_i|C) has upper limit n and then P.
+    function scriptArg(){skip();if(s[i]==='{'||s[i]==='\\')return group();if(i>=s.length)return row('');const c=s[i++];return /[0-9]/.test(c)?'<mn>'+c+'</mn>':/[\p{L}]/u.test(c)?mi(c):mo(c==='-'?'−':c);}
     function atom(){skip();if(i>=s.length)return '';let c=s[i++];
       if(c==='{')return row(seq('}'));
       if(c==='('||c==='['){const close=c==='('?')':']';return row(mo(c,true)+seq(close)+mo(close,true));}
@@ -1931,12 +1934,12 @@ window.SUPPLEMENTAL_ANSWERS={
         return mi(cmd,true);
       }
       if(/[0-9]/.test(c)){let m=s.slice(i).match(/^[0-9]*(?:\.[0-9]+)?/);const n=c+(m?m[0]:'');i+=m?m[0].length:0;return '<mn>'+n+'</mn>';}
-      if(/[A-Za-z]/.test(c)){let m=s.slice(i).match(/^[A-Za-z]*/);let n=c+m[0];i+=m[0].length;return mi(n,normal.has(n));}
+      if(/[A-Za-z]/.test(c)){let m=s.slice(i).match(/^[A-Za-z]*/);let n=c+m[0];if(/^[A-Z]{2}/.test(n)&&!normal.has(n))return mi(c);i+=m[0].length;return mi(n,normal.has(n));}
       if(/[\p{L}]/u.test(c))return mi(c);
       if(c==='-')c='−';
       return mo(c);
     }
-    function seq(end){let out='';while(i<s.length){skip();if(i>=s.length)break;if(end&&s[i]===end){i++;break;}let a=atom();skip();let lo='',hi='';while(s[i]==='_'||s[i]==='^'){let k=s[i++];const g=group();if(k==='_')lo=g;else hi=g;skip();}if(lo&&hi)a='<msubsup>'+a+lo+hi+'</msubsup>';else if(lo)a='<msub>'+a+lo+'</msub>';else if(hi)a='<msup>'+a+hi+'</msup>';out+=a;}return out;}
+    function seq(end){let out='';while(i<s.length){skip();if(i>=s.length)break;if(end&&s[i]===end){i++;break;}let a=atom();skip();let lo='',hi='';while(s[i]==='_'||s[i]==='^'){let k=s[i++];const g=scriptArg();if(k==='_')lo=g;else hi=g;skip();}const limits=/movablelimits="true"/.test(a)||/>argmax<\/mi>/.test(a);if(lo&&hi){const tag=limits?'munderover':'msubsup';a='<'+tag+'>'+a+lo+hi+'</'+tag+'>';}else if(lo){const tag=limits?'munder':'msub';a='<'+tag+'>'+a+lo+'</'+tag+'>';}else if(hi){const tag=limits?'mover':'msup';a='<'+tag+'>'+a+hi+'</'+tag+'>';}out+=a;}return out;}
     return row(seq(''));
   }
   // Explicitly map course formulas already present as plain text to a faithful
@@ -1992,6 +1995,28 @@ window.SUPPLEMENTAL_ANSWERS={
   add('√Σw²',raw`\sqrt{\sum w^2}`);
   add('√dₖ',raw`\sqrt{d_k}`);
   add('0 ≤ b ≤ 1',raw`0\le b\le 1`);
+  add('Precision = TP / (TP + FP)',raw`\operatorname{Precision}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FP}}`);
+  add('Recall = TP / (TP + FN)',raw`\operatorname{Recall}=\frac{\mathrm{TP}}{\mathrm{TP}+\mathrm{FN}}`);
+  add('pᵢ = e^zᵢ / Σ（j=1到k）e^zⱼ',raw`p_i=\frac{e^{z_i}}{\sum_{j=1}^{k}e^{z_j}}`,true);
+  add('zᵢ=wᵢ·x + bᵢ',raw`z_i=w_i\cdot x+b_i`);
+  add('MR_i = θ·reward_i - (1-θ)·max(sim(i,j))',raw`\mathrm{MR}_i=\theta\cdot\operatorname{reward}_i-(1-\theta)\cdot\max(\operatorname{sim}(i,j))`,true);
+  add('idfₜ=log(N/dfₜ)',raw`\mathrm{idf}_t=\log\left(\frac{N}{\mathrm{df}_t}\right)`);
+  add('re l i',raw`\mathrm{rel}_i`);
+  add('P(q|d) = P(revenue|d) × P(down|d)',raw`P(q\mid d)=P(\mathrm{revenue}\mid d)\times P(\mathrm{down}\mid d)`,true);
+  add('P(revenue|d1) = (1/2×1/8) + (1/2×2/16) = 1/16 + 1/16 = 2/16 = 1/8',raw`P(\mathrm{revenue}\mid d_1)=\left(\frac{1}{2}\times\frac{1}{8}\right)+\left(\frac{1}{2}\times\frac{2}{16}\right)=\frac{1}{16}+\frac{1}{16}=\frac{2}{16}=\frac{1}{8}`,true);
+  add('P(down|d1) = (1/2×1/8) + (1/2×1/16) = 1/16 + 1/32 = 3/32',raw`P(\mathrm{down}\mid d_1)=\left(\frac{1}{2}\times\frac{1}{8}\right)+\left(\frac{1}{2}\times\frac{1}{16}\right)=\frac{1}{16}+\frac{1}{32}=\frac{3}{32}`,true);
+  add('P(down|d2) = (1/2×0/8) + (1/2×1/16) = 0 + 1/32 = 1/32',raw`P(\mathrm{down}\mid d_2)=\left(\frac{1}{2}\times\frac{0}{8}\right)+\left(\frac{1}{2}\times\frac{1}{16}\right)=0+\frac{1}{32}=\frac{1}{32}`,true);
+  add('P(revenue|d1) = (1 + 8×1/8)/(8+8) = (1+1)/16 = 2/16 = 1/8',raw`P(\mathrm{revenue}\mid d_1)=\frac{1+8\times\frac{1}{8}}{8+8}=\frac{1+1}{16}=\frac{2}{16}=\frac{1}{8}`,true);
+  add('P(revenue|d2) = (1 + 8×1/8)/16 = 2/16 = 1/8',raw`P(\mathrm{revenue}\mid d_2)=\frac{1+8\times\frac{1}{8}}{16}=\frac{2}{16}=\frac{1}{8}`,true);
+  add('P(down|d1) = (1 + 8×1/16)/(16) = (1 + 0.5)/16 = 1.5/16 = 3/32',raw`P(\mathrm{down}\mid d_1)=\frac{1+8\times\frac{1}{16}}{16}=\frac{1+0.5}{16}=\frac{1.5}{16}=\frac{3}{32}`,true);
+  add('P(down|d2) = (0 + 8×1/16)/16 = (0.5)/16 = 1/32',raw`P(\mathrm{down}\mid d_2)=\frac{0+8\times\frac{1}{16}}{16}=\frac{0.5}{16}=\frac{1}{32}`,true);
+  add('P(q|d1) = 1/8 × 3/32 = 3/256 ≈ 0.0117',raw`P(q\mid d_1)=\frac{1}{8}\times\frac{3}{32}=\frac{3}{256}\approx0.0117`,true);
+  add('P(q|d2) = 1/8 × 1/32 = 1/256 ≈ 0.0039',raw`P(q\mid d_2)=\frac{1}{8}\times\frac{1}{32}=\frac{1}{256}\approx0.0039`,true);
+  add('idfₜ₁=log₁₀(N/dfₜ₁)=log₁₀(10000/100)=log₁₀(100)=2',raw`\mathrm{idf}_{t_1}=\log_{10}\frac{N}{\mathrm{df}_{t_1}}=\log_{10}\frac{10000}{100}=\log_{10}(100)=2`,true);
+  add('idfₜ₂=log₁₀(N/dfₜ₂)=log₁₀(10000/1000)=log₁₀(10)=1',raw`\mathrm{idf}_{t_2}=\log_{10}\frac{N}{\mathrm{df}_{t_2}}=\log_{10}\frac{10000}{1000}=\log_{10}(10)=1`,true);
+  add('tf加权ₜ₁=1+log₁₀(5)=1+0.69897≈1.699',raw`\mathrm{tf}_{t_1}^{\text{加权}}=1+\log_{10}(5)=1+0.69897\approx1.699`,true);
+  add('tf加权ₜ₂=1+log₁₀(8)=1+0.90309≈1.903',raw`\mathrm{tf}_{t_2}^{\text{加权}}=1+\log_{10}(8)=1+0.90309\approx1.903`,true);
+  add('F₁=2×0.5×0.625/(0.5+0.625)=0.625/(1.125)≈0.555（55.5%）',raw`F_1=\frac{2\times0.5\times0.625}{0.5+0.625}=\frac{0.625}{1.125}\approx0.555\;(55.5\%)`,true);
 
   // Reassemble the handful of line-broken equations whose complete numerator,
   // denominator and operands are already present in the 2026 extraction.
@@ -2008,6 +2033,8 @@ window.SUPPLEMENTAL_ANSWERS={
     [/^[ \t]*Q\s*K\s*T[ \t]*\r?\n[ \t]*Attention\(Q\s*,\s*K\s*,\s*V\s*\)\s*=\s*Softmax[ \t]*\r?\n[ \t]*\(\s*\)[ \t]*\r?\n[ \t]*√dk[ \t]*\r?\n[ \t]*V[ \t]*$/gm,raw`\operatorname{Attention}(Q,K,V)=\operatorname{Softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V`],
     [/^[ \t]*u\s*=\s*f\s*θ\s*\(\s*X\s*u\s*\),\s*v\s*=\s*g\s*ϕ\s*\(\s*X\s*i\s*\)[ \t]*$/gm,raw`u=f_\theta(X_u),\quad v=g_\phi(X_i)`],
     [/^[ \t]*T[ \t]*\r?\n[ \t]*Score\s*\(\s*u\s*,\s*i\s*\)\s*=\s*u\s*v[ \t]*$/gm,raw`\operatorname{Score}(u,i)=u^Tv`],
+    [/^[ \t]*\{D\s*1\s*,\s*D\s*2\s*,\s*D\s*4\s*\}\s*∩\s*\{D\s*2\s*,\s*D\s*3\s*,\s*D\s*5\s*\}\s*=\s*\{D\s*2\s*\}[ \t]*$/gm,raw`\{D_1,D_2,D_4\}\cap\{D_2,D_3,D_5\}=\{D_2\}`],
+    [/^[ \t]*\{D\s*1\s*,\s*D\s*2\s*,\s*D\s*4\s*\}\s*−\s*\{D\s*2\s*,\s*D\s*4\s*\}\s*=\s*\{D\s*1\s*\}[ \t]*$/gm,raw`\{D_1,D_2,D_4\}-\{D_2,D_4\}=\{D_1\}`],
   ];
   function preparePdf(source){let s=String(source);for(const [match,tex] of pdf)s=s.replace(match,()=>`\n$$${tex}$$\n`);return s;}
 
@@ -2020,7 +2047,7 @@ window.SUPPLEMENTAL_ANSWERS={
     return s.replace(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/g,(_,a,b)=>raw`\frac{${a}}{${b}}`).replace(/\|/g,raw`\mid `).replace(/%/g,raw`\%`);
   }
   function markup(tex,block,label){const content=mathML(tex);return '<span class="ir-math '+(block?'ir-math-block':'ir-math-inline')+'"><math xmlns="http://www.w3.org/1998/Math/MathML" display="'+(block?'block':'inline')+'" aria-label="'+e(label)+'">'+content+'</math></span>';}
-  function formatText(s,inlineOnly=false){tokens.lastIndex=0;let hit=false,from=0,html='';for(const m of s.matchAll(tokens)){hit=true;const literal=m[0],entry=expressions.get(literal),delimited=literal.startsWith('$');let tex=entry?.tex??(delimited?literal.replace(/^\$\$?|\$\$?$/g,''):genericTex(literal));let block=!inlineOnly&&(entry?.block||literal.startsWith('$$'));html+=e(s.slice(from,m.index))+markup(tex,block,literal.replace(/^\$\$?|\$\$?$/g,''));from=m.index+literal.length;if(block&&/[。；，]/.test(s[from]||''))from++;}return hit?html+e(s.slice(from)):null;}
+  function formatText(s,inlineOnly=false){tokens.lastIndex=0;let hit=false,from=0,html='';for(const m of s.matchAll(tokens)){hit=true;const literal=m[0],entry=expressions.get(literal),delimited=literal.startsWith('$');let tex=entry?.tex??(delimited?literal.replace(/^\$\$?|\$\$?$/g,''):genericTex(literal));let block=!inlineOnly&&(entry?.block||literal.startsWith('$$'));let leading=s.slice(from,m.index);if(block)leading=leading.replace(/[ \t]*(?:\r?\n[ \t]*)+$/,'');html+=e(leading)+markup(tex,block,literal.replace(/^\$\$?|\$\$?$/g,''));from=m.index+literal.length;if(block){if(/[。；，]/.test(s[from]||''))from++;const gap=s.slice(from).match(/^[ \t]*(?:\r?\n[ \t]*)+/);if(gap)from+=gap[0].length;}}return hit?html+e(s.slice(from)):null;}
   function formatTree(root){if(!root)return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];while(walker.nextNode()){const n=walker.currentNode;const p=n.parentElement;if(!p||p.closest('math,.ir-math,textarea,input,select,script,style,code,pre,[contenteditable]'))continue;if(!n.nodeValue.trim())continue;nodes.push(n);}
     for(const n of nodes){if(!n.isConnected)continue;const p=n.parentElement;const html=formatText(n.nodeValue,!!p.closest('.q-head,.bank-main,#search-results,button,.reading-head'));if(html===null)continue;const t=document.createElement('template');t.innerHTML=html;n.replaceWith(t.content);}
   }
